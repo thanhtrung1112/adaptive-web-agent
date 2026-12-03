@@ -1,0 +1,205 @@
+[
+  {
+    "step": 1,
+    "locator_count": 0,
+    "recovery_needed": true,
+    "selected_correctly": true,
+    "completed": true,
+    "retry": 0,
+    "semantic": {
+      "status": "healed",
+      "eid": "e20",
+      "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='input'][1]",
+      "score": 0.857,
+      "margin": 0.698,
+      "reason": "",
+      "via": "score",
+      "top1_eid": "e20",
+      "topk": [
+        {
+          "eid": "e20",
+          "score": 0.857
+        },
+        {
+          "eid": "e21",
+          "score": 0.159
+        },
+        {
+          "eid": "e22",
+          "score": 0.124
+        }
+      ]
+    },
+    "semantic_guard": {
+      "found": true,
+      "score": 1.0,
+      "threshold": 0.2,
+      "likely_wrong": false,
+      "reason": "context_supported"
+    }
+  },
+  {
+    "step": 2,
+    "locator_count": 0,
+    "recovery_needed": true,
+    "selected_correctly": true,
+    "completed": true,
+    "retry": 0,
+    "semantic": {
+      "status": "healed",
+      "eid": "e21",
+      "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='button'][1]",
+      "score": 0.84,
+      "margin": 0.634,
+      "reason": "",
+      "via": "score",
+      "top1_eid": "e21",
+      "topk": [
+        {
+          "eid": "e21",
+          "score": 0.84
+        },
+        {
+          "eid": "e22",
+          "score": 0.206
+        },
+        {
+          "eid": "e20",
+          "score": 0.186
+        }
+      ]
+    },
+    "semantic_guard": {
+      "found": true,
+      "score": 1.0,
+      "threshold": 0.2,
+      "likely_wrong": false,
+      "reason": "unique_submit_in_recorded_form"
+    }
+  },
+  {
+    "step": 3,
+    "locator_count": 1,
+    "recovery_needed": false,
+    "selected_correctly": true,
+    "completed": true,
+    "retry": 0
+  },
+  {
+    "step": 4,
+    "locator_count": 0,
+    "recovery_needed": true,
+    "selected_correctly": true,
+    "completed": true,
+    "retry": 0,
+    "semantic": {
+      "status": "healed",
+      "eid": "e30",
+      "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='p'][2]/*[local-name()='a'][1]",
+      "score": 0.842,
+      "margin": 0.359,
+      "reason": "",
+      "via": "score",
+      "top1_eid": "e30",
+      "topk": [
+        {
+          "eid": "e30",
+          "score": 0.842
+        },
+        {
+          "eid": "e32",
+          "score": 0.483
+        },
+        {
+          "eid": "e13",
+          "score": 0.444
+        }
+      ]
+    },
+    "semantic_guard": {
+      "found": true,
+      "score": 1.0,
+      "threshold": 0.2,
+      "likely_wrong": false,
+      "reason": "same_recorded_destination"
+    }
+  },
+  {
+    "step": 5,
+    "locator_count": 0,
+    "recovery_needed": true,
+    "selected_correctly": true,
+    "completed": true,
+    "retry": 0,
+    "semantic": {
+      "status": "healed",
+      "eid": "e22",
+      "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='p'][1]/*[local-name()='input'][1]",
+      "score": 0.856,
+      "margin": 0.718,
+      "reason": "",
+      "via": "score",
+      "top1_eid": "e22",
+      "topk": [
+        {
+          "eid": "e22",
+          "score": 0.856
+        },
+        {
+          "eid": "e23",
+          "score": 0.138
+        },
+        {
+          "eid": "e24",
+          "score": 0.128
+        }
+      ]
+    },
+    "semantic_guard": {
+      "found": true,
+      "score": 1.0,
+      "threshold": 0.2,
+      "likely_wrong": false,
+      "reason": "context_supported"
+    }
+  },
+  {
+    "step": 6,
+    "locator_count": 0,
+    "recovery_needed": true,
+    "selected_correctly": true,
+    "completed": true,
+    "retry": 0,
+    "semantic": {
+      "status": "healed",
+      "eid": "e23",
+      "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='button'][1]",
+      "score": 0.83,
+      "margin": 0.642,
+      "reason": "",
+      "via": "score",
+      "top1_eid": "e23",
+      "topk": [
+        {
+          "eid": "e23",
+          "score": 0.83
+        },
+        {
+          "eid": "e22",
+          "score": 0.188
+        },
+        {
+          "eid": "e24",
+          "score": 0.164
+        }
+      ]
+    },
+    "semantic_guard": {
+      "found": true,
+      "score": 1.0,
+      "threshold": 0.2,
+      "likely_wrong": false,
+      "reason": "unique_submit_in_recorded_form"
+    }
+  }
+]

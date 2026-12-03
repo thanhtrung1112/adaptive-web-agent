@@ -1,0 +1,305 @@
+{
+  "version": 1,
+  "case": {
+    "task_id": "T003",
+    "task_sha256": "52c0d58225637f98a7f06c11df0fed377083b5017104bd2f2275a524fd3cd639",
+    "seed": "seed_v1",
+    "seed_sha256_lf": "638bb0fa96d8e603f7604d40b07d6703b3d0438e9c61205de45cb8c04dddf888",
+    "app_and_checker_sha256": "c9adfe05d6b193c6192304f9603a15825ade1754eaf7ef1465a75318b3a84d90",
+    "mutation": "W5_ID",
+    "mutation_seed": 17
+  },
+  "agent": "b1",
+  "success": true,
+  "steps": [
+    {
+      "index": 0,
+      "request": {
+        "action": "navigate",
+        "url": "/customers"
+      },
+      "target": null,
+      "before_url": null,
+      "after_url": "/customers?mutation=W5_ID&seed=17",
+      "success": true,
+      "decision": null,
+      "seconds": 0.063
+    },
+    {
+      "index": 1,
+      "request": {
+        "action": "fill",
+        "locator": {
+          "strategy": "xpath",
+          "value": "/html[1]/body[1]/main[1]/form[1]/input[1]"
+        },
+        "value": "nguyen.dung@example.com"
+      },
+      "target": {
+        "tag": "input",
+        "path": [
+          1,
+          2,
+          1,
+          1
+        ],
+        "id": "md50bda0d6a48952c",
+        "name": "email",
+        "type": "search",
+        "href": null,
+        "form": "/customers",
+        "text": null,
+        "labels": [
+          "Tìm khách hàng theo email"
+        ]
+      },
+      "before_url": "/customers?mutation=W5_ID&seed=17",
+      "after_url": "/customers?mutation=W5_ID&seed=17",
+      "success": true,
+      "decision": {
+        "step": 1,
+        "locator_count": 1,
+        "recovery_needed": false,
+        "selected_correctly": true,
+        "completed": false,
+        "retry": 0
+      },
+      "seconds": 0.0423
+    },
+    {
+      "index": 2,
+      "request": {
+        "action": "click",
+        "locator": {
+          "strategy": "xpath",
+          "value": "/html[1]/body[1]/main[1]/form[1]/button[1]"
+        }
+      },
+      "target": {
+        "tag": "button",
+        "path": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "id": "mde1e0d70a14a25f1",
+        "name": null,
+        "type": "submit",
+        "href": null,
+        "form": "/customers",
+        "text": "Tìm",
+        "labels": []
+      },
+      "before_url": "/customers?mutation=W5_ID&seed=17",
+      "after_url": "/customers?email=nguyen.dung%40example.com&mutation=W5_ID&seed=17",
+      "success": true,
+      "decision": {
+        "step": 2,
+        "locator_count": 1,
+        "recovery_needed": false,
+        "selected_correctly": true,
+        "completed": false,
+        "retry": 0
+      },
+      "seconds": 0.1227
+    },
+    {
+      "index": 3,
+      "request": {
+        "action": "click",
+        "locator": {
+          "strategy": "xpath",
+          "value": "/html[1]/body[1]/main[1]/table[1]/tbody[1]/tr[1]/td[2]/a[1]"
+        }
+      },
+      "target": {
+        "tag": "a",
+        "path": [
+          1,
+          2,
+          3,
+          1,
+          0,
+          1,
+          0
+        ],
+        "id": "",
+        "name": null,
+        "type": null,
+        "href": "/customers/2",
+        "form": null,
+        "text": "Nguyễn Văn Dũng",
+        "labels": []
+      },
+      "before_url": "/customers?email=nguyen.dung%40example.com&mutation=W5_ID&seed=17",
+      "after_url": "/customers/2",
+      "success": true,
+      "decision": {
+        "step": 3,
+        "locator_count": 1,
+        "recovery_needed": false,
+        "selected_correctly": true,
+        "completed": false,
+        "retry": 0
+      },
+      "seconds": 0.1122
+    },
+    {
+      "index": 4,
+      "request": {
+        "action": "click",
+        "locator": {
+          "strategy": "xpath",
+          "value": "/html[1]/body[1]/main[1]/p[2]/a[1]"
+        }
+      },
+      "target": {
+        "tag": "a",
+        "path": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "id": "m5d3e28eb85eaf230",
+        "name": null,
+        "type": null,
+        "href": "/customers/2/edit",
+        "form": null,
+        "text": "Sửa",
+        "labels": []
+      },
+      "before_url": "/customers/2",
+      "after_url": "/customers/2/edit",
+      "success": true,
+      "decision": {
+        "step": 4,
+        "locator_count": 1,
+        "recovery_needed": false,
+        "selected_correctly": true,
+        "completed": false,
+        "retry": 0
+      },
+      "seconds": 0.101
+    },
+    {
+      "index": 5,
+      "request": {
+        "action": "fill",
+        "locator": {
+          "strategy": "xpath",
+          "value": "/html[1]/body[1]/main[1]/form[1]/p[1]/input[1]"
+        },
+        "value": "0987654321"
+      },
+      "target": {
+        "tag": "input",
+        "path": [
+          1,
+          2,
+          2,
+          0,
+          1
+        ],
+        "id": "m7a15d7a4e7074ccc",
+        "name": "phone",
+        "type": "tel",
+        "href": null,
+        "form": "/customers/2/edit",
+        "text": null,
+        "labels": [
+          "Số điện thoại"
+        ]
+      },
+      "before_url": "/customers/2/edit",
+      "after_url": "/customers/2/edit",
+      "success": true,
+      "decision": {
+        "step": 5,
+        "locator_count": 1,
+        "recovery_needed": false,
+        "selected_correctly": true,
+        "completed": false,
+        "retry": 0
+      },
+      "seconds": 0.0437
+    },
+    {
+      "index": 6,
+      "request": {
+        "action": "click",
+        "locator": {
+          "strategy": "xpath",
+          "value": "/html[1]/body[1]/main[1]/form[1]/button[1]"
+        }
+      },
+      "target": {
+        "tag": "button",
+        "path": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "id": "m64b896d3690f0daf",
+        "name": null,
+        "type": "submit",
+        "href": null,
+        "form": "/customers/2/edit",
+        "text": "Lưu",
+        "labels": []
+      },
+      "before_url": "/customers/2/edit",
+      "after_url": "/customers/2?mutation=W5_ID&seed=17",
+      "success": true,
+      "decision": {
+        "step": 6,
+        "locator_count": 1,
+        "recovery_needed": false,
+        "selected_correctly": true,
+        "completed": false,
+        "retry": 0
+      },
+      "seconds": 0.1286
+    }
+  ],
+  "precheck": {
+    "passed": false,
+    "message": "/api/customers?email=nguyen.dung@example.com: phone='0900000002' (cần '0987654321')",
+    "api": {
+      "/api/customers?email=nguyen.dung@example.com": {
+        "count": 1,
+        "customers": [
+          {
+            "id": 2,
+            "name": "Nguyễn Văn Dũng",
+            "email": "nguyen.dung@example.com",
+            "phone": "0900000002"
+          }
+        ]
+      }
+    },
+    "csv_sha256_lf": null
+  },
+  "seconds": 1.2938,
+  "verification": {
+    "passed": true,
+    "message": "ok",
+    "api": {
+      "/api/customers?email=nguyen.dung@example.com": {
+        "count": 1,
+        "customers": [
+          {
+            "id": 2,
+            "name": "Nguyễn Văn Dũng",
+            "email": "nguyen.dung@example.com",
+            "phone": "0987654321"
+          }
+        ]
+      }
+    },
+    "csv_sha256_lf": null
+  },
+  "download": null
+}

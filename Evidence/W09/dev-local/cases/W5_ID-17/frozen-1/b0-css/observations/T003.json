@@ -1,0 +1,11 @@
+[
+  {
+    "step": 1,
+    "locator_count": 0,
+    "recovery_needed": true,
+    "selected_correctly": null,
+    "completed": false,
+    "retry": 0,
+    "failure": "missing_locator"
+  }
+]
