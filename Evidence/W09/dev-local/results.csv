@@ -1,0 +1,801 @@
+configuration,policy,repeat,task_id,module,mutation,seed,success,seconds,steps,retry,recovery_opportunities,recovered,wrong_recovery,wrong_selection,guard_rejections,failure,error,api_error,input_tokens,cached_tokens,output_tokens,estimated_usd,api_calls,api_errors,calls_missing_usage,trace
+b0-css,frozen,1,T001,crm,M0,0,True,0.8348,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T001.json
+b0-css,frozen,1,T002,crm,M0,0,True,0.6696,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T002.json
+b0-css,frozen,1,T003,crm,M0,0,True,1.2781,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T003.json
+b0-css,frozen,1,T004,order,M0,0,True,1.1941,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T004.json
+b0-css,frozen,1,T005,order,M0,0,True,0.7068,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T005.json
+b0-css,frozen,1,T006,order,M0,0,True,1.0803,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T006.json
+b0-css,frozen,1,T007,support,M0,0,True,0.7288,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T007.json
+b0-css,frozen,1,T008,support,M0,0,True,0.6358,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T008.json
+b0-css,frozen,1,T009,support,M0,0,True,0.7027,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T009.json
+b0-css,frozen,1,T010,chain,M0,0,True,1.9961,11,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T010.json
+b0-css,frozen,1,T011,crm,M0,0,True,0.8103,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T011.json
+b0-css,frozen,1,T012,crm,M0,0,True,0.6402,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T012.json
+b0-css,frozen,1,T013,crm,M0,0,True,1.2586,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T013.json
+b0-css,frozen,1,T014,order,M0,0,True,1.0785,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T014.json
+b0-css,frozen,1,T015,order,M0,0,True,0.7171,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T015.json
+b0-css,frozen,1,T016,order,M0,0,True,0.72,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T016.json
+b0-css,frozen,1,T017,order,M0,0,True,0.7131,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T017.json
+b0-css,frozen,1,T018,order,M0,0,True,0.8872,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T018.json
+b0-css,frozen,1,T019,support,M0,0,True,0.6453,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T019.json
+b0-css,frozen,1,T020,support,M0,0,True,1.0795,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T020.json
+b0-css,frozen,1,T021,crm,M0,0,True,0.8179,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T021.json
+b0-css,frozen,1,T022,crm,M0,0,True,0.6454,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T022.json
+b0-css,frozen,1,T023,crm,M0,0,True,1.1987,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T023.json
+b0-css,frozen,1,T024,order,M0,0,True,1.1998,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T024.json
+b0-css,frozen,1,T025,order,M0,0,True,0.6673,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T025.json
+b0-css,frozen,1,T026,order,M0,0,True,0.8284,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T026.json
+b0-css,frozen,1,T027,support,M0,0,True,0.6775,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T027.json
+b0-css,frozen,1,T028,support,M0,0,True,0.6193,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T028.json
+b0-css,frozen,1,T029,support,M0,0,True,1.0693,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T029.json
+b0-css,frozen,1,T030,chain,M0,0,True,2.2442,13,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T030.json
+b0-css,frozen,1,T031,crm,M0,0,True,1.4485,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T031.json
+b0-css,frozen,1,T032,crm,M0,0,True,1.2945,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T032.json
+b0-css,frozen,1,T033,order,M0,0,True,1.3401,8,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T033.json
+b0-css,frozen,1,T034,order,M0,0,True,0.9104,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T034.json
+b0-css,frozen,1,T035,order,M0,0,True,1.5982,11,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T035.json
+b0-css,frozen,1,T036,support,M0,0,True,1.2825,8,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T036.json
+b0-css,frozen,1,T037,support,M0,0,True,1.5253,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T037.json
+b0-css,frozen,1,T038,support,M0,0,True,0.6712,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T038.json
+b0-css,frozen,1,T039,chain,M0,0,True,2.57,16,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T039.json
+b0-css,frozen,1,T040,chain,M0,0,True,2.8619,16,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-css/traces/T040.json
+b0-xpath,frozen,1,T001,crm,M0,0,True,0.855,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T001.json
+b0-xpath,frozen,1,T002,crm,M0,0,True,0.6649,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T002.json
+b0-xpath,frozen,1,T003,crm,M0,0,True,1.252,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T003.json
+b0-xpath,frozen,1,T004,order,M0,0,True,1.1665,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T004.json
+b0-xpath,frozen,1,T005,order,M0,0,True,0.7349,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T005.json
+b0-xpath,frozen,1,T006,order,M0,0,True,0.9544,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T006.json
+b0-xpath,frozen,1,T007,support,M0,0,True,0.7798,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T007.json
+b0-xpath,frozen,1,T008,support,M0,0,True,0.6867,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T008.json
+b0-xpath,frozen,1,T009,support,M0,0,True,0.6803,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T009.json
+b0-xpath,frozen,1,T010,chain,M0,0,True,2.0343,11,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T010.json
+b0-xpath,frozen,1,T011,crm,M0,0,True,0.8304,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T011.json
+b0-xpath,frozen,1,T012,crm,M0,0,True,0.6301,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T012.json
+b0-xpath,frozen,1,T013,crm,M0,0,True,1.2322,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T013.json
+b0-xpath,frozen,1,T014,order,M0,0,True,0.8896,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T014.json
+b0-xpath,frozen,1,T015,order,M0,0,True,0.7382,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T015.json
+b0-xpath,frozen,1,T016,order,M0,0,True,0.7107,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T016.json
+b0-xpath,frozen,1,T017,order,M0,0,True,0.7363,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T017.json
+b0-xpath,frozen,1,T018,order,M0,0,True,0.9044,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T018.json
+b0-xpath,frozen,1,T019,support,M0,0,True,0.6937,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T019.json
+b0-xpath,frozen,1,T020,support,M0,0,True,1.1455,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T020.json
+b0-xpath,frozen,1,T021,crm,M0,0,True,0.8504,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T021.json
+b0-xpath,frozen,1,T022,crm,M0,0,True,0.7252,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T022.json
+b0-xpath,frozen,1,T023,crm,M0,0,True,1.2792,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T023.json
+b0-xpath,frozen,1,T024,order,M0,0,True,1.2234,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T024.json
+b0-xpath,frozen,1,T025,order,M0,0,True,0.9197,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T025.json
+b0-xpath,frozen,1,T026,order,M0,0,True,0.979,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T026.json
+b0-xpath,frozen,1,T027,support,M0,0,True,0.7226,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T027.json
+b0-xpath,frozen,1,T028,support,M0,0,True,0.6538,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T028.json
+b0-xpath,frozen,1,T029,support,M0,0,True,1.0431,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T029.json
+b0-xpath,frozen,1,T030,chain,M0,0,True,2.1981,13,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T030.json
+b0-xpath,frozen,1,T031,crm,M0,0,True,1.3524,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T031.json
+b0-xpath,frozen,1,T032,crm,M0,0,True,1.1882,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T032.json
+b0-xpath,frozen,1,T033,order,M0,0,True,1.3248,8,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T033.json
+b0-xpath,frozen,1,T034,order,M0,0,True,0.8936,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T034.json
+b0-xpath,frozen,1,T035,order,M0,0,True,1.4305,11,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T035.json
+b0-xpath,frozen,1,T036,support,M0,0,True,1.3232,8,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T036.json
+b0-xpath,frozen,1,T037,support,M0,0,True,1.4539,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T037.json
+b0-xpath,frozen,1,T038,support,M0,0,True,0.7064,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T038.json
+b0-xpath,frozen,1,T039,chain,M0,0,True,2.6838,16,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T039.json
+b0-xpath,frozen,1,T040,chain,M0,0,True,2.7703,16,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b0-xpath/traces/T040.json
+b1,frozen,1,T001,crm,M0,0,True,0.8616,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T001.json
+b1,frozen,1,T002,crm,M0,0,True,0.6379,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T002.json
+b1,frozen,1,T003,crm,M0,0,True,1.326,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T003.json
+b1,frozen,1,T004,order,M0,0,True,1.2264,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T004.json
+b1,frozen,1,T005,order,M0,0,True,0.7089,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T005.json
+b1,frozen,1,T006,order,M0,0,True,0.8573,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T006.json
+b1,frozen,1,T007,support,M0,0,True,0.7387,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T007.json
+b1,frozen,1,T008,support,M0,0,True,0.7207,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T008.json
+b1,frozen,1,T009,support,M0,0,True,0.7145,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T009.json
+b1,frozen,1,T010,chain,M0,0,True,1.991,11,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T010.json
+b1,frozen,1,T011,crm,M0,0,True,0.8746,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T011.json
+b1,frozen,1,T012,crm,M0,0,True,0.6272,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T012.json
+b1,frozen,1,T013,crm,M0,0,True,1.4109,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T013.json
+b1,frozen,1,T014,order,M0,0,True,0.873,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T014.json
+b1,frozen,1,T015,order,M0,0,True,0.7314,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T015.json
+b1,frozen,1,T016,order,M0,0,True,0.6824,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T016.json
+b1,frozen,1,T017,order,M0,0,True,0.7301,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T017.json
+b1,frozen,1,T018,order,M0,0,True,0.9192,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T018.json
+b1,frozen,1,T019,support,M0,0,True,0.6961,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T019.json
+b1,frozen,1,T020,support,M0,0,True,1.1447,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T020.json
+b1,frozen,1,T021,crm,M0,0,True,0.8086,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T021.json
+b1,frozen,1,T022,crm,M0,0,True,0.6691,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T022.json
+b1,frozen,1,T023,crm,M0,0,True,1.2773,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T023.json
+b1,frozen,1,T024,order,M0,0,True,1.1832,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T024.json
+b1,frozen,1,T025,order,M0,0,True,0.7196,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T025.json
+b1,frozen,1,T026,order,M0,0,True,0.8866,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T026.json
+b1,frozen,1,T027,support,M0,0,True,0.7022,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T027.json
+b1,frozen,1,T028,support,M0,0,True,0.6847,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T028.json
+b1,frozen,1,T029,support,M0,0,True,1.0821,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T029.json
+b1,frozen,1,T030,chain,M0,0,True,2.3988,13,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T030.json
+b1,frozen,1,T031,crm,M0,0,True,1.3982,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T031.json
+b1,frozen,1,T032,crm,M0,0,True,1.3138,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T032.json
+b1,frozen,1,T033,order,M0,0,True,1.3397,8,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T033.json
+b1,frozen,1,T034,order,M0,0,True,0.8944,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T034.json
+b1,frozen,1,T035,order,M0,0,True,1.4999,11,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T035.json
+b1,frozen,1,T036,support,M0,0,True,1.2991,8,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T036.json
+b1,frozen,1,T037,support,M0,0,True,1.4893,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T037.json
+b1,frozen,1,T038,support,M0,0,True,0.7213,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T038.json
+b1,frozen,1,T039,chain,M0,0,True,2.703,16,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T039.json
+b1,frozen,1,T040,chain,M0,0,True,2.8817,16,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/b1/traces/T040.json
+a1,frozen,1,T001,crm,M0,0,True,0.7896,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T001.json
+a1,frozen,1,T002,crm,M0,0,True,0.6706,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T002.json
+a1,frozen,1,T003,crm,M0,0,True,1.2002,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T003.json
+a1,frozen,1,T004,order,M0,0,True,1.1967,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T004.json
+a1,frozen,1,T005,order,M0,0,True,0.7311,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T005.json
+a1,frozen,1,T006,order,M0,0,True,0.9195,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T006.json
+a1,frozen,1,T007,support,M0,0,True,0.7531,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T007.json
+a1,frozen,1,T008,support,M0,0,True,0.6495,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T008.json
+a1,frozen,1,T009,support,M0,0,True,0.6293,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T009.json
+a1,frozen,1,T010,chain,M0,0,True,1.8813,11,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T010.json
+a1,frozen,1,T011,crm,M0,0,True,0.8361,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T011.json
+a1,frozen,1,T012,crm,M0,0,True,0.6609,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T012.json
+a1,frozen,1,T013,crm,M0,0,True,1.2247,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T013.json
+a1,frozen,1,T014,order,M0,0,True,0.9775,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T014.json
+a1,frozen,1,T015,order,M0,0,True,0.7276,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T015.json
+a1,frozen,1,T016,order,M0,0,True,0.6939,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T016.json
+a1,frozen,1,T017,order,M0,0,True,0.7258,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T017.json
+a1,frozen,1,T018,order,M0,0,True,0.9265,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T018.json
+a1,frozen,1,T019,support,M0,0,True,0.7031,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T019.json
+a1,frozen,1,T020,support,M0,0,True,1.1202,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T020.json
+a1,frozen,1,T021,crm,M0,0,True,0.8552,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T021.json
+a1,frozen,1,T022,crm,M0,0,True,0.6687,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T022.json
+a1,frozen,1,T023,crm,M0,0,True,1.4117,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T023.json
+a1,frozen,1,T024,order,M0,0,True,1.2457,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T024.json
+a1,frozen,1,T025,order,M0,0,True,0.7432,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T025.json
+a1,frozen,1,T026,order,M0,0,True,0.9197,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T026.json
+a1,frozen,1,T027,support,M0,0,True,0.6836,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T027.json
+a1,frozen,1,T028,support,M0,0,True,0.7523,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T028.json
+a1,frozen,1,T029,support,M0,0,True,1.4425,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T029.json
+a1,frozen,1,T030,chain,M0,0,True,2.9581,13,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T030.json
+a1,frozen,1,T031,crm,M0,0,True,1.4214,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T031.json
+a1,frozen,1,T032,crm,M0,0,True,1.3389,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T032.json
+a1,frozen,1,T033,order,M0,0,True,1.3426,8,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T033.json
+a1,frozen,1,T034,order,M0,0,True,0.917,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T034.json
+a1,frozen,1,T035,order,M0,0,True,1.5112,11,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T035.json
+a1,frozen,1,T036,support,M0,0,True,1.392,8,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T036.json
+a1,frozen,1,T037,support,M0,0,True,1.3602,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T037.json
+a1,frozen,1,T038,support,M0,0,True,0.6923,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T038.json
+a1,frozen,1,T039,chain,M0,0,True,2.6726,16,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T039.json
+a1,frozen,1,T040,chain,M0,0,True,2.7363,16,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/M0-0/frozen-1/a1/traces/T040.json
+b0-css,frozen,1,T001,crm,W5_ID,17,False,0.1435,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T001.json
+b0-css,frozen,1,T002,crm,W5_ID,17,False,0.1526,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T002.json
+b0-css,frozen,1,T003,crm,W5_ID,17,False,0.1362,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T003.json
+b0-css,frozen,1,T004,order,W5_ID,17,False,0.1716,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T004.json
+b0-css,frozen,1,T005,order,W5_ID,17,False,0.4019,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T005.json
+b0-css,frozen,1,T006,order,W5_ID,17,False,0.1533,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T006.json
+b0-css,frozen,1,T007,support,W5_ID,17,False,0.1257,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T007.json
+b0-css,frozen,1,T008,support,W5_ID,17,False,0.36,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T008.json
+b0-css,frozen,1,T009,support,W5_ID,17,False,0.3809,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T009.json
+b0-css,frozen,1,T010,chain,W5_ID,17,False,0.1516,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T010.json
+b0-css,frozen,1,T011,crm,W5_ID,17,False,0.1485,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T011.json
+b0-css,frozen,1,T012,crm,W5_ID,17,False,0.1486,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T012.json
+b0-css,frozen,1,T013,crm,W5_ID,17,False,0.1424,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T013.json
+b0-css,frozen,1,T014,order,W5_ID,17,False,0.1679,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T014.json
+b0-css,frozen,1,T015,order,W5_ID,17,False,0.5342,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T015.json
+b0-css,frozen,1,T016,order,W5_ID,17,False,0.4154,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T016.json
+b0-css,frozen,1,T017,order,W5_ID,17,False,0.4317,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T017.json
+b0-css,frozen,1,T018,order,W5_ID,17,False,0.1753,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T018.json
+b0-css,frozen,1,T019,support,W5_ID,17,False,0.3719,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T019.json
+b0-css,frozen,1,T020,support,W5_ID,17,False,0.1336,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T020.json
+b0-css,frozen,1,T021,crm,W5_ID,17,False,0.147,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T021.json
+b0-css,frozen,1,T022,crm,W5_ID,17,False,0.1514,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T022.json
+b0-css,frozen,1,T023,crm,W5_ID,17,False,0.1702,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T023.json
+b0-css,frozen,1,T024,order,W5_ID,17,False,0.1663,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T024.json
+b0-css,frozen,1,T025,order,W5_ID,17,False,0.4131,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T025.json
+b0-css,frozen,1,T026,order,W5_ID,17,False,0.1723,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T026.json
+b0-css,frozen,1,T027,support,W5_ID,17,False,0.3833,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T027.json
+b0-css,frozen,1,T028,support,W5_ID,17,False,0.3717,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T028.json
+b0-css,frozen,1,T029,support,W5_ID,17,False,0.1297,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T029.json
+b0-css,frozen,1,T030,chain,W5_ID,17,False,0.1437,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T030.json
+b0-css,frozen,1,T031,crm,W5_ID,17,False,0.1583,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T031.json
+b0-css,frozen,1,T032,crm,W5_ID,17,False,0.1606,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T032.json
+b0-css,frozen,1,T033,order,W5_ID,17,False,0.4086,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T033.json
+b0-css,frozen,1,T034,order,W5_ID,17,False,0.1617,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T034.json
+b0-css,frozen,1,T035,order,W5_ID,17,False,0.1677,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T035.json
+b0-css,frozen,1,T036,support,W5_ID,17,False,0.3755,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T036.json
+b0-css,frozen,1,T037,support,W5_ID,17,False,0.1257,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T037.json
+b0-css,frozen,1,T038,support,W5_ID,17,False,0.3636,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T038.json
+b0-css,frozen,1,T039,chain,W5_ID,17,False,0.1465,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T039.json
+b0-css,frozen,1,T040,chain,W5_ID,17,False,0.154,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-css/traces/T040.json
+b0-xpath,frozen,1,T001,crm,W5_ID,17,True,0.8631,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T001.json
+b0-xpath,frozen,1,T002,crm,W5_ID,17,True,0.6743,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T002.json
+b0-xpath,frozen,1,T003,crm,W5_ID,17,True,1.1514,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T003.json
+b0-xpath,frozen,1,T004,order,W5_ID,17,True,1.1835,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T004.json
+b0-xpath,frozen,1,T005,order,W5_ID,17,True,0.7421,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T005.json
+b0-xpath,frozen,1,T006,order,W5_ID,17,True,0.9938,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T006.json
+b0-xpath,frozen,1,T007,support,W5_ID,17,True,0.8025,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T007.json
+b0-xpath,frozen,1,T008,support,W5_ID,17,True,0.6525,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T008.json
+b0-xpath,frozen,1,T009,support,W5_ID,17,True,0.6585,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T009.json
+b0-xpath,frozen,1,T010,chain,W5_ID,17,True,2.0316,11,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T010.json
+b0-xpath,frozen,1,T011,crm,W5_ID,17,True,0.828,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T011.json
+b0-xpath,frozen,1,T012,crm,W5_ID,17,True,0.6751,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T012.json
+b0-xpath,frozen,1,T013,crm,W5_ID,17,True,1.3333,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T013.json
+b0-xpath,frozen,1,T014,order,W5_ID,17,True,0.9231,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T014.json
+b0-xpath,frozen,1,T015,order,W5_ID,17,True,0.831,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T015.json
+b0-xpath,frozen,1,T016,order,W5_ID,17,True,0.8257,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T016.json
+b0-xpath,frozen,1,T017,order,W5_ID,17,True,0.7118,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T017.json
+b0-xpath,frozen,1,T018,order,W5_ID,17,True,0.9333,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T018.json
+b0-xpath,frozen,1,T019,support,W5_ID,17,True,0.7201,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T019.json
+b0-xpath,frozen,1,T020,support,W5_ID,17,True,1.144,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T020.json
+b0-xpath,frozen,1,T021,crm,W5_ID,17,True,0.8553,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T021.json
+b0-xpath,frozen,1,T022,crm,W5_ID,17,True,0.7015,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T022.json
+b0-xpath,frozen,1,T023,crm,W5_ID,17,True,1.2816,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T023.json
+b0-xpath,frozen,1,T024,order,W5_ID,17,True,1.1813,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T024.json
+b0-xpath,frozen,1,T025,order,W5_ID,17,True,0.7604,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T025.json
+b0-xpath,frozen,1,T026,order,W5_ID,17,True,0.9485,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T026.json
+b0-xpath,frozen,1,T027,support,W5_ID,17,True,0.7266,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T027.json
+b0-xpath,frozen,1,T028,support,W5_ID,17,True,0.7271,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T028.json
+b0-xpath,frozen,1,T029,support,W5_ID,17,True,1.0706,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T029.json
+b0-xpath,frozen,1,T030,chain,W5_ID,17,True,2.2893,13,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T030.json
+b0-xpath,frozen,1,T031,crm,W5_ID,17,True,1.4914,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T031.json
+b0-xpath,frozen,1,T032,crm,W5_ID,17,True,1.2493,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T032.json
+b0-xpath,frozen,1,T033,order,W5_ID,17,True,1.3919,8,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T033.json
+b0-xpath,frozen,1,T034,order,W5_ID,17,True,0.9561,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T034.json
+b0-xpath,frozen,1,T035,order,W5_ID,17,True,1.6002,11,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T035.json
+b0-xpath,frozen,1,T036,support,W5_ID,17,True,1.338,8,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T036.json
+b0-xpath,frozen,1,T037,support,W5_ID,17,True,1.4936,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T037.json
+b0-xpath,frozen,1,T038,support,W5_ID,17,True,0.7242,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T038.json
+b0-xpath,frozen,1,T039,chain,W5_ID,17,True,2.7295,16,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T039.json
+b0-xpath,frozen,1,T040,chain,W5_ID,17,True,3.118,16,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b0-xpath/traces/T040.json
+b1,frozen,1,T001,crm,W5_ID,17,True,0.8886,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T001.json
+b1,frozen,1,T002,crm,W5_ID,17,True,0.7441,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T002.json
+b1,frozen,1,T003,crm,W5_ID,17,True,1.2938,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T003.json
+b1,frozen,1,T004,order,W5_ID,17,True,1.2255,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T004.json
+b1,frozen,1,T005,order,W5_ID,17,True,0.7364,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T005.json
+b1,frozen,1,T006,order,W5_ID,17,True,1.0146,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T006.json
+b1,frozen,1,T007,support,W5_ID,17,True,0.8519,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T007.json
+b1,frozen,1,T008,support,W5_ID,17,True,0.6968,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T008.json
+b1,frozen,1,T009,support,W5_ID,17,True,0.7336,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T009.json
+b1,frozen,1,T010,chain,W5_ID,17,True,2.107,11,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T010.json
+b1,frozen,1,T011,crm,W5_ID,17,True,0.8708,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T011.json
+b1,frozen,1,T012,crm,W5_ID,17,True,0.7329,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T012.json
+b1,frozen,1,T013,crm,W5_ID,17,True,1.3231,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T013.json
+b1,frozen,1,T014,order,W5_ID,17,True,0.9488,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T014.json
+b1,frozen,1,T015,order,W5_ID,17,True,0.7557,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T015.json
+b1,frozen,1,T016,order,W5_ID,17,True,0.7522,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T016.json
+b1,frozen,1,T017,order,W5_ID,17,True,0.73,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T017.json
+b1,frozen,1,T018,order,W5_ID,17,True,0.9661,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T018.json
+b1,frozen,1,T019,support,W5_ID,17,True,0.7143,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T019.json
+b1,frozen,1,T020,support,W5_ID,17,True,1.0935,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T020.json
+b1,frozen,1,T021,crm,W5_ID,17,True,0.8507,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T021.json
+b1,frozen,1,T022,crm,W5_ID,17,True,0.6855,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T022.json
+b1,frozen,1,T023,crm,W5_ID,17,True,1.2465,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T023.json
+b1,frozen,1,T024,order,W5_ID,17,True,1.4453,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T024.json
+b1,frozen,1,T025,order,W5_ID,17,True,0.8455,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T025.json
+b1,frozen,1,T026,order,W5_ID,17,True,0.9771,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T026.json
+b1,frozen,1,T027,support,W5_ID,17,True,0.7014,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T027.json
+b1,frozen,1,T028,support,W5_ID,17,True,0.7059,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T028.json
+b1,frozen,1,T029,support,W5_ID,17,True,1.0864,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T029.json
+b1,frozen,1,T030,chain,W5_ID,17,True,2.4173,13,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T030.json
+b1,frozen,1,T031,crm,W5_ID,17,True,1.5316,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T031.json
+b1,frozen,1,T032,crm,W5_ID,17,True,1.6114,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T032.json
+b1,frozen,1,T033,order,W5_ID,17,True,1.4285,8,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T033.json
+b1,frozen,1,T034,order,W5_ID,17,True,0.9428,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T034.json
+b1,frozen,1,T035,order,W5_ID,17,True,1.6275,11,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T035.json
+b1,frozen,1,T036,support,W5_ID,17,True,1.3792,8,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T036.json
+b1,frozen,1,T037,support,W5_ID,17,True,1.5468,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T037.json
+b1,frozen,1,T038,support,W5_ID,17,True,0.747,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T038.json
+b1,frozen,1,T039,chain,W5_ID,17,True,2.8847,16,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T039.json
+b1,frozen,1,T040,chain,W5_ID,17,True,3.0971,16,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/b1/traces/T040.json
+a1,frozen,1,T001,crm,W5_ID,17,True,1.6813,6,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T001.json
+a1,frozen,1,T002,crm,W5_ID,17,True,1.0319,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T002.json
+a1,frozen,1,T003,crm,W5_ID,17,True,1.6335,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T003.json
+a1,frozen,1,T004,order,W5_ID,17,True,1.9979,9,0,8,8,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T004.json
+a1,frozen,1,T005,order,W5_ID,17,True,1.0135,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T005.json
+a1,frozen,1,T006,order,W5_ID,17,True,1.8513,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T006.json
+a1,frozen,1,T007,support,W5_ID,17,True,1.8016,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T007.json
+a1,frozen,1,T008,support,W5_ID,17,True,1.4549,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T008.json
+a1,frozen,1,T009,support,W5_ID,17,True,1.3156,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T009.json
+a1,frozen,1,T010,chain,W5_ID,17,True,4.2385,11,0,9,9,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T010.json
+a1,frozen,1,T011,crm,W5_ID,17,True,1.312,6,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T011.json
+a1,frozen,1,T012,crm,W5_ID,17,True,0.8891,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T012.json
+a1,frozen,1,T013,crm,W5_ID,17,True,1.8645,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T013.json
+a1,frozen,1,T014,order,W5_ID,17,True,1.6936,6,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T014.json
+a1,frozen,1,T015,order,W5_ID,17,True,1.5287,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T015.json
+a1,frozen,1,T016,order,W5_ID,17,True,1.3017,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T016.json
+a1,frozen,1,T017,order,W5_ID,17,True,1.328,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T017.json
+a1,frozen,1,T018,order,W5_ID,17,True,2.0257,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T018.json
+a1,frozen,1,T019,support,W5_ID,17,True,0.934,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T019.json
+a1,frozen,1,T020,support,W5_ID,17,True,1.9261,7,0,6,6,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T020.json
+a1,frozen,1,T021,crm,W5_ID,17,True,1.2898,6,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T021.json
+a1,frozen,1,T022,crm,W5_ID,17,True,1.0447,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T022.json
+a1,frozen,1,T023,crm,W5_ID,17,True,1.8735,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T023.json
+a1,frozen,1,T024,order,W5_ID,17,True,1.9723,9,0,8,8,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T024.json
+a1,frozen,1,T025,order,W5_ID,17,True,0.8705,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T025.json
+a1,frozen,1,T026,order,W5_ID,17,True,1.7063,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T026.json
+a1,frozen,1,T027,support,W5_ID,17,True,1.0419,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T027.json
+a1,frozen,1,T028,support,W5_ID,17,True,1.097,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T028.json
+a1,frozen,1,T029,support,W5_ID,17,True,2.0802,7,0,6,6,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T029.json
+a1,frozen,1,T030,chain,W5_ID,17,True,3.5335,13,0,11,11,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T030.json
+a1,frozen,1,T031,crm,W5_ID,17,True,2.0059,9,0,7,7,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T031.json
+a1,frozen,1,T032,crm,W5_ID,17,True,1.6514,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T032.json
+a1,frozen,1,T033,order,W5_ID,17,True,1.9161,8,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T033.json
+a1,frozen,1,T034,order,W5_ID,17,True,1.499,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T034.json
+a1,frozen,1,T035,order,W5_ID,17,True,2.5496,11,0,10,10,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T035.json
+a1,frozen,1,T036,support,W5_ID,17,True,1.5534,8,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T036.json
+a1,frozen,1,T037,support,W5_ID,17,True,2.1274,9,0,8,8,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T037.json
+a1,frozen,1,T038,support,W5_ID,17,True,0.8392,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T038.json
+a1,frozen,1,T039,chain,W5_ID,17,True,4.4685,16,0,14,14,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T039.json
+a1,frozen,1,T040,chain,W5_ID,17,True,6.1309,16,0,14,14,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-17/frozen-1/a1/traces/T040.json
+b0-css,frozen,1,T001,crm,W5_TEXT,17,True,1.2725,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T001.json
+b0-css,frozen,1,T002,crm,W5_TEXT,17,True,0.7903,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T002.json
+b0-css,frozen,1,T003,crm,W5_TEXT,17,True,1.4423,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T003.json
+b0-css,frozen,1,T004,order,W5_TEXT,17,True,1.4282,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T004.json
+b0-css,frozen,1,T005,order,W5_TEXT,17,True,0.7355,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T005.json
+b0-css,frozen,1,T006,order,W5_TEXT,17,True,0.9263,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T006.json
+b0-css,frozen,1,T007,support,W5_TEXT,17,True,0.7956,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T007.json
+b0-css,frozen,1,T008,support,W5_TEXT,17,True,0.6491,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T008.json
+b0-css,frozen,1,T009,support,W5_TEXT,17,True,0.7401,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T009.json
+b0-css,frozen,1,T010,chain,W5_TEXT,17,True,2.2595,11,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T010.json
+b0-css,frozen,1,T011,crm,W5_TEXT,17,True,0.9154,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T011.json
+b0-css,frozen,1,T012,crm,W5_TEXT,17,True,0.7202,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T012.json
+b0-css,frozen,1,T013,crm,W5_TEXT,17,True,1.2948,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T013.json
+b0-css,frozen,1,T014,order,W5_TEXT,17,True,0.9898,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T014.json
+b0-css,frozen,1,T015,order,W5_TEXT,17,True,0.7349,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T015.json
+b0-css,frozen,1,T016,order,W5_TEXT,17,True,0.7628,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T016.json
+b0-css,frozen,1,T017,order,W5_TEXT,17,True,0.7285,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T017.json
+b0-css,frozen,1,T018,order,W5_TEXT,17,True,0.986,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T018.json
+b0-css,frozen,1,T019,support,W5_TEXT,17,True,0.7271,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T019.json
+b0-css,frozen,1,T020,support,W5_TEXT,17,True,1.151,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T020.json
+b0-css,frozen,1,T021,crm,W5_TEXT,17,True,0.8087,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T021.json
+b0-css,frozen,1,T022,crm,W5_TEXT,17,True,0.704,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T022.json
+b0-css,frozen,1,T023,crm,W5_TEXT,17,True,1.3299,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T023.json
+b0-css,frozen,1,T024,order,W5_TEXT,17,True,1.2028,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T024.json
+b0-css,frozen,1,T025,order,W5_TEXT,17,True,0.8601,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T025.json
+b0-css,frozen,1,T026,order,W5_TEXT,17,True,0.983,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T026.json
+b0-css,frozen,1,T027,support,W5_TEXT,17,True,0.7335,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T027.json
+b0-css,frozen,1,T028,support,W5_TEXT,17,True,0.6874,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T028.json
+b0-css,frozen,1,T029,support,W5_TEXT,17,True,1.1712,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T029.json
+b0-css,frozen,1,T030,chain,W5_TEXT,17,True,2.6126,13,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T030.json
+b0-css,frozen,1,T031,crm,W5_TEXT,17,True,1.7364,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T031.json
+b0-css,frozen,1,T032,crm,W5_TEXT,17,True,1.3453,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T032.json
+b0-css,frozen,1,T033,order,W5_TEXT,17,True,1.9045,8,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T033.json
+b0-css,frozen,1,T034,order,W5_TEXT,17,True,0.994,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T034.json
+b0-css,frozen,1,T035,order,W5_TEXT,17,True,1.8883,11,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T035.json
+b0-css,frozen,1,T036,support,W5_TEXT,17,True,1.6911,8,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T036.json
+b0-css,frozen,1,T037,support,W5_TEXT,17,True,1.4416,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T037.json
+b0-css,frozen,1,T038,support,W5_TEXT,17,True,0.7444,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T038.json
+b0-css,frozen,1,T039,chain,W5_TEXT,17,True,2.9773,16,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T039.json
+b0-css,frozen,1,T040,chain,W5_TEXT,17,True,3.1617,16,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-css/traces/T040.json
+b0-xpath,frozen,1,T001,crm,W5_TEXT,17,False,0.1412,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T001.json
+b0-xpath,frozen,1,T002,crm,W5_TEXT,17,False,0.1703,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T002.json
+b0-xpath,frozen,1,T003,crm,W5_TEXT,17,False,0.1642,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T003.json
+b0-xpath,frozen,1,T004,order,W5_TEXT,17,False,0.1852,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T004.json
+b0-xpath,frozen,1,T005,order,W5_TEXT,17,False,0.6562,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T005.json
+b0-xpath,frozen,1,T006,order,W5_TEXT,17,False,0.2621,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T006.json
+b0-xpath,frozen,1,T007,support,W5_TEXT,17,False,0.3265,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T007.json
+b0-xpath,frozen,1,T008,support,W5_TEXT,17,False,0.7388,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T008.json
+b0-xpath,frozen,1,T009,support,W5_TEXT,17,False,0.7252,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T009.json
+b0-xpath,frozen,1,T010,chain,W5_TEXT,17,False,0.222,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T010.json
+b0-xpath,frozen,1,T011,crm,W5_TEXT,17,False,0.2039,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T011.json
+b0-xpath,frozen,1,T012,crm,W5_TEXT,17,False,0.3288,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T012.json
+b0-xpath,frozen,1,T013,crm,W5_TEXT,17,False,0.2595,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T013.json
+b0-xpath,frozen,1,T014,order,W5_TEXT,17,False,0.2477,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T014.json
+b0-xpath,frozen,1,T015,order,W5_TEXT,17,False,0.6874,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T015.json
+b0-xpath,frozen,1,T016,order,W5_TEXT,17,False,0.5686,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T016.json
+b0-xpath,frozen,1,T017,order,W5_TEXT,17,False,0.5737,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T017.json
+b0-xpath,frozen,1,T018,order,W5_TEXT,17,False,0.2963,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T018.json
+b0-xpath,frozen,1,T019,support,W5_TEXT,17,False,0.5045,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T019.json
+b0-xpath,frozen,1,T020,support,W5_TEXT,17,False,0.2804,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T020.json
+b0-xpath,frozen,1,T021,crm,W5_TEXT,17,False,0.2043,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T021.json
+b0-xpath,frozen,1,T022,crm,W5_TEXT,17,False,0.2425,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T022.json
+b0-xpath,frozen,1,T023,crm,W5_TEXT,17,False,0.1617,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T023.json
+b0-xpath,frozen,1,T024,order,W5_TEXT,17,False,0.2058,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T024.json
+b0-xpath,frozen,1,T025,order,W5_TEXT,17,False,0.4994,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T025.json
+b0-xpath,frozen,1,T026,order,W5_TEXT,17,False,0.1636,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T026.json
+b0-xpath,frozen,1,T027,support,W5_TEXT,17,False,0.5891,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T027.json
+b0-xpath,frozen,1,T028,support,W5_TEXT,17,False,0.4128,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T028.json
+b0-xpath,frozen,1,T029,support,W5_TEXT,17,False,0.1468,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T029.json
+b0-xpath,frozen,1,T030,chain,W5_TEXT,17,False,0.1572,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T030.json
+b0-xpath,frozen,1,T031,crm,W5_TEXT,17,False,0.1805,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T031.json
+b0-xpath,frozen,1,T032,crm,W5_TEXT,17,False,0.1729,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T032.json
+b0-xpath,frozen,1,T033,order,W5_TEXT,17,False,0.4271,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T033.json
+b0-xpath,frozen,1,T034,order,W5_TEXT,17,False,0.16,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T034.json
+b0-xpath,frozen,1,T035,order,W5_TEXT,17,False,0.1683,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T035.json
+b0-xpath,frozen,1,T036,support,W5_TEXT,17,False,0.3894,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T036.json
+b0-xpath,frozen,1,T037,support,W5_TEXT,17,False,0.1422,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T037.json
+b0-xpath,frozen,1,T038,support,W5_TEXT,17,False,0.39,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T038.json
+b0-xpath,frozen,1,T039,chain,W5_TEXT,17,False,0.1626,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T039.json
+b0-xpath,frozen,1,T040,chain,W5_TEXT,17,False,0.1581,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b0-xpath/traces/T040.json
+b1,frozen,1,T001,crm,W5_TEXT,17,False,0.158,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T001.json
+b1,frozen,1,T002,crm,W5_TEXT,17,False,0.175,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T002.json
+b1,frozen,1,T003,crm,W5_TEXT,17,False,0.1598,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T003.json
+b1,frozen,1,T004,order,W5_TEXT,17,False,0.1795,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T004.json
+b1,frozen,1,T005,order,W5_TEXT,17,False,0.4301,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T005.json
+b1,frozen,1,T006,order,W5_TEXT,17,False,0.1796,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T006.json
+b1,frozen,1,T007,support,W5_TEXT,17,False,0.157,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T007.json
+b1,frozen,1,T008,support,W5_TEXT,17,False,0.4094,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T008.json
+b1,frozen,1,T009,support,W5_TEXT,17,False,0.3948,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T009.json
+b1,frozen,1,T010,chain,W5_TEXT,17,False,0.1791,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T010.json
+b1,frozen,1,T011,crm,W5_TEXT,17,False,0.1586,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T011.json
+b1,frozen,1,T012,crm,W5_TEXT,17,False,0.1682,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T012.json
+b1,frozen,1,T013,crm,W5_TEXT,17,False,0.1795,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T013.json
+b1,frozen,1,T014,order,W5_TEXT,17,False,0.1761,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T014.json
+b1,frozen,1,T015,order,W5_TEXT,17,False,0.4406,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T015.json
+b1,frozen,1,T016,order,W5_TEXT,17,False,0.452,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T016.json
+b1,frozen,1,T017,order,W5_TEXT,17,False,0.4372,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T017.json
+b1,frozen,1,T018,order,W5_TEXT,17,False,0.1756,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T018.json
+b1,frozen,1,T019,support,W5_TEXT,17,False,0.3846,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T019.json
+b1,frozen,1,T020,support,W5_TEXT,17,False,0.1469,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T020.json
+b1,frozen,1,T021,crm,W5_TEXT,17,False,0.1409,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T021.json
+b1,frozen,1,T022,crm,W5_TEXT,17,False,0.1777,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T022.json
+b1,frozen,1,T023,crm,W5_TEXT,17,False,0.1728,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T023.json
+b1,frozen,1,T024,order,W5_TEXT,17,False,0.1606,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T024.json
+b1,frozen,1,T025,order,W5_TEXT,17,False,0.3971,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T025.json
+b1,frozen,1,T026,order,W5_TEXT,17,False,0.1658,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T026.json
+b1,frozen,1,T027,support,W5_TEXT,17,False,0.3691,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T027.json
+b1,frozen,1,T028,support,W5_TEXT,17,False,0.4171,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T028.json
+b1,frozen,1,T029,support,W5_TEXT,17,False,0.1417,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T029.json
+b1,frozen,1,T030,chain,W5_TEXT,17,False,0.1673,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T030.json
+b1,frozen,1,T031,crm,W5_TEXT,17,False,0.1534,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T031.json
+b1,frozen,1,T032,crm,W5_TEXT,17,False,0.1559,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T032.json
+b1,frozen,1,T033,order,W5_TEXT,17,False,0.4061,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T033.json
+b1,frozen,1,T034,order,W5_TEXT,17,False,0.1659,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T034.json
+b1,frozen,1,T035,order,W5_TEXT,17,False,0.1686,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T035.json
+b1,frozen,1,T036,support,W5_TEXT,17,False,0.3776,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T036.json
+b1,frozen,1,T037,support,W5_TEXT,17,False,0.1358,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T037.json
+b1,frozen,1,T038,support,W5_TEXT,17,False,0.408,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T038.json
+b1,frozen,1,T039,chain,W5_TEXT,17,False,0.1619,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T039.json
+b1,frozen,1,T040,chain,W5_TEXT,17,False,0.1478,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/b1/traces/T040.json
+a1,frozen,1,T001,crm,W5_TEXT,17,True,0.8644,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T001.json
+a1,frozen,1,T002,crm,W5_TEXT,17,True,0.6663,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T002.json
+a1,frozen,1,T003,crm,W5_TEXT,17,True,1.2739,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T003.json
+a1,frozen,1,T004,order,W5_TEXT,17,True,1.3162,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T004.json
+a1,frozen,1,T005,order,W5_TEXT,17,True,0.7322,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T005.json
+a1,frozen,1,T006,order,W5_TEXT,17,True,0.91,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T006.json
+a1,frozen,1,T007,support,W5_TEXT,17,True,0.765,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T007.json
+a1,frozen,1,T008,support,W5_TEXT,17,True,0.7545,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T008.json
+a1,frozen,1,T009,support,W5_TEXT,17,True,0.6628,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T009.json
+a1,frozen,1,T010,chain,W5_TEXT,17,True,1.9422,11,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T010.json
+a1,frozen,1,T011,crm,W5_TEXT,17,True,0.8391,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T011.json
+a1,frozen,1,T012,crm,W5_TEXT,17,True,0.6506,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T012.json
+a1,frozen,1,T013,crm,W5_TEXT,17,True,1.2855,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T013.json
+a1,frozen,1,T014,order,W5_TEXT,17,True,0.951,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T014.json
+a1,frozen,1,T015,order,W5_TEXT,17,True,0.6581,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T015.json
+a1,frozen,1,T016,order,W5_TEXT,17,True,0.712,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T016.json
+a1,frozen,1,T017,order,W5_TEXT,17,True,0.7001,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T017.json
+a1,frozen,1,T018,order,W5_TEXT,17,True,0.9263,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T018.json
+a1,frozen,1,T019,support,W5_TEXT,17,True,0.8582,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T019.json
+a1,frozen,1,T020,support,W5_TEXT,17,True,1.4366,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T020.json
+a1,frozen,1,T021,crm,W5_TEXT,17,True,1.0672,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T021.json
+a1,frozen,1,T022,crm,W5_TEXT,17,True,0.6783,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T022.json
+a1,frozen,1,T023,crm,W5_TEXT,17,True,1.2206,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T023.json
+a1,frozen,1,T024,order,W5_TEXT,17,True,1.1775,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T024.json
+a1,frozen,1,T025,order,W5_TEXT,17,True,0.7261,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T025.json
+a1,frozen,1,T026,order,W5_TEXT,17,True,0.9134,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T026.json
+a1,frozen,1,T027,support,W5_TEXT,17,True,0.6894,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T027.json
+a1,frozen,1,T028,support,W5_TEXT,17,True,0.6444,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T028.json
+a1,frozen,1,T029,support,W5_TEXT,17,True,1.1088,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T029.json
+a1,frozen,1,T030,chain,W5_TEXT,17,True,2.3401,13,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T030.json
+a1,frozen,1,T031,crm,W5_TEXT,17,True,1.3313,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T031.json
+a1,frozen,1,T032,crm,W5_TEXT,17,True,1.1851,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T032.json
+a1,frozen,1,T033,order,W5_TEXT,17,True,1.3658,8,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T033.json
+a1,frozen,1,T034,order,W5_TEXT,17,True,0.8682,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T034.json
+a1,frozen,1,T035,order,W5_TEXT,17,True,1.5403,11,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T035.json
+a1,frozen,1,T036,support,W5_TEXT,17,True,1.2869,8,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T036.json
+a1,frozen,1,T037,support,W5_TEXT,17,True,1.4615,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T037.json
+a1,frozen,1,T038,support,W5_TEXT,17,True,0.7063,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T038.json
+a1,frozen,1,T039,chain,W5_TEXT,17,True,2.7541,16,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T039.json
+a1,frozen,1,T040,chain,W5_TEXT,17,True,2.9146,16,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_TEXT-17/frozen-1/a1/traces/T040.json
+b0-css,frozen,1,T001,crm,W5_STRUCTURE,17,True,0.8738,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T001.json
+b0-css,frozen,1,T002,crm,W5_STRUCTURE,17,True,0.7048,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T002.json
+b0-css,frozen,1,T003,crm,W5_STRUCTURE,17,True,1.298,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T003.json
+b0-css,frozen,1,T004,order,W5_STRUCTURE,17,True,1.1966,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T004.json
+b0-css,frozen,1,T005,order,W5_STRUCTURE,17,True,0.7241,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T005.json
+b0-css,frozen,1,T006,order,W5_STRUCTURE,17,True,0.9549,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T006.json
+b0-css,frozen,1,T007,support,W5_STRUCTURE,17,True,0.7908,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T007.json
+b0-css,frozen,1,T008,support,W5_STRUCTURE,17,True,0.7042,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T008.json
+b0-css,frozen,1,T009,support,W5_STRUCTURE,17,True,0.6719,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T009.json
+b0-css,frozen,1,T010,chain,W5_STRUCTURE,17,True,1.9995,11,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T010.json
+b0-css,frozen,1,T011,crm,W5_STRUCTURE,17,True,0.8482,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T011.json
+b0-css,frozen,1,T012,crm,W5_STRUCTURE,17,True,0.6925,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T012.json
+b0-css,frozen,1,T013,crm,W5_STRUCTURE,17,True,1.2801,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T013.json
+b0-css,frozen,1,T014,order,W5_STRUCTURE,17,True,0.9327,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T014.json
+b0-css,frozen,1,T015,order,W5_STRUCTURE,17,True,0.7165,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T015.json
+b0-css,frozen,1,T016,order,W5_STRUCTURE,17,True,0.7099,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T016.json
+b0-css,frozen,1,T017,order,W5_STRUCTURE,17,True,0.7489,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T017.json
+b0-css,frozen,1,T018,order,W5_STRUCTURE,17,True,1.1788,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T018.json
+b0-css,frozen,1,T019,support,W5_STRUCTURE,17,True,0.7374,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T019.json
+b0-css,frozen,1,T020,support,W5_STRUCTURE,17,True,1.0985,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T020.json
+b0-css,frozen,1,T021,crm,W5_STRUCTURE,17,True,0.8432,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T021.json
+b0-css,frozen,1,T022,crm,W5_STRUCTURE,17,True,0.7134,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T022.json
+b0-css,frozen,1,T023,crm,W5_STRUCTURE,17,True,1.3287,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T023.json
+b0-css,frozen,1,T024,order,W5_STRUCTURE,17,True,1.1998,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T024.json
+b0-css,frozen,1,T025,order,W5_STRUCTURE,17,True,0.7586,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T025.json
+b0-css,frozen,1,T026,order,W5_STRUCTURE,17,True,0.9886,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T026.json
+b0-css,frozen,1,T027,support,W5_STRUCTURE,17,True,0.7122,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T027.json
+b0-css,frozen,1,T028,support,W5_STRUCTURE,17,True,0.7041,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T028.json
+b0-css,frozen,1,T029,support,W5_STRUCTURE,17,True,1.2803,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T029.json
+b0-css,frozen,1,T030,chain,W5_STRUCTURE,17,True,2.3507,13,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T030.json
+b0-css,frozen,1,T031,crm,W5_STRUCTURE,17,True,1.3611,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T031.json
+b0-css,frozen,1,T032,crm,W5_STRUCTURE,17,True,1.1711,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T032.json
+b0-css,frozen,1,T033,order,W5_STRUCTURE,17,True,1.32,8,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T033.json
+b0-css,frozen,1,T034,order,W5_STRUCTURE,17,True,0.9411,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T034.json
+b0-css,frozen,1,T035,order,W5_STRUCTURE,17,True,1.5708,11,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T035.json
+b0-css,frozen,1,T036,support,W5_STRUCTURE,17,True,1.3646,8,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T036.json
+b0-css,frozen,1,T037,support,W5_STRUCTURE,17,True,1.651,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T037.json
+b0-css,frozen,1,T038,support,W5_STRUCTURE,17,True,0.4953,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T038.json
+b0-css,frozen,1,T039,chain,W5_STRUCTURE,17,True,1.8143,16,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T039.json
+b0-css,frozen,1,T040,chain,W5_STRUCTURE,17,True,2.2349,16,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-css/traces/T040.json
+b0-xpath,frozen,1,T001,crm,W5_STRUCTURE,17,False,0.2173,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T001.json
+b0-xpath,frozen,1,T002,crm,W5_STRUCTURE,17,False,0.0865,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T002.json
+b0-xpath,frozen,1,T003,crm,W5_STRUCTURE,17,False,0.0884,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T003.json
+b0-xpath,frozen,1,T004,order,W5_STRUCTURE,17,False,0.2535,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T004.json
+b0-xpath,frozen,1,T005,order,W5_STRUCTURE,17,False,0.2328,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T005.json
+b0-xpath,frozen,1,T006,order,W5_STRUCTURE,17,False,0.0967,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T006.json
+b0-xpath,frozen,1,T007,support,W5_STRUCTURE,17,False,0.2037,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T007.json
+b0-xpath,frozen,1,T008,support,W5_STRUCTURE,17,False,0.2146,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T008.json
+b0-xpath,frozen,1,T009,support,W5_STRUCTURE,17,False,0.2979,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T009.json
+b0-xpath,frozen,1,T010,chain,W5_STRUCTURE,17,False,0.1417,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T010.json
+b0-xpath,frozen,1,T011,crm,W5_STRUCTURE,17,False,0.2067,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T011.json
+b0-xpath,frozen,1,T012,crm,W5_STRUCTURE,17,False,0.0855,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T012.json
+b0-xpath,frozen,1,T013,crm,W5_STRUCTURE,17,False,0.0845,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T013.json
+b0-xpath,frozen,1,T014,order,W5_STRUCTURE,17,False,0.2382,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T014.json
+b0-xpath,frozen,1,T015,order,W5_STRUCTURE,17,False,0.2196,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T015.json
+b0-xpath,frozen,1,T016,order,W5_STRUCTURE,17,False,0.2313,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T016.json
+b0-xpath,frozen,1,T017,order,W5_STRUCTURE,17,False,0.2335,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T017.json
+b0-xpath,frozen,1,T018,order,W5_STRUCTURE,17,False,0.0923,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T018.json
+b0-xpath,frozen,1,T019,support,W5_STRUCTURE,17,False,0.2268,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T019.json
+b0-xpath,frozen,1,T020,support,W5_STRUCTURE,17,False,0.2608,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T020.json
+b0-xpath,frozen,1,T021,crm,W5_STRUCTURE,17,False,0.2115,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T021.json
+b0-xpath,frozen,1,T022,crm,W5_STRUCTURE,17,False,0.0874,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T022.json
+b0-xpath,frozen,1,T023,crm,W5_STRUCTURE,17,False,0.0737,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T023.json
+b0-xpath,frozen,1,T024,order,W5_STRUCTURE,17,False,0.277,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T024.json
+b0-xpath,frozen,1,T025,order,W5_STRUCTURE,17,False,0.2507,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T025.json
+b0-xpath,frozen,1,T026,order,W5_STRUCTURE,17,False,0.1004,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T026.json
+b0-xpath,frozen,1,T027,support,W5_STRUCTURE,17,False,0.236,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T027.json
+b0-xpath,frozen,1,T028,support,W5_STRUCTURE,17,False,0.2491,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T028.json
+b0-xpath,frozen,1,T029,support,W5_STRUCTURE,17,False,0.2599,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T029.json
+b0-xpath,frozen,1,T030,chain,W5_STRUCTURE,17,False,0.1236,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T030.json
+b0-xpath,frozen,1,T031,crm,W5_STRUCTURE,17,False,0.225,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T031.json
+b0-xpath,frozen,1,T032,crm,W5_STRUCTURE,17,False,0.0807,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T032.json
+b0-xpath,frozen,1,T033,order,W5_STRUCTURE,17,False,0.2271,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T033.json
+b0-xpath,frozen,1,T034,order,W5_STRUCTURE,17,False,0.0897,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T034.json
+b0-xpath,frozen,1,T035,order,W5_STRUCTURE,17,False,0.2456,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T035.json
+b0-xpath,frozen,1,T036,support,W5_STRUCTURE,17,False,0.2109,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T036.json
+b0-xpath,frozen,1,T037,support,W5_STRUCTURE,17,False,0.2104,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T037.json
+b0-xpath,frozen,1,T038,support,W5_STRUCTURE,17,False,0.2175,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T038.json
+b0-xpath,frozen,1,T039,chain,W5_STRUCTURE,17,False,0.2128,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T039.json
+b0-xpath,frozen,1,T040,chain,W5_STRUCTURE,17,False,0.0771,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b0-xpath/traces/T040.json
+b1,frozen,1,T001,crm,W5_STRUCTURE,17,True,0.5715,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T001.json
+b1,frozen,1,T002,crm,W5_STRUCTURE,17,True,0.4493,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T002.json
+b1,frozen,1,T003,crm,W5_STRUCTURE,17,True,0.837,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T003.json
+b1,frozen,1,T004,order,W5_STRUCTURE,17,True,0.7753,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T004.json
+b1,frozen,1,T005,order,W5_STRUCTURE,17,True,0.4966,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T005.json
+b1,frozen,1,T006,order,W5_STRUCTURE,17,True,0.6174,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T006.json
+b1,frozen,1,T007,support,W5_STRUCTURE,17,True,0.5155,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T007.json
+b1,frozen,1,T008,support,W5_STRUCTURE,17,True,0.5652,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T008.json
+b1,frozen,1,T009,support,W5_STRUCTURE,17,True,0.4623,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T009.json
+b1,frozen,1,T010,chain,W5_STRUCTURE,17,True,1.6232,11,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T010.json
+b1,frozen,1,T011,crm,W5_STRUCTURE,17,True,0.9486,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T011.json
+b1,frozen,1,T012,crm,W5_STRUCTURE,17,True,1.0151,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T012.json
+b1,frozen,1,T013,crm,W5_STRUCTURE,17,True,1.8362,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T013.json
+b1,frozen,1,T014,order,W5_STRUCTURE,17,True,0.9477,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T014.json
+b1,frozen,1,T015,order,W5_STRUCTURE,17,True,0.755,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T015.json
+b1,frozen,1,T016,order,W5_STRUCTURE,17,True,0.8081,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T016.json
+b1,frozen,1,T017,order,W5_STRUCTURE,17,True,0.8213,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T017.json
+b1,frozen,1,T018,order,W5_STRUCTURE,17,True,1.1756,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T018.json
+b1,frozen,1,T019,support,W5_STRUCTURE,17,True,0.7242,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T019.json
+b1,frozen,1,T020,support,W5_STRUCTURE,17,True,1.2041,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T020.json
+b1,frozen,1,T021,crm,W5_STRUCTURE,17,True,0.9455,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T021.json
+b1,frozen,1,T022,crm,W5_STRUCTURE,17,True,0.9527,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T022.json
+b1,frozen,1,T023,crm,W5_STRUCTURE,17,True,1.9302,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T023.json
+b1,frozen,1,T024,order,W5_STRUCTURE,17,True,2.1065,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T024.json
+b1,frozen,1,T025,order,W5_STRUCTURE,17,True,0.7752,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T025.json
+b1,frozen,1,T026,order,W5_STRUCTURE,17,True,1.4273,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T026.json
+b1,frozen,1,T027,support,W5_STRUCTURE,17,True,3.1072,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T027.json
+b1,frozen,1,T028,support,W5_STRUCTURE,17,True,1.6531,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T028.json
+b1,frozen,1,T029,support,W5_STRUCTURE,17,True,5.4086,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T029.json
+b1,frozen,1,T030,chain,W5_STRUCTURE,17,True,6.6042,13,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T030.json
+b1,frozen,1,T031,crm,W5_STRUCTURE,17,True,2.73,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T031.json
+b1,frozen,1,T032,crm,W5_STRUCTURE,17,True,2.1591,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T032.json
+b1,frozen,1,T033,order,W5_STRUCTURE,17,True,3.9424,8,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T033.json
+b1,frozen,1,T034,order,W5_STRUCTURE,17,True,3.1999,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T034.json
+b1,frozen,1,T035,order,W5_STRUCTURE,17,True,2.8494,11,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T035.json
+b1,frozen,1,T036,support,W5_STRUCTURE,17,True,2.0263,8,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T036.json
+b1,frozen,1,T037,support,W5_STRUCTURE,17,True,2.7944,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T037.json
+b1,frozen,1,T038,support,W5_STRUCTURE,17,True,1.0316,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T038.json
+b1,frozen,1,T039,chain,W5_STRUCTURE,17,True,3.7989,16,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T039.json
+b1,frozen,1,T040,chain,W5_STRUCTURE,17,True,4.1177,16,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/b1/traces/T040.json
+a1,frozen,1,T001,crm,W5_STRUCTURE,17,True,0.9702,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T001.json
+a1,frozen,1,T002,crm,W5_STRUCTURE,17,True,0.7533,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T002.json
+a1,frozen,1,T003,crm,W5_STRUCTURE,17,True,2.0828,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T003.json
+a1,frozen,1,T004,order,W5_STRUCTURE,17,True,1.643,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T004.json
+a1,frozen,1,T005,order,W5_STRUCTURE,17,True,0.8367,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T005.json
+a1,frozen,1,T006,order,W5_STRUCTURE,17,True,1.0661,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T006.json
+a1,frozen,1,T007,support,W5_STRUCTURE,17,True,0.8605,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T007.json
+a1,frozen,1,T008,support,W5_STRUCTURE,17,True,0.915,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T008.json
+a1,frozen,1,T009,support,W5_STRUCTURE,17,True,0.8854,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T009.json
+a1,frozen,1,T010,chain,W5_STRUCTURE,17,True,3.1438,11,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T010.json
+a1,frozen,1,T011,crm,W5_STRUCTURE,17,True,1.7618,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T011.json
+a1,frozen,1,T012,crm,W5_STRUCTURE,17,True,1.6105,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T012.json
+a1,frozen,1,T013,crm,W5_STRUCTURE,17,True,3.0362,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T013.json
+a1,frozen,1,T014,order,W5_STRUCTURE,17,True,1.0597,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T014.json
+a1,frozen,1,T015,order,W5_STRUCTURE,17,True,0.8131,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T015.json
+a1,frozen,1,T016,order,W5_STRUCTURE,17,True,0.9574,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T016.json
+a1,frozen,1,T017,order,W5_STRUCTURE,17,True,0.7748,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T017.json
+a1,frozen,1,T018,order,W5_STRUCTURE,17,True,1.1204,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T018.json
+a1,frozen,1,T019,support,W5_STRUCTURE,17,True,0.7699,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T019.json
+a1,frozen,1,T020,support,W5_STRUCTURE,17,True,1.1483,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T020.json
+a1,frozen,1,T021,crm,W5_STRUCTURE,17,True,1.2694,6,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T021.json
+a1,frozen,1,T022,crm,W5_STRUCTURE,17,True,1.4068,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T022.json
+a1,frozen,1,T023,crm,W5_STRUCTURE,17,True,1.9607,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T023.json
+a1,frozen,1,T024,order,W5_STRUCTURE,17,True,1.9791,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T024.json
+a1,frozen,1,T025,order,W5_STRUCTURE,17,True,0.8128,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T025.json
+a1,frozen,1,T026,order,W5_STRUCTURE,17,True,1.4601,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T026.json
+a1,frozen,1,T027,support,W5_STRUCTURE,17,True,1.0064,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T027.json
+a1,frozen,1,T028,support,W5_STRUCTURE,17,True,0.7485,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T028.json
+a1,frozen,1,T029,support,W5_STRUCTURE,17,True,1.1793,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T029.json
+a1,frozen,1,T030,chain,W5_STRUCTURE,17,True,2.769,13,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T030.json
+a1,frozen,1,T031,crm,W5_STRUCTURE,17,True,4.574,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T031.json
+a1,frozen,1,T032,crm,W5_STRUCTURE,17,True,3.168,7,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T032.json
+a1,frozen,1,T033,order,W5_STRUCTURE,17,True,2.7904,8,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T033.json
+a1,frozen,1,T034,order,W5_STRUCTURE,17,True,1.3755,5,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T034.json
+a1,frozen,1,T035,order,W5_STRUCTURE,17,True,2.5584,11,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T035.json
+a1,frozen,1,T036,support,W5_STRUCTURE,17,True,1.5132,8,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T036.json
+a1,frozen,1,T037,support,W5_STRUCTURE,17,True,1.7997,9,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T037.json
+a1,frozen,1,T038,support,W5_STRUCTURE,17,True,0.8111,4,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T038.json
+a1,frozen,1,T039,chain,W5_STRUCTURE,17,True,4.8871,16,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T039.json
+a1,frozen,1,T040,chain,W5_STRUCTURE,17,True,4.7991,16,0,0,0,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_STRUCTURE-17/frozen-1/a1/traces/T040.json
+b0-css,frozen,1,T001,crm,W5_COMBINED,18,False,0.168,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T001.json
+b0-css,frozen,1,T002,crm,W5_COMBINED,18,False,0.2869,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T002.json
+b0-css,frozen,1,T003,crm,W5_COMBINED,18,False,0.175,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T003.json
+b0-css,frozen,1,T004,order,W5_COMBINED,18,False,0.2052,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T004.json
+b0-css,frozen,1,T005,order,W5_COMBINED,18,False,0.4561,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T005.json
+b0-css,frozen,1,T006,order,W5_COMBINED,18,False,0.1987,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T006.json
+b0-css,frozen,1,T007,support,W5_COMBINED,18,False,0.1693,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T007.json
+b0-css,frozen,1,T008,support,W5_COMBINED,18,False,0.4716,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T008.json
+b0-css,frozen,1,T009,support,W5_COMBINED,18,False,0.4549,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T009.json
+b0-css,frozen,1,T010,chain,W5_COMBINED,18,False,0.1818,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T010.json
+b0-css,frozen,1,T011,crm,W5_COMBINED,18,False,0.187,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T011.json
+b0-css,frozen,1,T012,crm,W5_COMBINED,18,False,0.1817,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T012.json
+b0-css,frozen,1,T013,crm,W5_COMBINED,18,False,0.2078,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T013.json
+b0-css,frozen,1,T014,order,W5_COMBINED,18,False,0.2007,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T014.json
+b0-css,frozen,1,T015,order,W5_COMBINED,18,False,0.4976,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T015.json
+b0-css,frozen,1,T016,order,W5_COMBINED,18,False,0.6898,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T016.json
+b0-css,frozen,1,T017,order,W5_COMBINED,18,False,0.775,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T017.json
+b0-css,frozen,1,T018,order,W5_COMBINED,18,False,0.2488,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T018.json
+b0-css,frozen,1,T019,support,W5_COMBINED,18,False,0.4227,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T019.json
+b0-css,frozen,1,T020,support,W5_COMBINED,18,False,0.1643,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T020.json
+b0-css,frozen,1,T021,crm,W5_COMBINED,18,False,0.1955,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T021.json
+b0-css,frozen,1,T022,crm,W5_COMBINED,18,False,0.1853,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T022.json
+b0-css,frozen,1,T023,crm,W5_COMBINED,18,False,0.1849,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T023.json
+b0-css,frozen,1,T024,order,W5_COMBINED,18,False,0.2097,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T024.json
+b0-css,frozen,1,T025,order,W5_COMBINED,18,False,0.4696,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T025.json
+b0-css,frozen,1,T026,order,W5_COMBINED,18,False,0.2,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T026.json
+b0-css,frozen,1,T027,support,W5_COMBINED,18,False,0.4608,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T027.json
+b0-css,frozen,1,T028,support,W5_COMBINED,18,False,0.4222,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T028.json
+b0-css,frozen,1,T029,support,W5_COMBINED,18,False,0.1647,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T029.json
+b0-css,frozen,1,T030,chain,W5_COMBINED,18,False,0.2005,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T030.json
+b0-css,frozen,1,T031,crm,W5_COMBINED,18,False,0.1824,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T031.json
+b0-css,frozen,1,T032,crm,W5_COMBINED,18,False,0.1897,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T032.json
+b0-css,frozen,1,T033,order,W5_COMBINED,18,False,0.4825,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T033.json
+b0-css,frozen,1,T034,order,W5_COMBINED,18,False,0.205,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T034.json
+b0-css,frozen,1,T035,order,W5_COMBINED,18,False,0.3787,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T035.json
+b0-css,frozen,1,T036,support,W5_COMBINED,18,False,0.4428,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T036.json
+b0-css,frozen,1,T037,support,W5_COMBINED,18,False,0.1573,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T037.json
+b0-css,frozen,1,T038,support,W5_COMBINED,18,False,0.4302,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T038.json
+b0-css,frozen,1,T039,chain,W5_COMBINED,18,False,0.1683,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T039.json
+b0-css,frozen,1,T040,chain,W5_COMBINED,18,False,0.2007,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-css/traces/T040.json
+b0-xpath,frozen,1,T001,crm,W5_COMBINED,18,False,0.1677,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T001.json
+b0-xpath,frozen,1,T002,crm,W5_COMBINED,18,False,0.1752,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T002.json
+b0-xpath,frozen,1,T003,crm,W5_COMBINED,18,False,0.1632,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T003.json
+b0-xpath,frozen,1,T004,order,W5_COMBINED,18,False,0.1952,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T004.json
+b0-xpath,frozen,1,T005,order,W5_COMBINED,18,False,0.4698,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T005.json
+b0-xpath,frozen,1,T006,order,W5_COMBINED,18,False,0.209,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T006.json
+b0-xpath,frozen,1,T007,support,W5_COMBINED,18,False,0.1735,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T007.json
+b0-xpath,frozen,1,T008,support,W5_COMBINED,18,False,0.4125,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T008.json
+b0-xpath,frozen,1,T009,support,W5_COMBINED,18,False,0.45,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T009.json
+b0-xpath,frozen,1,T010,chain,W5_COMBINED,18,False,0.1879,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T010.json
+b0-xpath,frozen,1,T011,crm,W5_COMBINED,18,False,0.1671,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T011.json
+b0-xpath,frozen,1,T012,crm,W5_COMBINED,18,False,0.1793,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T012.json
+b0-xpath,frozen,1,T013,crm,W5_COMBINED,18,False,0.1739,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T013.json
+b0-xpath,frozen,1,T014,order,W5_COMBINED,18,False,0.1973,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T014.json
+b0-xpath,frozen,1,T015,order,W5_COMBINED,18,False,0.4417,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T015.json
+b0-xpath,frozen,1,T016,order,W5_COMBINED,18,False,0.4747,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T016.json
+b0-xpath,frozen,1,T017,order,W5_COMBINED,18,False,0.4612,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T017.json
+b0-xpath,frozen,1,T018,order,W5_COMBINED,18,False,0.1904,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T018.json
+b0-xpath,frozen,1,T019,support,W5_COMBINED,18,False,0.4383,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T019.json
+b0-xpath,frozen,1,T020,support,W5_COMBINED,18,False,0.1651,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T020.json
+b0-xpath,frozen,1,T021,crm,W5_COMBINED,18,False,0.1859,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T021.json
+b0-xpath,frozen,1,T022,crm,W5_COMBINED,18,False,0.1798,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T022.json
+b0-xpath,frozen,1,T023,crm,W5_COMBINED,18,False,0.1832,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T023.json
+b0-xpath,frozen,1,T024,order,W5_COMBINED,18,False,0.2036,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T024.json
+b0-xpath,frozen,1,T025,order,W5_COMBINED,18,False,0.4523,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T025.json
+b0-xpath,frozen,1,T026,order,W5_COMBINED,18,False,0.1972,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T026.json
+b0-xpath,frozen,1,T027,support,W5_COMBINED,18,False,0.4096,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T027.json
+b0-xpath,frozen,1,T028,support,W5_COMBINED,18,False,0.4332,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T028.json
+b0-xpath,frozen,1,T029,support,W5_COMBINED,18,False,0.165,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T029.json
+b0-xpath,frozen,1,T030,chain,W5_COMBINED,18,False,0.1834,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T030.json
+b0-xpath,frozen,1,T031,crm,W5_COMBINED,18,False,0.1798,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T031.json
+b0-xpath,frozen,1,T032,crm,W5_COMBINED,18,False,0.201,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T032.json
+b0-xpath,frozen,1,T033,order,W5_COMBINED,18,False,0.5136,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T033.json
+b0-xpath,frozen,1,T034,order,W5_COMBINED,18,False,0.1975,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T034.json
+b0-xpath,frozen,1,T035,order,W5_COMBINED,18,False,0.3495,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T035.json
+b0-xpath,frozen,1,T036,support,W5_COMBINED,18,False,0.5812,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T036.json
+b0-xpath,frozen,1,T037,support,W5_COMBINED,18,False,0.1886,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T037.json
+b0-xpath,frozen,1,T038,support,W5_COMBINED,18,False,0.4559,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T038.json
+b0-xpath,frozen,1,T039,chain,W5_COMBINED,18,False,0.1878,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T039.json
+b0-xpath,frozen,1,T040,chain,W5_COMBINED,18,False,0.3333,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b0-xpath/traces/T040.json
+b1,frozen,1,T001,crm,W5_COMBINED,18,False,0.3214,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T001.json
+b1,frozen,1,T002,crm,W5_COMBINED,18,False,0.3472,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T002.json
+b1,frozen,1,T003,crm,W5_COMBINED,18,False,0.1912,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T003.json
+b1,frozen,1,T004,order,W5_COMBINED,18,False,0.2189,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T004.json
+b1,frozen,1,T005,order,W5_COMBINED,18,False,0.529,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T005.json
+b1,frozen,1,T006,order,W5_COMBINED,18,False,0.2296,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T006.json
+b1,frozen,1,T007,support,W5_COMBINED,18,False,0.1658,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T007.json
+b1,frozen,1,T008,support,W5_COMBINED,18,False,0.4251,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T008.json
+b1,frozen,1,T009,support,W5_COMBINED,18,False,0.4489,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T009.json
+b1,frozen,1,T010,chain,W5_COMBINED,18,False,0.1918,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T010.json
+b1,frozen,1,T011,crm,W5_COMBINED,18,False,0.197,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T011.json
+b1,frozen,1,T012,crm,W5_COMBINED,18,False,0.2071,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T012.json
+b1,frozen,1,T013,crm,W5_COMBINED,18,False,0.195,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T013.json
+b1,frozen,1,T014,order,W5_COMBINED,18,False,0.2043,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T014.json
+b1,frozen,1,T015,order,W5_COMBINED,18,False,0.5006,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T015.json
+b1,frozen,1,T016,order,W5_COMBINED,18,False,0.5439,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T016.json
+b1,frozen,1,T017,order,W5_COMBINED,18,False,0.5002,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T017.json
+b1,frozen,1,T018,order,W5_COMBINED,18,False,0.3248,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T018.json
+b1,frozen,1,T019,support,W5_COMBINED,18,False,0.5715,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T019.json
+b1,frozen,1,T020,support,W5_COMBINED,18,False,0.188,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T020.json
+b1,frozen,1,T021,crm,W5_COMBINED,18,False,0.3168,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T021.json
+b1,frozen,1,T022,crm,W5_COMBINED,18,False,0.4515,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T022.json
+b1,frozen,1,T023,crm,W5_COMBINED,18,False,0.2696,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T023.json
+b1,frozen,1,T024,order,W5_COMBINED,18,False,0.2821,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T024.json
+b1,frozen,1,T025,order,W5_COMBINED,18,False,0.5247,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T025.json
+b1,frozen,1,T026,order,W5_COMBINED,18,False,0.2292,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T026.json
+b1,frozen,1,T027,support,W5_COMBINED,18,False,0.451,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T027.json
+b1,frozen,1,T028,support,W5_COMBINED,18,False,0.4544,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T028.json
+b1,frozen,1,T029,support,W5_COMBINED,18,False,0.1645,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T029.json
+b1,frozen,1,T030,chain,W5_COMBINED,18,False,0.1734,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T030.json
+b1,frozen,1,T031,crm,W5_COMBINED,18,False,0.3476,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T031.json
+b1,frozen,1,T032,crm,W5_COMBINED,18,False,0.1933,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T032.json
+b1,frozen,1,T033,order,W5_COMBINED,18,False,0.4804,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T033.json
+b1,frozen,1,T034,order,W5_COMBINED,18,False,0.2019,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T034.json
+b1,frozen,1,T035,order,W5_COMBINED,18,False,0.2038,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T035.json
+b1,frozen,1,T036,support,W5_COMBINED,18,False,0.4974,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T036.json
+b1,frozen,1,T037,support,W5_COMBINED,18,False,0.1908,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T037.json
+b1,frozen,1,T038,support,W5_COMBINED,18,False,0.4998,2,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T038.json
+b1,frozen,1,T039,chain,W5_COMBINED,18,False,0.1865,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T039.json
+b1,frozen,1,T040,chain,W5_COMBINED,18,False,0.4733,1,0,1,0,0,0,0,missing_locator,ValueError: missing_locator,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/b1/traces/T040.json
+a1,frozen,1,T001,crm,W5_COMBINED,18,True,2.2332,6,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T001.json
+a1,frozen,1,T002,crm,W5_COMBINED,18,True,1.6146,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T002.json
+a1,frozen,1,T003,crm,W5_COMBINED,18,True,2.074,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T003.json
+a1,frozen,1,T004,order,W5_COMBINED,18,False,1.3742,5,0,5,4,0,0,1,guard_rejected,ValueError: guard_rejected,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T004.json
+a1,frozen,1,T005,order,W5_COMBINED,18,True,1.0257,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T005.json
+a1,frozen,1,T006,order,W5_COMBINED,18,True,1.6293,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T006.json
+a1,frozen,1,T007,support,W5_COMBINED,18,True,1.3371,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T007.json
+a1,frozen,1,T008,support,W5_COMBINED,18,True,1.1859,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T008.json
+a1,frozen,1,T009,support,W5_COMBINED,18,True,1.3702,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T009.json
+a1,frozen,1,T010,chain,W5_COMBINED,18,True,3.7418,11,0,9,9,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T010.json
+a1,frozen,1,T011,crm,W5_COMBINED,18,True,1.7818,6,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T011.json
+a1,frozen,1,T012,crm,W5_COMBINED,18,True,1.3484,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T012.json
+a1,frozen,1,T013,crm,W5_COMBINED,18,True,1.8693,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T013.json
+a1,frozen,1,T014,order,W5_COMBINED,18,True,1.6737,6,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T014.json
+a1,frozen,1,T015,order,W5_COMBINED,18,True,1.0126,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T015.json
+a1,frozen,1,T016,order,W5_COMBINED,18,True,1.0519,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T016.json
+a1,frozen,1,T017,order,W5_COMBINED,18,True,1.0222,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T017.json
+a1,frozen,1,T018,order,W5_COMBINED,18,True,2.0257,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T018.json
+a1,frozen,1,T019,support,W5_COMBINED,18,True,0.9493,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T019.json
+a1,frozen,1,T020,support,W5_COMBINED,18,True,3.4377,7,0,6,6,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T020.json
+a1,frozen,1,T021,crm,W5_COMBINED,18,True,7.1868,6,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T021.json
+a1,frozen,1,T022,crm,W5_COMBINED,18,True,4.0891,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T022.json
+a1,frozen,1,T023,crm,W5_COMBINED,18,True,2.4503,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T023.json
+a1,frozen,1,T024,order,W5_COMBINED,18,False,1.8859,5,0,5,4,0,0,1,guard_rejected,ValueError: guard_rejected,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T024.json
+a1,frozen,1,T025,order,W5_COMBINED,18,True,1.516,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T025.json
+a1,frozen,1,T026,order,W5_COMBINED,18,True,2.6174,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T026.json
+a1,frozen,1,T027,support,W5_COMBINED,18,True,1.0613,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T027.json
+a1,frozen,1,T028,support,W5_COMBINED,18,True,1.024,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T028.json
+a1,frozen,1,T029,support,W5_COMBINED,18,True,1.7399,7,0,6,6,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T029.json
+a1,frozen,1,T030,chain,W5_COMBINED,18,True,5.1183,13,0,11,11,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T030.json
+a1,frozen,1,T031,crm,W5_COMBINED,18,True,3.5508,9,0,7,7,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T031.json
+a1,frozen,1,T032,crm,W5_COMBINED,18,True,2.9722,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T032.json
+a1,frozen,1,T033,order,W5_COMBINED,18,True,1.9925,8,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T033.json
+a1,frozen,1,T034,order,W5_COMBINED,18,True,1.9464,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T034.json
+a1,frozen,1,T035,order,W5_COMBINED,18,False,1.5577,5,0,5,4,0,0,1,guard_rejected,ValueError: guard_rejected,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T035.json
+a1,frozen,1,T036,support,W5_COMBINED,18,True,3.0131,8,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T036.json
+a1,frozen,1,T037,support,W5_COMBINED,18,True,3.4409,9,0,8,8,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T037.json
+a1,frozen,1,T038,support,W5_COMBINED,18,True,0.949,4,0,2,2,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T038.json
+a1,frozen,1,T039,chain,W5_COMBINED,18,True,5.7984,16,0,14,14,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T039.json
+a1,frozen,1,T040,chain,W5_COMBINED,18,True,5.7716,16,0,14,14,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-18/frozen-1/a1/traces/T040.json

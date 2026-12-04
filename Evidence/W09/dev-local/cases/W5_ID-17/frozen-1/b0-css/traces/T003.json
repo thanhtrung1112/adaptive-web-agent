@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "case": {
+    "task_id": "T003",
+    "task_sha256": "52c0d58225637f98a7f06c11df0fed377083b5017104bd2f2275a524fd3cd639",
+    "seed": "seed_v1",
+    "seed_sha256_lf": "638bb0fa96d8e603f7604d40b07d6703b3d0438e9c61205de45cb8c04dddf888",
+    "app_and_checker_sha256": "c9adfe05d6b193c6192304f9603a15825ade1754eaf7ef1465a75318b3a84d90",
+    "mutation": "W5_ID",
+    "mutation_seed": 17
+  },
+  "agent": "b0-css",
+  "success": false,
+  "steps": [
+    {
+      "index": 0,
+      "request": {
+        "action": "navigate",
+        "url": "/customers"
+      },
+      "target": null,
+      "before_url": null,
+      "after_url": "/customers?mutation=W5_ID&seed=17",
+      "success": true,
+      "decision": null,
+      "seconds": 0.0541
+    }
+  ],
+  "precheck": {
+    "passed": false,
+    "message": "/api/customers?email=nguyen.dung@example.com: phone='0900000002' (cần '0987654321')",
+    "api": {
+      "/api/customers?email=nguyen.dung@example.com": {
+        "count": 1,
+        "customers": [
+          {
+            "id": 2,
+            "name": "Nguyễn Văn Dũng",
+            "email": "nguyen.dung@example.com",
+            "phone": "0900000002"
+          }
+        ]
+      }
+    },
+    "csv_sha256_lf": null
+  },
+  "error": "ValueError: missing_locator",
+  "seconds": 0.1362,
+  "verification": {
+    "passed": false,
+    "message": "/api/customers?email=nguyen.dung@example.com: phone='0900000002' (cần '0987654321')",
+    "api": {
+      "/api/customers?email=nguyen.dung@example.com": {
+        "count": 1,
+        "customers": [
+          {
+            "id": 2,
+            "name": "Nguyễn Văn Dũng",
+            "email": "nguyen.dung@example.com",
+            "phone": "0900000002"
+          }
+        ]
+      }
+    },
+    "csv_sha256_lf": null
+  },
+  "download": null
+}

@@ -60,6 +60,10 @@ và kết quả 40 lượt chạy ở `results/w2/`.
 
 Benchmark nội bộ (CRM / Order / Support) có nhiều phiên bản DOM/UI gây vỡ locator, dùng để so sánh selector truyền thống (CSS/XPath/Playwright) với agent dùng semantic DOM + LLM và self-healing.
 
+## Ablation tuần 9
+
+Xem [giao thức và báo cáo W9](docs/weekly/W9.md) và [Evidence W09](Evidence/W09/README.md) để đối chiếu các cấu hình định vị trên cùng 40 tác vụ MiniBiz, xem trace mẫu và chạy lại benchmark.
+
 ## Cấu trúc
 - `docs/`    Đặc tả benchmark, ADR, báo cáo tuần
 - `tasks/`   Schema và danh sách task

@@ -1,0 +1,106 @@
+{
+  "dev-local": {
+    "cases/W5_ID-17/frozen-1/b0-css/traces/T003.json": {
+      "configuration": "b0-css",
+      "task_id": "T003",
+      "mutation": "W5_ID",
+      "seed": 17,
+      "success": false,
+      "failure": "missing_locator",
+      "recovered": 0,
+      "wrong_selection": 0
+    },
+    "cases/W5_ID-17/frozen-1/b1/traces/T003.json": {
+      "configuration": "b1",
+      "task_id": "T003",
+      "mutation": "W5_ID",
+      "seed": 17,
+      "success": true,
+      "failure": "",
+      "recovered": 0,
+      "wrong_selection": 0
+    },
+    "cases/W5_ID-17/frozen-1/a1/traces/T003.json": {
+      "configuration": "a1",
+      "task_id": "T003",
+      "mutation": "W5_ID",
+      "seed": 17,
+      "success": true,
+      "failure": "",
+      "recovered": 5,
+      "wrong_selection": 0
+    },
+    "cases/W5_COMBINED-18/frozen-1/a1/traces/T004.json": {
+      "configuration": "a1",
+      "task_id": "T004",
+      "mutation": "W5_COMBINED",
+      "seed": 18,
+      "success": false,
+      "failure": "guard_rejected",
+      "recovered": 4,
+      "wrong_selection": 0
+    },
+    "cases/W5_COMBINED-18/frozen-1/a1/traces/T010.json": {
+      "configuration": "a1",
+      "task_id": "T010",
+      "mutation": "W5_COMBINED",
+      "seed": 18,
+      "success": true,
+      "failure": "",
+      "recovered": 9,
+      "wrong_selection": 0
+    },
+    "cases/W5_COMBINED-18/frozen-1/a1/traces/T024.json": {
+      "configuration": "a1",
+      "task_id": "T024",
+      "mutation": "W5_COMBINED",
+      "seed": 18,
+      "success": false,
+      "failure": "guard_rejected",
+      "recovered": 4,
+      "wrong_selection": 0
+    },
+    "cases/W5_COMBINED-18/frozen-1/a1/traces/T035.json": {
+      "configuration": "a1",
+      "task_id": "T035",
+      "mutation": "W5_COMBINED",
+      "seed": 18,
+      "success": false,
+      "failure": "guard_rejected",
+      "recovered": 4,
+      "wrong_selection": 0
+    }
+  },
+  "dev-live": {
+    "cases/W5_COMBINED-18/frozen-1/a2/traces/T004.json": {
+      "configuration": "a2",
+      "task_id": "T004",
+      "mutation": "W5_COMBINED",
+      "seed": 18,
+      "success": false,
+      "failure": "guard_rejected",
+      "recovered": 4,
+      "wrong_selection": 0
+    },
+    "cases/W5_COMBINED-18/frozen-1/a2/traces/T024.json": {
+      "configuration": "a2",
+      "task_id": "T024",
+      "mutation": "W5_COMBINED",
+      "seed": 18,
+      "success": false,
+      "failure": "guard_rejected",
+      "recovered": 4,
+      "wrong_selection": 0
+    },
+    "cases/W5_COMBINED-18/frozen-1/a2/traces/T035.json": {
+      "configuration": "a2",
+      "task_id": "T035",
+      "mutation": "W5_COMBINED",
+      "seed": 18,
+      "success": false,
+      "failure": "guard_rejected",
+      "recovered": 4,
+      "wrong_selection": 0
+    }
+  }
+}

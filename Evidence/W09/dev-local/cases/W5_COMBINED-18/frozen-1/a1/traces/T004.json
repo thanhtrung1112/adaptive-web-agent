@@ -1,0 +1,347 @@
+{
+  "version": 1,
+  "case": {
+    "task_id": "T004",
+    "task_sha256": "e3ba4d864b2a9f1e379e762ab5aef62f3e7d20fc5fcea76779c87ff247e1cbf6",
+    "seed": "seed_v1",
+    "seed_sha256_lf": "638bb0fa96d8e603f7604d40b07d6703b3d0438e9c61205de45cb8c04dddf888",
+    "app_and_checker_sha256": "c9adfe05d6b193c6192304f9603a15825ade1754eaf7ef1465a75318b3a84d90",
+    "mutation": "W5_COMBINED",
+    "mutation_seed": 18
+  },
+  "agent": "a1",
+  "success": false,
+  "steps": [
+    {
+      "index": 0,
+      "request": {
+        "action": "navigate",
+        "url": "/orders"
+      },
+      "target": null,
+      "before_url": null,
+      "after_url": "/orders?mutation=W5_COMBINED&seed=18",
+      "success": true,
+      "decision": null,
+      "seconds": 0.0737
+    },
+    {
+      "index": 1,
+      "request": {
+        "action": "click",
+        "locator": {
+          "strategy": "xpath",
+          "value": "/html[1]/body[1]/main[1]/p[2]/span[1]/a[1]"
+        }
+      },
+      "target": {
+        "tag": "a",
+        "path": [
+          1,
+          2,
+          3,
+          0,
+          0
+        ],
+        "id": "m7bfc4250a52c03b3",
+        "name": null,
+        "type": null,
+        "href": "/orders/new",
+        "form": null,
+        "text": "Tạo đơn hàng mới",
+        "labels": []
+      },
+      "before_url": "/orders?mutation=W5_COMBINED&seed=18",
+      "after_url": "/orders/new",
+      "success": true,
+      "decision": {
+        "step": 1,
+        "locator_count": 0,
+        "recovery_needed": true,
+        "selected_correctly": true,
+        "completed": false,
+        "retry": 0,
+        "semantic": {
+          "status": "healed",
+          "eid": "e47",
+          "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='p'][2]/*[local-name()='span'][1]/*[local-name()='a'][1]",
+          "score": 0.706,
+          "margin": 0.174,
+          "reason": "",
+          "via": "score",
+          "top1_eid": "e47",
+          "topk": [
+            {
+              "eid": "e47",
+              "score": 0.706
+            },
+            {
+              "eid": "e18",
+              "score": 0.532
+            },
+            {
+              "eid": "e44",
+              "score": 0.5
+            }
+          ]
+        },
+        "semantic_guard": {
+          "found": true,
+          "score": 1.0,
+          "threshold": 0.2,
+          "likely_wrong": false,
+          "reason": "same_recorded_destination"
+        }
+      },
+      "seconds": 0.1685
+    },
+    {
+      "index": 2,
+      "request": {
+        "action": "select",
+        "locator": {
+          "strategy": "xpath",
+          "value": "/html[1]/body[1]/main[1]/form[1]/span[2]/select[1]"
+        },
+        "label": "Phạm Thu Hà — pham.ha@example.com"
+      },
+      "target": {
+        "tag": "select",
+        "path": [
+          1,
+          2,
+          1,
+          1,
+          0
+        ],
+        "id": "m8c6365faf594b509",
+        "name": "customer_id",
+        "type": null,
+        "href": null,
+        "form": "/orders/new",
+        "text": null,
+        "labels": [
+          "Người đặt hàng"
+        ]
+      },
+      "before_url": "/orders/new",
+      "after_url": "/orders/new",
+      "success": true,
+      "decision": {
+        "step": 2,
+        "locator_count": 0,
+        "recovery_needed": true,
+        "selected_correctly": true,
+        "completed": false,
+        "retry": 0,
+        "semantic": {
+          "status": "healed",
+          "eid": "e27",
+          "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='span'][2]/*[local-name()='select'][1]",
+          "score": 0.696,
+          "margin": 0.18,
+          "reason": "",
+          "via": "score",
+          "top1_eid": "e27",
+          "topk": [
+            {
+              "eid": "e27",
+              "score": 0.696
+            },
+            {
+              "eid": "e39",
+              "score": 0.516
+            },
+            {
+              "eid": "e46",
+              "score": 0.21
+            }
+          ]
+        },
+        "semantic_guard": {
+          "found": true,
+          "score": 1.0,
+          "threshold": 0.2,
+          "likely_wrong": false,
+          "reason": "context_supported"
+        }
+      },
+      "seconds": 0.0365
+    },
+    {
+      "index": 3,
+      "request": {
+        "action": "select",
+        "locator": {
+          "strategy": "xpath",
+          "value": "/html[1]/body[1]/main[1]/form[1]/div[1]/fieldset[1]/span[2]/select[1]"
+        },
+        "label": "SKU-100 — Bàn phím"
+      },
+      "target": {
+        "tag": "select",
+        "path": [
+          1,
+          2,
+          1,
+          2,
+          0,
+          2,
+          0
+        ],
+        "id": "m22876bf24b53cedc",
+        "name": "sku",
+        "type": null,
+        "href": null,
+        "form": "/orders/new",
+        "text": null,
+        "labels": [
+          "Mặt hàng"
+        ]
+      },
+      "before_url": "/orders/new",
+      "after_url": "/orders/new",
+      "success": true,
+      "decision": {
+        "step": 3,
+        "locator_count": 0,
+        "recovery_needed": true,
+        "selected_correctly": true,
+        "completed": false,
+        "retry": 0,
+        "semantic": {
+          "status": "healed",
+          "eid": "e39",
+          "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='div'][1]/*[local-name()='fieldset'][1]/*[local-name()='span'][2]/*[local-name()='select'][1]",
+          "score": 0.636,
+          "margin": 0.199,
+          "reason": "",
+          "via": "score",
+          "top1_eid": "e39",
+          "topk": [
+            {
+              "eid": "e39",
+              "score": 0.636
+            },
+            {
+              "eid": "e27",
+              "score": 0.437
+            },
+            {
+              "eid": "e46",
+              "score": 0.234
+            }
+          ]
+        },
+        "semantic_guard": {
+          "found": true,
+          "score": 1.0,
+          "threshold": 0.2,
+          "likely_wrong": false,
+          "reason": "context_supported"
+        }
+      },
+      "seconds": 0.0369
+    },
+    {
+      "index": 4,
+      "request": {
+        "action": "fill",
+        "locator": {
+          "strategy": "xpath",
+          "value": "/html[1]/body[1]/main[1]/form[1]/div[1]/fieldset[1]/span[4]/input[1]"
+        },
+        "value": "1"
+      },
+      "target": {
+        "tag": "input",
+        "path": [
+          1,
+          2,
+          1,
+          2,
+          0,
+          4,
+          0
+        ],
+        "id": "me2f6b008136e9dc1",
+        "name": "qty",
+        "type": "number",
+        "href": null,
+        "form": "/orders/new",
+        "text": null,
+        "labels": [
+          "Số lượng đặt mua"
+        ]
+      },
+      "before_url": "/orders/new",
+      "after_url": "/orders/new",
+      "success": true,
+      "decision": {
+        "step": 4,
+        "locator_count": 0,
+        "recovery_needed": true,
+        "selected_correctly": true,
+        "completed": false,
+        "retry": 0,
+        "semantic": {
+          "status": "healed",
+          "eid": "e46",
+          "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='div'][1]/*[local-name()='fieldset'][1]/*[local-name()='span'][4]/*[local-name()='input'][1]",
+          "score": 0.772,
+          "margin": 0.54,
+          "reason": "",
+          "via": "score",
+          "top1_eid": "e46",
+          "topk": [
+            {
+              "eid": "e46",
+              "score": 0.772
+            },
+            {
+              "eid": "e39",
+              "score": 0.232
+            },
+            {
+              "eid": "e27",
+              "score": 0.185
+            }
+          ]
+        },
+        "semantic_guard": {
+          "found": true,
+          "score": 1.0,
+          "threshold": 0.2,
+          "likely_wrong": false,
+          "reason": "context_supported"
+        }
+      },
+      "seconds": 0.0402
+    }
+  ],
+  "precheck": {
+    "passed": false,
+    "message": "/api/orders?customer_email=pham.ha@example.com: count=0 (cần 1)",
+    "api": {
+      "/api/orders?customer_email=pham.ha@example.com": {
+        "count": 0,
+        "orders": []
+      }
+    },
+    "csv_sha256_lf": null
+  },
+  "error": "ValueError: guard_rejected",
+  "seconds": 1.3742,
+  "verification": {
+    "passed": false,
+    "message": "/api/orders?customer_email=pham.ha@example.com: count=0 (cần 1)",
+    "api": {
+      "/api/orders?customer_email=pham.ha@example.com": {
+        "count": 0,
+        "orders": []
+      }
+    },
+    "csv_sha256_lf": null
+  },
+  "download": null
+}

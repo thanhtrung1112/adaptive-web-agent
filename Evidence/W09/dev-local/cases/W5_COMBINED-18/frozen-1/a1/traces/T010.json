@@ -1,0 +1,775 @@
+{
+  "version": 1,
+  "case": {
+    "task_id": "T010",
+    "task_sha256": "81698a9dd2fcea5d984a98cf6a1d021a7d847322a32f179a06daba9cc6a859cb",
+    "seed": "seed_v1",
+    "seed_sha256_lf": "638bb0fa96d8e603f7604d40b07d6703b3d0438e9c61205de45cb8c04dddf888",
+    "app_and_checker_sha256": "c9adfe05d6b193c6192304f9603a15825ade1754eaf7ef1465a75318b3a84d90",
+    "mutation": "W5_COMBINED",
+    "mutation_seed": 18
+  },
+  "agent": "a1",
+  "success": true,
+  "steps": [
+    {
+      "index": 0,
+      "request": {
+        "action": "navigate",
+        "url": "/customers"
+      },
+      "target": null,
+      "before_url": null,
+      "after_url": "/customers?mutation=W5_COMBINED&seed=18",
+      "success": true,
+      "decision": null,
+      "seconds": 0.2304
+    },
+    {
+      "index": 1,
+      "request": {
+        "action": "fill",
+        "locator": {
+          "strategy": "xpath",
+          "value": "/html[1]/body[1]/main[1]/form[1]/span[2]/input[1]"
+        },
+        "value": "vo.tam@example.com"
+      },
+      "target": {
+        "tag": "input",
+        "path": [
+          1,
+          2,
+          1,
+          1,
+          0
+        ],
+        "id": "mc939c90b1350c3b1",
+        "name": "email",
+        "type": "search",
+        "href": null,
+        "form": "/customers",
+        "text": null,
+        "labels": [
+          "Tra cứu email khách hàng"
+        ]
+      },
+      "before_url": "/customers?mutation=W5_COMBINED&seed=18",
+      "after_url": "/customers?mutation=W5_COMBINED&seed=18",
+      "success": true,
+      "decision": {
+        "step": 1,
+        "locator_count": 0,
+        "recovery_needed": true,
+        "selected_correctly": true,
+        "completed": false,
+        "retry": 0,
+        "semantic": {
+          "status": "healed",
+          "eid": "e27",
+          "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='span'][2]/*[local-name()='input'][1]",
+          "score": 0.759,
+          "margin": 0.618,
+          "reason": "",
+          "via": "score",
+          "top1_eid": "e27",
+          "topk": [
+            {
+              "eid": "e27",
+              "score": 0.759
+            },
+            {
+              "eid": "e29",
+              "score": 0.141
+            },
+            {
+              "eid": "e31",
+              "score": 0.115
+            }
+          ]
+        },
+        "semantic_guard": {
+          "found": true,
+          "score": 0.6667,
+          "threshold": 0.2,
+          "likely_wrong": false,
+          "reason": "context_supported"
+        }
+      },
+      "seconds": 0.0403
+    },
+    {
+      "index": 2,
+      "request": {
+        "action": "click",
+        "locator": {
+          "strategy": "xpath",
+          "value": "/html[1]/body[1]/main[1]/form[1]/span[3]/button[1]"
+        }
+      },
+      "target": {
+        "tag": "button",
+        "path": [
+          1,
+          2,
+          1,
+          2,
+          0
+        ],
+        "id": "m1af2c36a8e60591e",
+        "name": null,
+        "type": "submit",
+        "href": null,
+        "form": "/customers",
+        "text": "Tra cứu",
+        "labels": []
+      },
+      "before_url": "/customers?mutation=W5_COMBINED&seed=18",
+      "after_url": "/customers?email=vo.tam%40example.com&mutation=W5_COMBINED&seed=18&mutation=W5_COMBINED&seed=18&mutation=W5_COMBINED&seed=18",
+      "success": true,
+      "decision": {
+        "step": 2,
+        "locator_count": 0,
+        "recovery_needed": true,
+        "selected_correctly": true,
+        "completed": false,
+        "retry": 0,
+        "semantic": {
+          "status": "healed",
+          "eid": "e29",
+          "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='span'][3]/*[local-name()='button'][1]",
+          "score": 0.592,
+          "margin": 0.399,
+          "reason": "",
+          "via": "score",
+          "top1_eid": "e29",
+          "topk": [
+            {
+              "eid": "e29",
+              "score": 0.592
+            },
+            {
+              "eid": "e31",
+              "score": 0.193
+            },
+            {
+              "eid": "e27",
+              "score": 0.174
+            }
+          ]
+        },
+        "semantic_guard": {
+          "found": true,
+          "score": 1.0,
+          "threshold": 0.2,
+          "likely_wrong": false,
+          "reason": "unique_submit_in_recorded_form"
+        }
+      },
+      "seconds": 0.1369
+    },
+    {
+      "index": 3,
+      "request": {
+        "action": "click",
+        "locator": {
+          "strategy": "xpath",
+          "value": "/html[1]/body[1]/main[1]/table[1]/tbody[1]/tr[1]/td[1]/span[1]/a[1]"
+        }
+      },
+      "target": {
+        "tag": "a",
+        "path": [
+          1,
+          2,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "id": "",
+        "name": null,
+        "type": null,
+        "href": "/customers/4",
+        "form": null,
+        "text": "Võ Thanh Tâm",
+        "labels": []
+      },
+      "before_url": "/customers?email=vo.tam%40example.com&mutation=W5_COMBINED&seed=18&mutation=W5_COMBINED&seed=18&mutation=W5_COMBINED&seed=18",
+      "after_url": "/customers/4",
+      "success": true,
+      "decision": {
+        "step": 3,
+        "locator_count": 1,
+        "recovery_needed": false,
+        "selected_correctly": true,
+        "completed": false,
+        "retry": 0
+      },
+      "seconds": 0.1226
+    },
+    {
+      "index": 4,
+      "request": {
+        "action": "click",
+        "locator": {
+          "strategy": "xpath",
+          "value": "/html[1]/body[1]/main[1]/p[1]/span[1]/a[1]"
+        }
+      },
+      "target": {
+        "tag": "a",
+        "path": [
+          1,
+          2,
+          1,
+          0,
+          0
+        ],
+        "id": "m5d289c6e4366dee0",
+        "name": null,
+        "type": null,
+        "href": "/orders/new?customer_id=4",
+        "form": null,
+        "text": "Tạo đơn hàng mới",
+        "labels": []
+      },
+      "before_url": "/customers/4",
+      "after_url": "/orders/new?customer_id=4",
+      "success": true,
+      "decision": {
+        "step": 4,
+        "locator_count": 0,
+        "recovery_needed": true,
+        "selected_correctly": true,
+        "completed": false,
+        "retry": 0,
+        "semantic": {
+          "status": "healed",
+          "eid": "e25",
+          "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='p'][1]/*[local-name()='span'][1]/*[local-name()='a'][1]",
+          "score": 0.719,
+          "margin": 0.23,
+          "reason": "",
+          "via": "score",
+          "top1_eid": "e25",
+          "topk": [
+            {
+              "eid": "e25",
+              "score": 0.719
+            },
+            {
+              "eid": "e37",
+              "score": 0.489
+            },
+            {
+              "eid": "e16",
+              "score": 0.481
+            }
+          ]
+        },
+        "semantic_guard": {
+          "found": true,
+          "score": 1.0,
+          "threshold": 0.2,
+          "likely_wrong": false,
+          "reason": "same_recorded_destination"
+        }
+      },
+      "seconds": 0.1728
+    },
+    {
+      "index": 5,
+      "request": {
+        "action": "select",
+        "locator": {
+          "strategy": "xpath",
+          "value": "/html[1]/body[1]/main[1]/form[1]/div[1]/fieldset[1]/span[2]/select[1]"
+        },
+        "label": "SKU-100 — Bàn phím"
+      },
+      "target": {
+        "tag": "select",
+        "path": [
+          1,
+          2,
+          1,
+          2,
+          0,
+          2,
+          0
+        ],
+        "id": "m22876bf24b53cedc",
+        "name": "sku",
+        "type": null,
+        "href": null,
+        "form": "/orders/new",
+        "text": null,
+        "labels": [
+          "Mặt hàng"
+        ]
+      },
+      "before_url": "/orders/new?customer_id=4",
+      "after_url": "/orders/new?customer_id=4",
+      "success": true,
+      "decision": {
+        "step": 5,
+        "locator_count": 0,
+        "recovery_needed": true,
+        "selected_correctly": true,
+        "completed": false,
+        "retry": 0,
+        "semantic": {
+          "status": "healed",
+          "eid": "e39",
+          "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='div'][1]/*[local-name()='fieldset'][1]/*[local-name()='span'][2]/*[local-name()='select'][1]",
+          "score": 0.636,
+          "margin": 0.199,
+          "reason": "",
+          "via": "score",
+          "top1_eid": "e39",
+          "topk": [
+            {
+              "eid": "e39",
+              "score": 0.636
+            },
+            {
+              "eid": "e27",
+              "score": 0.437
+            },
+            {
+              "eid": "e46",
+              "score": 0.234
+            }
+          ]
+        },
+        "semantic_guard": {
+          "found": true,
+          "score": 1.0,
+          "threshold": 0.2,
+          "likely_wrong": false,
+          "reason": "context_supported"
+        }
+      },
+      "seconds": 0.0474
+    },
+    {
+      "index": 6,
+      "request": {
+        "action": "fill",
+        "locator": {
+          "strategy": "xpath",
+          "value": "/html[1]/body[1]/main[1]/form[1]/div[1]/fieldset[1]/span[4]/input[1]"
+        },
+        "value": "2"
+      },
+      "target": {
+        "tag": "input",
+        "path": [
+          1,
+          2,
+          1,
+          2,
+          0,
+          4,
+          0
+        ],
+        "id": "me2f6b008136e9dc1",
+        "name": "qty",
+        "type": "number",
+        "href": null,
+        "form": "/orders/new",
+        "text": null,
+        "labels": [
+          "Số lượng đặt mua"
+        ]
+      },
+      "before_url": "/orders/new?customer_id=4",
+      "after_url": "/orders/new?customer_id=4",
+      "success": true,
+      "decision": {
+        "step": 6,
+        "locator_count": 0,
+        "recovery_needed": true,
+        "selected_correctly": true,
+        "completed": false,
+        "retry": 0,
+        "semantic": {
+          "status": "healed",
+          "eid": "e46",
+          "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='div'][1]/*[local-name()='fieldset'][1]/*[local-name()='span'][4]/*[local-name()='input'][1]",
+          "score": 0.772,
+          "margin": 0.54,
+          "reason": "",
+          "via": "score",
+          "top1_eid": "e46",
+          "topk": [
+            {
+              "eid": "e46",
+              "score": 0.772
+            },
+            {
+              "eid": "e39",
+              "score": 0.232
+            },
+            {
+              "eid": "e27",
+              "score": 0.185
+            }
+          ]
+        },
+        "semantic_guard": {
+          "found": true,
+          "score": 1.0,
+          "threshold": 0.2,
+          "likely_wrong": false,
+          "reason": "context_supported"
+        }
+      },
+      "seconds": 0.0553
+    },
+    {
+      "index": 7,
+      "request": {
+        "action": "click",
+        "locator": {
+          "strategy": "xpath",
+          "value": "/html[1]/body[1]/main[1]/form[1]/span[3]/button[1]"
+        }
+      },
+      "target": {
+        "tag": "button",
+        "path": [
+          1,
+          2,
+          1,
+          4,
+          0
+        ],
+        "id": "mbd795c2a19b31f5e",
+        "name": null,
+        "type": "submit",
+        "href": null,
+        "form": "/orders/new",
+        "text": "Lưu đơn hàng",
+        "labels": []
+      },
+      "before_url": "/orders/new?customer_id=4",
+      "after_url": "/orders/ORD-1006?mutation=W5_COMBINED&seed=18",
+      "success": true,
+      "decision": {
+        "step": 7,
+        "locator_count": 0,
+        "recovery_needed": true,
+        "selected_correctly": true,
+        "completed": false,
+        "retry": 0,
+        "semantic": {
+          "status": "healed",
+          "eid": "e53",
+          "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='span'][3]/*[local-name()='button'][1]",
+          "score": 0.62,
+          "margin": 0.121,
+          "reason": "",
+          "via": "score",
+          "top1_eid": "e53",
+          "topk": [
+            {
+              "eid": "e53",
+              "score": 0.62
+            },
+            {
+              "eid": "e51",
+              "score": 0.499
+            },
+            {
+              "eid": "e55",
+              "score": 0.18
+            }
+          ]
+        },
+        "semantic_guard": {
+          "found": true,
+          "score": 1.0,
+          "threshold": 0.2,
+          "likely_wrong": false,
+          "reason": "unique_submit_in_recorded_form"
+        }
+      },
+      "seconds": 0.1713
+    },
+    {
+      "index": 8,
+      "request": {
+        "action": "click",
+        "locator": {
+          "strategy": "xpath",
+          "value": "/html[1]/body[1]/main[1]/p[1]/span[1]/a[1]"
+        }
+      },
+      "target": {
+        "tag": "a",
+        "path": [
+          1,
+          2,
+          1,
+          0,
+          0
+        ],
+        "id": "m4734a310b5cb0e74",
+        "name": null,
+        "type": null,
+        "href": "/tickets/new?order_id=ORD-1006",
+        "form": null,
+        "text": "Thêm ticket",
+        "labels": []
+      },
+      "before_url": "/orders/ORD-1006?mutation=W5_COMBINED&seed=18",
+      "after_url": "/tickets/new?order_id=ORD-1006",
+      "success": true,
+      "decision": {
+        "step": 8,
+        "locator_count": 0,
+        "recovery_needed": true,
+        "selected_correctly": true,
+        "completed": false,
+        "retry": 0,
+        "semantic": {
+          "status": "healed",
+          "eid": "e25",
+          "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='p'][1]/*[local-name()='span'][1]/*[local-name()='a'][1]",
+          "score": 0.733,
+          "margin": 0.279,
+          "reason": "",
+          "via": "score",
+          "top1_eid": "e25",
+          "topk": [
+            {
+              "eid": "e25",
+              "score": 0.733
+            },
+            {
+              "eid": "e20",
+              "score": 0.454
+            },
+            {
+              "eid": "e18",
+              "score": 0.415
+            }
+          ]
+        },
+        "semantic_guard": {
+          "found": true,
+          "score": 1.0,
+          "threshold": 0.2,
+          "likely_wrong": false,
+          "reason": "same_recorded_destination"
+        }
+      },
+      "seconds": 0.1288
+    },
+    {
+      "index": 9,
+      "request": {
+        "action": "fill",
+        "locator": {
+          "strategy": "xpath",
+          "value": "/html[1]/body[1]/main[1]/form[1]/span[4]/input[1]"
+        },
+        "value": "Hỏi thời gian giao"
+      },
+      "target": {
+        "tag": "input",
+        "path": [
+          1,
+          2,
+          1,
+          3,
+          0
+        ],
+        "id": "m9ff7cc6437cfb03b",
+        "name": "subject",
+        "type": null,
+        "href": null,
+        "form": "/tickets/new",
+        "text": null,
+        "labels": [
+          "Nội dung tiêu đề"
+        ]
+      },
+      "before_url": "/tickets/new?order_id=ORD-1006",
+      "after_url": "/tickets/new?order_id=ORD-1006",
+      "success": true,
+      "decision": {
+        "step": 9,
+        "locator_count": 0,
+        "recovery_needed": true,
+        "selected_correctly": true,
+        "completed": false,
+        "retry": 0,
+        "semantic": {
+          "status": "healed",
+          "eid": "e38",
+          "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='span'][4]/*[local-name()='input'][1]",
+          "score": 0.729,
+          "margin": 0.461,
+          "reason": "",
+          "via": "score",
+          "top1_eid": "e38",
+          "topk": [
+            {
+              "eid": "e38",
+              "score": 0.729
+            },
+            {
+              "eid": "e27",
+              "score": 0.268
+            },
+            {
+              "eid": "e41",
+              "score": 0.152
+            }
+          ]
+        },
+        "semantic_guard": {
+          "found": true,
+          "score": 1.0,
+          "threshold": 0.2,
+          "likely_wrong": false,
+          "reason": "context_supported"
+        }
+      },
+      "seconds": 0.0365
+    },
+    {
+      "index": 10,
+      "request": {
+        "action": "click",
+        "locator": {
+          "strategy": "xpath",
+          "value": "/html[1]/body[1]/main[1]/form[1]/p[1]/span[1]/button[1]"
+        }
+      },
+      "target": {
+        "tag": "button",
+        "path": [
+          1,
+          2,
+          1,
+          4,
+          0,
+          0
+        ],
+        "id": "m56a02ea3ef68f682",
+        "name": null,
+        "type": "submit",
+        "href": null,
+        "form": "/tickets/new",
+        "text": "Tạo yêu cầu hỗ trợ",
+        "labels": []
+      },
+      "before_url": "/tickets/new?order_id=ORD-1006",
+      "after_url": "/tickets/TCK-2003?mutation=W5_COMBINED&seed=18",
+      "success": true,
+      "decision": {
+        "step": 10,
+        "locator_count": 0,
+        "recovery_needed": true,
+        "selected_correctly": true,
+        "completed": false,
+        "retry": 0,
+        "semantic": {
+          "status": "healed",
+          "eid": "e41",
+          "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='p'][1]/*[local-name()='span'][1]/*[local-name()='button'][1]",
+          "score": 0.558,
+          "margin": 0.381,
+          "reason": "",
+          "via": "score",
+          "top1_eid": "e41",
+          "topk": [
+            {
+              "eid": "e41",
+              "score": 0.558
+            },
+            {
+              "eid": "e27",
+              "score": 0.177
+            },
+            {
+              "eid": "e38",
+              "score": 0.165
+            }
+          ]
+        },
+        "semantic_guard": {
+          "found": true,
+          "score": 1.0,
+          "threshold": 0.2,
+          "likely_wrong": false,
+          "reason": "unique_submit_in_recorded_form"
+        }
+      },
+      "seconds": 0.168
+    }
+  ],
+  "precheck": {
+    "passed": false,
+    "message": "/api/orders?customer_email=vo.tam@example.com: count=0 (cần 1); /api/tickets?customer_email=vo.tam@example.com: count=0 (cần 1)",
+    "api": {
+      "/api/orders?customer_email=vo.tam@example.com": {
+        "count": 0,
+        "orders": []
+      },
+      "/api/tickets?customer_email=vo.tam@example.com": {
+        "count": 0,
+        "tickets": []
+      }
+    },
+    "csv_sha256_lf": null
+  },
+  "seconds": 3.7418,
+  "verification": {
+    "passed": true,
+    "message": "ok; ok",
+    "api": {
+      "/api/orders?customer_email=vo.tam@example.com": {
+        "count": 1,
+        "orders": [
+          {
+            "id": "ORD-1006",
+            "customer_id": 4,
+            "status": "pending",
+            "customer_name": "Võ Thanh Tâm",
+            "customer_email": "vo.tam@example.com",
+            "items": [
+              {
+                "sku": "SKU-100",
+                "qty": 2
+              }
+            ]
+          }
+        ]
+      },
+      "/api/tickets?customer_email=vo.tam@example.com": {
+        "count": 1,
+        "tickets": [
+          {
+            "id": "TCK-2003",
+            "order_id": "ORD-1006",
+            "subject": "Hỏi thời gian giao",
+            "status": "open",
+            "assignee_id": null,
+            "note": "",
+            "customer_email": "vo.tam@example.com",
+            "assignee_name": null
+          }
+        ]
+      }
+    },
+    "csv_sha256_lf": null
+  },
+  "download": null
+}
