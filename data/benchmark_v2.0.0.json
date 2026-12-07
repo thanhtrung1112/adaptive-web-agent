@@ -5,10 +5,10 @@
     "Vũ Văn Bình",
     "Nguyễn Thành Trung"
   ],
-  "git_commit": "265ad833c16ea6c8c5de10be6f18e30a157398f6",
-  "git_dirty": true,
+  "git_commit": "1bea61103a69095d54a154dcc7bcb53b68bd11e1",
+  "git_dirty": false,
   "git_tag": null,
-  "sealed": false,
+  "sealed": true,
   "tasks_file": "tasks/tasks_w8.json",
   "task_count": 40,
   "seed_file": "data/seed_v1.json",
@@ -42,24 +42,24 @@
   },
   "evidence_checks": {
     "Evidence/v2/dev-live": {
-      "ok": false,
-      "reason": "hash_mismatch:w9/run.py"
+      "ok": true,
+      "reason": "ok"
     },
     "Evidence/v2/holdout-live": {
-      "ok": false,
-      "reason": "hash_mismatch:w9/run.py"
+      "ok": true,
+      "reason": "ok"
     },
     "Evidence/v2/stability-live": {
-      "ok": false,
-      "reason": "hash_mismatch:w9/run.py"
+      "ok": true,
+      "reason": "ok"
     },
     "Evidence/v2/adversarial": {
-      "ok": false,
-      "reason": "missing_metadata"
+      "ok": true,
+      "reason": "ok"
     },
     "Evidence/v2/e2e-unseen": {
-      "ok": false,
-      "reason": "evidence_recorded_dirty_tree"
+      "ok": true,
+      "reason": "ok"
     }
   }
 }

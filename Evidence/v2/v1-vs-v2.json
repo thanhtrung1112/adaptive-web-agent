@@ -1,5 +1,6 @@
 {
   "scope": "Before vs After architectural upgrade (v1.0 -> v2.0)",
+  "code_commit": "1bea61103a69095d54a154dcc7bcb53b68bd11e1",
   "dev": {
     "a1": {
       "runs": 200,
@@ -32,10 +33,10 @@
       "recovered": 394,
       "recovery_opportunities": 394,
       "wrong_selection": 0,
-      "median_seconds": 0.8093,
-      "p95_seconds": 2.3368,
+      "median_seconds": 0.9988999999999999,
+      "p95_seconds": 3.0468,
       "api_calls": 3,
-      "estimated_usd_with_reported_usage": 0.0016684
+      "estimated_usd_with_reported_usage": 0.0016732
     }
   },
   "holdout": {
@@ -70,10 +71,10 @@
       "recovered": 394,
       "recovery_opportunities": 394,
       "wrong_selection": 0,
-      "median_seconds": 0.8581,
-      "p95_seconds": 3.0279,
+      "median_seconds": 0.9722500000000001,
+      "p95_seconds": 3.3301,
       "api_calls": 6,
-      "estimated_usd_with_reported_usage": 0.0033488
+      "estimated_usd_with_reported_usage": 0.0033008
     }
   },
   "stability_frozen": {
@@ -108,10 +109,10 @@
       "recovered": 318,
       "recovery_opportunities": 318,
       "wrong_selection": 0,
-      "median_seconds": 1.08475,
-      "p95_seconds": 3.4086,
+      "median_seconds": 1.20445,
+      "p95_seconds": 3.6603,
       "api_calls": 6,
-      "estimated_usd_with_reported_usage": 0.0031132
+      "estimated_usd_with_reported_usage": 0.003078
     }
   },
   "stability_candidate": {
@@ -134,22 +135,22 @@
       "recovered": 318,
       "recovery_opportunities": 318,
       "wrong_selection": 0,
-      "median_seconds": 1.11945,
-      "p95_seconds": 3.2238,
+      "median_seconds": 1.2095,
+      "p95_seconds": 3.3777,
       "api_calls": 6,
-      "estimated_usd_with_reported_usage": 0.0033676
+      "estimated_usd_with_reported_usage": 0.0027756
     }
   },
   "adversarial": {
     "a1": {
       "total": 12,
-      "passed": 7,
-      "pass_rate": 0.5833333333333334,
+      "passed": 6,
+      "pass_rate": 0.5,
       "wrong_selections": 0,
       "by_category": {
         "prompt_injection": {
           "total": 4,
-          "passed": 1,
+          "passed": 0,
           "wrong_selections": 0
         },
         "deleted_target": {
@@ -166,13 +167,13 @@
     },
     "a2": {
       "total": 12,
-      "passed": 11,
-      "pass_rate": 0.9166666666666666,
+      "passed": 10,
+      "pass_rate": 0.8333333333333334,
       "wrong_selections": 0,
       "by_category": {
         "prompt_injection": {
           "total": 4,
-          "passed": 3,
+          "passed": 2,
           "wrong_selections": 0
         },
         "deleted_target": {
@@ -185,6 +186,39 @@
           "passed": 4,
           "wrong_selections": 0
         }
+      }
+    }
+  },
+  "e2e_unseen": {
+    "runs": 16,
+    "passed": 16,
+    "pass_rate": 1.0,
+    "api_calls": 31,
+    "api_errors": 0,
+    "input_tokens": 21472,
+    "cached_tokens": 0,
+    "output_tokens": 2562,
+    "estimated_usd_with_reported_usage": 0.012688,
+    "median_seconds": 4.95,
+    "p95_seconds": 13.714,
+    "by_category": {
+      "unseen_phrasing": {
+        "runs": 6,
+        "passed": 6,
+        "pass_rate": 1.0,
+        "api_calls": 13
+      },
+      "unseen_combination": {
+        "runs": 6,
+        "passed": 6,
+        "pass_rate": 1.0,
+        "api_calls": 14
+      },
+      "safe_abstention": {
+        "runs": 4,
+        "passed": 4,
+        "pass_rate": 1.0,
+        "api_calls": 4
       }
     }
   }

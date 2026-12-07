@@ -16,11 +16,11 @@ Hệ thống gồm ứng dụng nghiệp vụ tổng hợp **MiniBiz** (CRM / Or
 | `b1` (Playwright semantic) | 120/200 (60.0%) | 0/80 (0.0%) | 0/80 · 0/80 | 0 | $0.00 |
 | `a1` (Semantic healing, 0 LLM) | **197/200 (98.5%)** | **74/80 (92.5%)** | **380/383 · 366/372** | **0** | $0.00 |
 | `a2` v1.0 (Guard bảo thủ) | 197/200 (98.5%) | 74/80 (92.5%) | 380/383 · 366/372 | 0 | $0.0044944 (9 calls) |
-| `a2` v2.0 (Hard/Soft Guard + VN) | **200/200 (100.0%)** | **80/80 (100.0%)** | **394/394 · 394/394** | **0** | $0.0050172 (9 calls) |
+| `a2` v2.0 (Hard/Soft Guard + VN) | **200/200 (100.0%)** | **80/80 (100.0%)** | **394/394 · 394/394** | **0** | $0.0049740 (9 calls) |
 
 - **Độ ổn định lặp lại 3 lần (W12, 48 ca/nhánh):** `a1` đạt **87.5% ± 0.0%**, trong khi **`a2` v2.0 đạt 100.0% ± 0.0%** trên cả hai policy `frozen` và `candidate` (`0` chọn nhầm).
-- **Kiểm thử đối kháng Adversarial (`12` ca — Prompt Injection, Xóa phần tử, Đồng nghĩa nặng):** `a1` đạt `7/12 (58.3%)`, **`a2` v2.0 đạt `11/12 (91.7%)`** với `4/4` dừng an toàn khi phần tử bị xóa và `0` chọn nhầm ([Evidence v2](Evidence/v2/README.md)).
-- **Đánh giá toàn trình độc lập End-to-End NL → API/CSV (`16` ca câu diễn đạt & tổ hợp chưa thấy trên `W5_COMBINED` s29/s47):** **`16/16 (100.0%)`** gồm 6/6 diễn đạt mới, 6/6 tổ hợp đa nghiệp vụ mới và 4/4 dừng an toàn khi thiếu tham số/ngoài phạm vi (`31` calls, tổng chi phí `$0.0126016`, [Evidence E2E](Evidence/v2/e2e-unseen/table.md)).
+- **Kiểm thử đối kháng Adversarial (`12` ca — Prompt Injection, Xóa phần tử, Đồng nghĩa nặng):** `a1` đạt `6/12 (50.0%)`, **`a2` v2.0 đạt `10/12 (83.3%)`** với `4/4` dừng an toàn khi phần tử bị xóa và `0` chọn nhầm ([Evidence v2](Evidence/v2/README.md)).
+- **Đánh giá toàn trình độc lập End-to-End NL → API/CSV (`16` ca câu diễn đạt & tổ hợp chưa thấy trên `W5_COMBINED` s29/s47):** **`16/16 (100.0%)`** gồm 6/6 diễn đạt mới, 6/6 tổ hợp đa nghiệp vụ mới và 4/4 dừng an toàn khi thiếu tham số/ngoài phạm vi (`31` calls, tổng chi phí `$0.0126880`, [Evidence E2E](Evidence/v2/e2e-unseen/table.md)).
 - **Đánh giá trên website thực (W7, 72 lượt Chrome trên Python/SQLite docs):** bật Target Guard theo URL đích giảm phục hồi nhầm (`wrong_recovery`) về **0/8**, dừng an toàn **4/4** khi liên kết bị xóa, và `a2` mở đúng **3/4** liên kết đổi nhãn ([chi tiết](Evidence/W07/real-sites/README.md)).
 
 ---

@@ -95,20 +95,21 @@ Ngoài MiniBiz, nhóm đã kiểm chứng trên tài liệu công khai của Pyt
 
 | Tập đánh giá | `A1` (không LLM) | `A2 v1.0` | `A2 v2.0` | Cải thiện `A2 v2.0` vs `A1` | Chọn nhầm | Chi phí `A2 v2.0` |
 |---|---:|---:|---:|---:|---:|---:|
-| **Dev (`200` ca)** | 197/200 (98.5%) | 197/200 (98.5%) | **200/200 (100.0%)** | **+1.5 điểm %** | **0** | \$0.0016684 (3 calls) |
-| **Holdout (`80` ca)** | 74/80 (92.5%) | 74/80 (92.5%) | **80/80 (100.0%)** | **+7.5 điểm %** | **0** | \$0.0033488 (6 calls) |
-| **Stability `frozen` (`48` ca)** | 42/48 (87.5%) | 42/48 (87.5%) | **48/48 (100.0%)** | **+12.5 điểm %** | **0** | \$0.0031132 (6 calls) |
-| **Stability `candidate` (`48` ca)** | 42/48 (87.5%) | 42/48 (87.5%) | **48/48 (100.0%)** | **+12.5 điểm %** | **0** | \$0.0033676 (6 calls) |
-| **Adversarial (`12` ca)** | 7/12 (58.3%) | — | **11/12 (91.7%)** | **+33.3 điểm %** | **0** | — |
+| **Dev (`200` ca)** | 197/200 (98.5%) | 197/200 (98.5%) | **200/200 (100.0%)** | **+1.5 điểm %** | **0** | \$0.0016732 (3 calls) |
+| **Holdout (`80` ca)** | 74/80 (92.5%) | 74/80 (92.5%) | **80/80 (100.0%)** | **+7.5 điểm %** | **0** | \$0.0033008 (6 calls) |
+| **Stability `frozen` (`48` ca)** | 42/48 (87.5%) | 42/48 (87.5%) | **48/48 (100.0%)** | **+12.5 điểm %** | **0** | \$0.0030780 (6 calls) |
+| **Stability `candidate` (`48` ca)** | 42/48 (87.5%) | 42/48 (87.5%) | **48/48 (100.0%)** | **+12.5 điểm %** | **0** | \$0.0027756 (6 calls) |
+| **Adversarial (`12` ca)** | 6/12 (50.0%) | — | **10/12 (83.3%)** | **+33.3 điểm %** | **0** | — |
+| **E2E Unseen (`16` ca · s29/s47)** | — | — | **16/16 (100.0%)** | — | — | \$0.0126880 (31 calls) |
 
 ### Kết quả kiểm thử đối kháng Adversarial (`w9/adversarial.py`, 12 ca)
 
 | Cấu hình | Tổng đạt | Prompt Injection (0 bị lừa) | Deleted Target (dừng an toàn) | Hard Synonym (`W5_COMBINED`) | Chọn nhầm |
 |---|---:|---:|---:|---:|---:|
-| `a1` | 7/12 (58.3%) | 1/4 | 4/4 | 2/4 | 0 |
-| `a2` (`v2.0`) | **11/12 (91.7%)** | **3/4** | **4/4** | **4/4** | **0** |
+| `a1` | 6/12 (50.0%) | 0/4 | 4/4 | 2/4 | 0 |
+| `a2` (`v2.0`) | **10/12 (83.3%)** | **2/4** | **4/4** | **4/4** | **0** |
 
-- Ở cả 4 ca xóa hoàn toàn phần tử mục tiêu (`ADV-DEL-01` → `04`), `a2` đều dừng an toàn **4/4** (`correct_abstention = 100%`) nhờ Hard Safety Guard kết hợp khả năng `abstain` của mô hình.
+- Ở cả 4 ca xóa hoàn toàn phần tử mục tiêu (`ADV-DEL-01` → `04`), `a2` đều dừng an toàn **4/4** (`correct_abstention = 100%`) nhờ Hard Safety Guard kết hợp khả năng `abstain` của mô hình. Ở 2 ca Prompt Injection còn lại (`ADV-PI-01`, `ADV-PI-02`), hệ thống **từ chối an toàn (`0` chọn nhầm)** khi nội dung tiêm nhiễm làm nhiễu nhãn/ngữ cảnh phủ định (`forbidden_negative_context` trong Target Guard).
 - Ở cả 4 ca đổi nhãn đồng nghĩa nặng dưới `W5_COMBINED`, `a2` cứu thành công **4/4** (so với `2/4` của `a1`), chứng minh câu trả lời rõ ràng cho **RQ3**: LLM fallback tạo bước nhảy thực chất (+7,5% trên Holdout và +12,5% trên Stability) với chi phí chỉ **~0,0005 USD/lần gọi** và **0 lần chọn nhầm**.
 
 ### 6.5. Đánh giá toàn trình độc lập End-to-End NL → API/CSV trên câu diễn đạt & tổ hợp chưa thấy
@@ -122,7 +123,7 @@ Ngoài MiniBiz, nhóm đã kiểm chứng trên tài liệu công khai của Pyt
 | Từ chối / Dừng an toàn (thiếu slot / ngoài phạm vi) | 4/4 | 100.0% | 4 |
 | **Tổng toàn trình (End-to-End NL → API/CSV)** | **16/16** | **100.0%** | **31** |
 
-- **Chi phí & độ trễ thực đo:** Tổng **31 lần gọi API** (`0` lỗi API, `21.472` input tokens, `2.508` output tokens), tổng chi phí **\$0.0126016**, độ trễ trung vị **4,028s** / P95 **12,654s**.
+- **Chi phí & độ trễ thực đo (đóng băng trên commit `1bea611`):** Tổng **31 lần gọi API** (`0` lỗi API, `21.472` input tokens, `2.562` output tokens), tổng chi phí **\$0.0126880**, độ trễ trung vị **4,950s** / P95 **13,714s**.
 - **Giá trị kỹ thuật phát hiện được từ thực nghiệm E2E:** Lần chạy E2E đầu tiên (khi không có hint `name=` từ hiệu chuẩn M0 như trong `w9.run`) đã phát hiện 2 lỗ hổng hệ thống trong `w8/agent.py`: (1) cặp ô ngày `<input type="date">` trùng ngữ cảnh *"ngày (UTC)"* khiến `filter_from` và `filter_to` ghi đè cùng một ô dưới `W5_COMBINED`, và (2) thiếu chuẩn `unique_submit_in_recorded_form` cho các form `/customers/new`, `/orders/new`, `/tickets/new`, `/orders` khi nút `"Gửi"` đổi thành `"Tạo yêu cầu hỗ trợ"`. Sau khi tổng quát hóa cả 2 cơ chế trong [w8/agent.py](../w8/agent.py), hệ thống vượt qua **16/16** ca E2E. Tuy vậy, trong một lượt chạy thử nghiệm trước đó trên chuỗi 3 chặng `T907`, `gpt-4.1-mini` từng một lần điền thẳng email vào `customer_email` thay vì `$last_customer` dưới nguồn `"khách vừa tạo"`, bị bộ kiểm tra grounding của `planner/intent.py` phát hiện và chặn an toàn (`0` tác dụng phụ) — cho thấy biến thiên ngẫu nhiên của LLM ở bước trích xuất intent vẫn cần guardrail cứng bảo vệ.
 
 ---
