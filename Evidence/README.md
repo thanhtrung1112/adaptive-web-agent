@@ -8,5 +8,5 @@
 - [W10 — phân tích độ trễ, chi phí token và failure modes](W10/README.md)
 - [W11 — đánh giá độ bền trên tập holdout (`W5_COMBINED` seed 29 & 47)](W11/README.md)
 - [W12 — thử nghiệm ổn định lặp lại 3 lần và so sánh policy](W12/README.md)
-- [W14 — log kiểm thử hồi quy bản phát hành `v1.0`](W14/test-results.txt)
-- [v2.0 — đối chứng nâng cấp Hard/Soft Guard, Vietnamese Fallback & Adversarial](v2/README.md)
+- [W14 — log kiểm thử hồi quy bản phát hành cuối (`218 passed, 608 subtests passed`)](W14/test-results.txt)
+- [v2.0 — chứng cứ niêm phong Hard/Soft Guard, Vietnamese Fallback, Adversarial (12 ca) & E2E Unseen (16 ca)](v2/README.md)

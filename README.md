@@ -3,7 +3,7 @@
 Đồ án tốt nghiệp (**Nhóm KH1-N5** — Vũ Văn Bình & Nguyễn Thành Trung):
 **Nghiên cứu và xây dựng AI Agent thích nghi tự động hóa tác vụ nghiệp vụ trên Web dựa trên mô hình ngôn ngữ lớn và phân tích DOM.**
 
-Hệ thống gồm ứng dụng nghiệp vụ tổng hợp **MiniBiz** (CRM / Order / Support) hỗ trợ 5 trục đột biến DOM (`ID`, `TEXT`, `STRUCTURE`, `ORDER`, `COMBINED`), công cụ chụp DOM runtime, bộ xếp hạng ứng viên ngữ nghĩa & tự phục hồi locator (`A1`), lớp fallback LLM `gpt-4.1-mini` có Target Guard chống chọn nhầm (`A2`), và hệ thống replay tất định chấm điểm qua API/CSV.
+Hệ thống gồm ứng dụng nghiệp vụ tổng hợp **MiniBiz** (CRM / Order / Support) hỗ trợ 5 trục đột biến DOM (`ID`, `TEXT`, `STRUCTURE`, `ORDER`, `COMBINED`), công cụ chụp DOM runtime, bộ xếp hạng ứng viên ngữ nghĩa & tự phục hồi locator (`A1`), lớp fallback LLM `gpt-4.1-mini` có Hard/Soft Target Guard chống chọn nhầm (`A2`), hệ thống replay tất định chấm điểm qua API/CSV, và giao diện tương tác tiếng Việt **Adaptive Web Agent Studio (`web_chat/`)** có bộ nhớ phiên, kiểm chứng từng nghiệp vụ và dừng an toàn fail-fast (phiên bản phát hành **`v2.0.0`**).
 
 ---
 
@@ -41,7 +41,7 @@ Mở `http://127.0.0.1:8000` (các trang chính: `/customers`, `/orders`, `/tick
 
 ### Giao diện Web Chat điều khiển Agent trực quan (`web_chat/`)
 
-Chạy bảng điều khiển **Adaptive Web Agent Studio** (giao yêu cầu tiếng Việt, chọn đột biến DOM, xem ảnh chụp khoanh vùng phần tử theo thời gian thực, bật cửa sổ Chromium thật và phát lại `0 token LLM`):
+Chạy bảng điều khiển **Adaptive Web Agent Studio** (giao yêu cầu tiếng Việt cho đủ 9/9 nghiệp vụ MiniBiz, tự nhớ ngữ cảnh & giữ DB theo phiên, kiểm chứng trung gian từng nghiệp vụ kèm fail-fast, giải thích rõ lý do dừng khi thiếu dữ liệu, xem ảnh chụp khoanh vùng phần tử, bật Chromium thật và phát lại `0 token LLM`):
 
 ```powershell
 .\.venv\Scripts\python.exe -m web_chat --open
@@ -51,9 +51,9 @@ Mở `http://127.0.0.1:8080`. Xem chi tiết tại [Hướng dẫn Web Chat Stud
 
 ---
 
-## Chạy kiểm thử và Tái lập Benchmark (W8–W12)
+## Chạy kiểm thử và Tái lập Benchmark (W8–v2.0)
 
-### 1. Chạy toàn bộ bộ kiểm thử tự động
+### 1. Chạy toàn bộ bộ kiểm thử tự động (`218 passed, 608 subtests passed`)
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q tests
 .\.venv\Scripts\python.exe scripts/validate_tasks.py tasks/tasks_w8.json
@@ -97,17 +97,18 @@ Mở `http://127.0.0.1:8080`. Xem chi tiết tại [Hướng dẫn Web Chat Stud
 ## Cấu trúc dự án & Tài liệu chính
 
 - `app/`, `baseline/`, `dom_snapshot/`, `candidates/`, `ranking/`, `healing/`, `planner/`, `llm/`: Các module lõi của MiniBiz, phân tích DOM, xếp hạng ngữ nghĩa, self-healing và LLM fallback.
-- `w4/`, `w5/`, `w6/`, `w7/`, `w8/`, `w9/`: Harness thực nghiệm, đánh giá website thực, replay tất định và benchmark W9–W12 (`w9/run.py`, `w9/report.py`, `w9/analysis.py`).
+- `web_chat/`: Giao diện **Adaptive Web Agent Studio** chạy độc lập (`web_chat/app.py`, `web_chat/runner.py`, `web_chat/session.py`), giữ nguyên hoàn toàn mã băm `app/` và `baseline/checker.py`.
+- `w4/`, `w5/`, `w6/`, `w7/`, `w8/`, `w9/`: Harness thực nghiệm, đánh giá website thực, replay tất định, benchmark W9–W12 và bộ đánh giá `v2.0` (`w9/run.py`, `w9/report.py`, `w9/analysis.py`, `w9/adversarial.py`, `w9/e2e_eval.py`, `w9/manifest.py`).
 - `tasks/` & `data/`: Danh sách tác vụ (`tasks_w8.json`, [e2e_unseen_v2.json](data/e2e_unseen_v2.json)), seed chuẩn (`seed_v1.json`) và các manifest đóng băng [benchmark_v1.0.0.json](data/benchmark_v1.0.0.json), [benchmark_v2.0.0.json](data/benchmark_v2.0.0.json).
 - `docs/`:
   - [Báo cáo thực nghiệm tổng hợp (Chương Thực nghiệm)](docs/final-experimental-report.md)
-  - [Kịch bản diễn tập Demo bảo vệ](docs/demo-rehearsal.md)
+  - [Hướng dẫn Web Chat Studio](docs/web-chat-guide.md) · [Kịch bản diễn tập Demo bảo vệ](docs/demo-rehearsal.md)
   - [Đặc tả benchmark](docs/benchmark-spec.md) · [ADR-0001](docs/adr/0001-app-stack-and-mutation-mechanism.md) · [ADR-0002](docs/adr/0002-agent-configurations.md)
   - Báo cáo tuần: [W1](docs/weekly/W1.md) · [W2](docs/weekly/W2.md) · [W3](docs/weekly/W3.md) · [W4](docs/weekly/W4.md) · [W5](docs/weekly/W5.md) · [W6](docs/weekly/W6.md) · [W7](docs/weekly/W7.md) · [W8](docs/weekly/W8.md) · [W9](docs/weekly/W9.md) · [W10](docs/weekly/W10.md) · [W11](docs/weekly/W11.md) · [W12](docs/weekly/W12.md) · [W13](docs/weekly/W13.md) · [W14](docs/weekly/W14.md)
-- `Evidence/`: [Danh mục bằng chứng W05–W14](Evidence/README.md)
+- `Evidence/`: [Danh mục bằng chứng W05–W14 & v2.0](Evidence/README.md)
 
 ---
 
 ## Quy ước làm việc & Phạm vi đạo đức
-- Mọi công việc gắn Issue/PR, `main` được bảo vệ và review chéo giữa hai thành viên; tag milestone `v0.4`, `v0.8`, `v0.11`, `v1.0`.
+- Mọi công việc gắn Issue/PR, `main` được bảo vệ và review chéo giữa hai thành viên; các mốc tag: `v0.4`, `v0.8`, `v0.11`, `v1.0`, **`v2.0.0`** (đã niêm phong manifest `sealed: true` trên commit mã nguồn `1bea611`).
 - Chỉ chạy tự động hóa thao tác ghi dữ liệu trên MiniBiz do nhóm sở hữu và kiểm thử điều hướng chỉ đọc trên tài liệu công khai được cho phép; không tự động hóa website bên thứ ba hay vượt rào bảo mật.
