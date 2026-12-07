@@ -1,0 +1,335 @@
+{
+  "expected": 320,
+  "completed": 320,
+  "complete": true,
+  "configurations": {
+    "a1/frozen": {
+      "runs": 80,
+      "success": 74,
+      "recovery_opportunities": 372,
+      "recovered": 366,
+      "wrong_recovery": 0,
+      "wrong_selection": 0,
+      "guard_rejections": 6,
+      "retry": 0,
+      "api_calls": 0,
+      "api_errors": 0,
+      "calls_missing_usage": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cached_tokens": 0,
+      "success_rate": 0.925,
+      "recovery_rate": 0.9838709677419355,
+      "wrong_recovery_rate": 0.0,
+      "median_seconds": 0.4162,
+      "p95_seconds": 1.1909,
+      "mean_steps": 6.3,
+      "estimated_usd_with_reported_usage": 0.0,
+      "failure_modes": {
+        "guard_rejected": 6
+      },
+      "by_mutation": {
+        "W5_COMBINED": {
+          "runs": 80,
+          "success": 74,
+          "recovery_opportunities": 372,
+          "recovered": 366,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 6,
+          "retry": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "success_rate": 0.925,
+          "recovery_rate": 0.9838709677419355,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.4162,
+          "p95_seconds": 1.1909,
+          "mean_steps": 6.3,
+          "estimated_usd_with_reported_usage": 0.0,
+          "failure_modes": {
+            "guard_rejected": 6
+          }
+        }
+      },
+      "by_repeat": {
+        "1": {
+          "runs": 80,
+          "success": 74,
+          "recovery_opportunities": 372,
+          "recovered": 366,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 6,
+          "retry": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "success_rate": 0.925,
+          "recovery_rate": 0.9838709677419355,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.4162,
+          "p95_seconds": 1.1909,
+          "mean_steps": 6.3,
+          "estimated_usd_with_reported_usage": 0.0,
+          "failure_modes": {
+            "guard_rejected": 6
+          }
+        }
+      }
+    },
+    "b0-css/frozen": {
+      "runs": 80,
+      "success": 0,
+      "recovery_opportunities": 80,
+      "recovered": 0,
+      "wrong_recovery": 0,
+      "wrong_selection": 0,
+      "guard_rejections": 0,
+      "retry": 0,
+      "api_calls": 0,
+      "api_errors": 0,
+      "calls_missing_usage": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cached_tokens": 0,
+      "success_rate": 0.0,
+      "recovery_rate": 0.0,
+      "wrong_recovery_rate": 0.0,
+      "median_seconds": 0.0498,
+      "p95_seconds": 0.1557,
+      "mean_steps": 1.325,
+      "estimated_usd_with_reported_usage": 0.0,
+      "failure_modes": {
+        "missing_locator": 80
+      },
+      "by_mutation": {
+        "W5_COMBINED": {
+          "runs": 80,
+          "success": 0,
+          "recovery_opportunities": 80,
+          "recovered": 0,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 0,
+          "retry": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "success_rate": 0.0,
+          "recovery_rate": 0.0,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.0498,
+          "p95_seconds": 0.1557,
+          "mean_steps": 1.325,
+          "estimated_usd_with_reported_usage": 0.0,
+          "failure_modes": {
+            "missing_locator": 80
+          }
+        }
+      },
+      "by_repeat": {
+        "1": {
+          "runs": 80,
+          "success": 0,
+          "recovery_opportunities": 80,
+          "recovered": 0,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 0,
+          "retry": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "success_rate": 0.0,
+          "recovery_rate": 0.0,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.0498,
+          "p95_seconds": 0.1557,
+          "mean_steps": 1.325,
+          "estimated_usd_with_reported_usage": 0.0,
+          "failure_modes": {
+            "missing_locator": 80
+          }
+        }
+      }
+    },
+    "b0-xpath/frozen": {
+      "runs": 80,
+      "success": 0,
+      "recovery_opportunities": 80,
+      "recovered": 0,
+      "wrong_recovery": 0,
+      "wrong_selection": 0,
+      "guard_rejections": 0,
+      "retry": 0,
+      "api_calls": 0,
+      "api_errors": 0,
+      "calls_missing_usage": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cached_tokens": 0,
+      "success_rate": 0.0,
+      "recovery_rate": 0.0,
+      "wrong_recovery_rate": 0.0,
+      "median_seconds": 0.0508,
+      "p95_seconds": 0.1594,
+      "mean_steps": 1.325,
+      "estimated_usd_with_reported_usage": 0.0,
+      "failure_modes": {
+        "missing_locator": 80
+      },
+      "by_mutation": {
+        "W5_COMBINED": {
+          "runs": 80,
+          "success": 0,
+          "recovery_opportunities": 80,
+          "recovered": 0,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 0,
+          "retry": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "success_rate": 0.0,
+          "recovery_rate": 0.0,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.0508,
+          "p95_seconds": 0.1594,
+          "mean_steps": 1.325,
+          "estimated_usd_with_reported_usage": 0.0,
+          "failure_modes": {
+            "missing_locator": 80
+          }
+        }
+      },
+      "by_repeat": {
+        "1": {
+          "runs": 80,
+          "success": 0,
+          "recovery_opportunities": 80,
+          "recovered": 0,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 0,
+          "retry": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "success_rate": 0.0,
+          "recovery_rate": 0.0,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.0508,
+          "p95_seconds": 0.1594,
+          "mean_steps": 1.325,
+          "estimated_usd_with_reported_usage": 0.0,
+          "failure_modes": {
+            "missing_locator": 80
+          }
+        }
+      }
+    },
+    "b1/frozen": {
+      "runs": 80,
+      "success": 0,
+      "recovery_opportunities": 80,
+      "recovered": 0,
+      "wrong_recovery": 0,
+      "wrong_selection": 0,
+      "guard_rejections": 0,
+      "retry": 0,
+      "api_calls": 0,
+      "api_errors": 0,
+      "calls_missing_usage": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cached_tokens": 0,
+      "success_rate": 0.0,
+      "recovery_rate": 0.0,
+      "wrong_recovery_rate": 0.0,
+      "median_seconds": 0.0547,
+      "p95_seconds": 0.1676,
+      "mean_steps": 1.325,
+      "estimated_usd_with_reported_usage": 0.0,
+      "failure_modes": {
+        "missing_locator": 80
+      },
+      "by_mutation": {
+        "W5_COMBINED": {
+          "runs": 80,
+          "success": 0,
+          "recovery_opportunities": 80,
+          "recovered": 0,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 0,
+          "retry": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "success_rate": 0.0,
+          "recovery_rate": 0.0,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.0547,
+          "p95_seconds": 0.1676,
+          "mean_steps": 1.325,
+          "estimated_usd_with_reported_usage": 0.0,
+          "failure_modes": {
+            "missing_locator": 80
+          }
+        }
+      },
+      "by_repeat": {
+        "1": {
+          "runs": 80,
+          "success": 0,
+          "recovery_opportunities": 80,
+          "recovered": 0,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 0,
+          "retry": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "success_rate": 0.0,
+          "recovery_rate": 0.0,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.0547,
+          "p95_seconds": 0.1676,
+          "mean_steps": 1.325,
+          "estimated_usd_with_reported_usage": 0.0,
+          "failure_modes": {
+            "missing_locator": 80
+          }
+        }
+      }
+    }
+  }
+}

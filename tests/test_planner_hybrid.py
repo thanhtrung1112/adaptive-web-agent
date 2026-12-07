@@ -114,6 +114,26 @@ class HybridTests(unittest.TestCase):
             self.assertIn('operations',model.call_args.kwargs['schema']['properties'])
             self.assertEqual(result['attempts'][0]['raw_response'],raw)
 
+    def test_new_order_status_export_csv_and_assign_ticket_workflows(self):
+        goal=('Chuyển ORD-1002 sang Đã xác nhận; lọc đơn 2026-09-01 đến 2026-09-15 xuất CSV; '
+              'tạo ticket Hỏi lịch cho đơn ORD-1002; gán ticket vừa tạo cho Hoàng Quang Huy')
+        req=make_request(goal,max_steps=30)
+        intent={'operations':[
+            operation('update_order_status',{'order_id':'ORD-1002','status':'Đã xác nhận'}),
+            operation('export_orders_csv',{'date_from':'2026-09-01','date_to':'2026-09-15'}),
+            operation('create_ticket',{'order_id':'ORD-1002','subject':'Hỏi lịch'}),
+            {'kind':'assign_ticket','slots':[
+                {'key':'ticket_id','value':'$last_ticket','source':'ticket vừa tạo'},
+                {'key':'assignee','value':'Hoàng Quang Huy','source':'Hoàng Quang Huy'}],'items':[]},
+        ]}
+        out=compile_intent(intent,req)
+        self.assertEqual(out['plan']['status'],'ready')
+        controls=[s['control'] for s in out['workflow']['steps']]
+        self.assertIn('update_order_status',controls)
+        self.assertIn('export_csv',controls)
+        self.assertIn('assign_ticket',controls)
+        self.assertEqual(out['workflow']['bindings'][-1]['symbol'],'$last_ticket')
+
 
 class M0FeasibilityTests(unittest.TestCase):
     # Execute generated workflow controls on an isolated real browser/server, without an LLM fixture claim.

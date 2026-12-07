@@ -1,0 +1,66 @@
+{
+  "profile": "stability",
+  "tasks": [
+    "T003",
+    "T004",
+    "T006",
+    "T007",
+    "T010",
+    "T023",
+    "T035",
+    "T037"
+  ],
+  "mutation_seeds": [
+    [
+      "W5_ID",
+      18
+    ],
+    [
+      "W5_COMBINED",
+      17
+    ]
+  ],
+  "configs": [
+    "a2"
+  ],
+  "policies": {
+    "frozen": {
+      "min_margin": 0.02,
+      "use_order": true,
+      "stale_retries": 0
+    },
+    "candidate": {
+      "min_margin": 0.06,
+      "use_order": true,
+      "stale_retries": 1
+    }
+  },
+  "repeats": 3,
+  "rate_card": "https://developers.openai.com/api/docs/models/gpt-4.1-mini",
+  "git_commit": "265ad833c16ea6c8c5de10be6f18e30a157398f6",
+  "source_sha256_lf": {
+    "w9/locator.py": "636eb83cbd36cb2dcc450bef4d6d4907cad90478fbecfe806106e156a675e78b",
+    "w9/run.py": "e0fa8573f52b1d86d983be7a8d211e15a89fbe92a5cd84bfb09849ec089b14ff",
+    "w8/harness.py": "31eb0dd6a0dc3a57b9e5b7d7ee32e74b64c27c3b8838c3506d7fa0cacd03ad2e",
+    "w8/fixtures.py": "65b7a8fbe96053b580578b020b764797369ca9ac7256e18ed820c0b365b86f0e",
+    "tasks/tasks_w8.json": "7a21a49c337442f6589d66865b8c36124dd41b72b3020e33c666699a293c6794"
+  },
+  "started_utc": "2026-12-06T16:04:00.195110+00:00",
+  "llm": {
+    "provider": "openai",
+    "sdk_version": "3.51.0",
+    "config": {
+      "model": "gpt-4.1-mini",
+      "timeout_seconds": 20,
+      "max_output_tokens": 512,
+      "max_requests": 80,
+      "max_reserved_output_tokens": 40960,
+      "max_input_chars": 24000
+    },
+    "sdk_max_retries": 0,
+    "api_base": "https://api.openai.com/v1",
+    "store": false
+  },
+  "browser_version": "153.0.8010.12",
+  "finished_utc": "2026-12-06T16:06:40.675332+00:00"
+}

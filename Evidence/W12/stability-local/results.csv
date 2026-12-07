@@ -1,0 +1,97 @@
+configuration,policy,repeat,task_id,module,mutation,seed,success,seconds,steps,retry,recovery_opportunities,recovered,wrong_recovery,wrong_selection,guard_rejections,failure,error,api_error,input_tokens,cached_tokens,output_tokens,estimated_usd,api_calls,api_errors,calls_missing_usage,trace
+a1,frozen,1,T003,crm,W5_ID,18,True,0.5477,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-1/a1/traces/T003.json
+a1,frozen,1,T004,order,W5_ID,18,True,0.5762,9,0,8,8,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-1/a1/traces/T004.json
+a1,frozen,1,T006,order,W5_ID,18,True,0.4014,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-1/a1/traces/T006.json
+a1,frozen,1,T007,support,W5_ID,18,True,0.3381,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-1/a1/traces/T007.json
+a1,frozen,1,T010,chain,W5_ID,18,True,0.8488,11,0,9,9,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-1/a1/traces/T010.json
+a1,frozen,1,T023,crm,W5_ID,18,True,0.5543,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-1/a1/traces/T023.json
+a1,frozen,1,T035,order,W5_ID,18,True,0.7711,11,0,10,10,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-1/a1/traces/T035.json
+a1,frozen,1,T037,support,W5_ID,18,True,0.7164,9,0,8,8,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-1/a1/traces/T037.json
+a1,candidate,1,T003,crm,W5_ID,18,True,0.5212,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-1/a1/traces/T003.json
+a1,candidate,1,T004,order,W5_ID,18,True,0.5252,9,0,8,8,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-1/a1/traces/T004.json
+a1,candidate,1,T006,order,W5_ID,18,True,0.3902,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-1/a1/traces/T006.json
+a1,candidate,1,T007,support,W5_ID,18,True,0.3279,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-1/a1/traces/T007.json
+a1,candidate,1,T010,chain,W5_ID,18,True,0.7846,11,0,9,9,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-1/a1/traces/T010.json
+a1,candidate,1,T023,crm,W5_ID,18,True,0.5494,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-1/a1/traces/T023.json
+a1,candidate,1,T035,order,W5_ID,18,True,0.6842,11,0,10,10,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-1/a1/traces/T035.json
+a1,candidate,1,T037,support,W5_ID,18,True,0.6089,9,0,8,8,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-1/a1/traces/T037.json
+a1,frozen,1,T003,crm,W5_COMBINED,17,True,0.5498,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-1/a1/traces/T003.json
+a1,frozen,1,T004,order,W5_COMBINED,17,False,0.3381,5,0,5,4,0,0,1,guard_rejected,ValueError: guard_rejected,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-1/a1/traces/T004.json
+a1,frozen,1,T006,order,W5_COMBINED,17,True,0.4463,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-1/a1/traces/T006.json
+a1,frozen,1,T007,support,W5_COMBINED,17,True,0.341,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-1/a1/traces/T007.json
+a1,frozen,1,T010,chain,W5_COMBINED,17,True,0.9899,11,0,9,9,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-1/a1/traces/T010.json
+a1,frozen,1,T023,crm,W5_COMBINED,17,True,0.5775,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-1/a1/traces/T023.json
+a1,frozen,1,T035,order,W5_COMBINED,17,False,0.4672,5,0,5,4,0,0,1,guard_rejected,ValueError: guard_rejected,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-1/a1/traces/T035.json
+a1,frozen,1,T037,support,W5_COMBINED,17,True,0.864,9,0,8,8,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-1/a1/traces/T037.json
+a1,candidate,1,T003,crm,W5_COMBINED,17,True,0.5956,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-1/a1/traces/T003.json
+a1,candidate,1,T004,order,W5_COMBINED,17,False,0.3599,5,0,5,4,0,0,1,guard_rejected,ValueError: guard_rejected,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-1/a1/traces/T004.json
+a1,candidate,1,T006,order,W5_COMBINED,17,True,0.4839,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-1/a1/traces/T006.json
+a1,candidate,1,T007,support,W5_COMBINED,17,True,0.3649,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-1/a1/traces/T007.json
+a1,candidate,1,T010,chain,W5_COMBINED,17,True,0.9565,11,0,9,9,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-1/a1/traces/T010.json
+a1,candidate,1,T023,crm,W5_COMBINED,17,True,0.6345,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-1/a1/traces/T023.json
+a1,candidate,1,T035,order,W5_COMBINED,17,False,0.533,5,0,5,4,0,0,1,guard_rejected,ValueError: guard_rejected,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-1/a1/traces/T035.json
+a1,candidate,1,T037,support,W5_COMBINED,17,True,0.7413,9,0,8,8,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-1/a1/traces/T037.json
+a1,frozen,2,T003,crm,W5_ID,18,True,0.5015,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-2/a1/traces/T003.json
+a1,frozen,2,T004,order,W5_ID,18,True,0.5139,9,0,8,8,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-2/a1/traces/T004.json
+a1,frozen,2,T006,order,W5_ID,18,True,0.4169,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-2/a1/traces/T006.json
+a1,frozen,2,T007,support,W5_ID,18,True,0.3595,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-2/a1/traces/T007.json
+a1,frozen,2,T010,chain,W5_ID,18,True,0.8473,11,0,9,9,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-2/a1/traces/T010.json
+a1,frozen,2,T023,crm,W5_ID,18,True,0.5519,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-2/a1/traces/T023.json
+a1,frozen,2,T035,order,W5_ID,18,True,0.66,11,0,10,10,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-2/a1/traces/T035.json
+a1,frozen,2,T037,support,W5_ID,18,True,0.6157,9,0,8,8,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-2/a1/traces/T037.json
+a1,candidate,2,T003,crm,W5_ID,18,True,0.51,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-2/a1/traces/T003.json
+a1,candidate,2,T004,order,W5_ID,18,True,0.6377,9,0,8,8,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-2/a1/traces/T004.json
+a1,candidate,2,T006,order,W5_ID,18,True,0.4351,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-2/a1/traces/T006.json
+a1,candidate,2,T007,support,W5_ID,18,True,0.3216,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-2/a1/traces/T007.json
+a1,candidate,2,T010,chain,W5_ID,18,True,0.7994,11,0,9,9,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-2/a1/traces/T010.json
+a1,candidate,2,T023,crm,W5_ID,18,True,0.6476,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-2/a1/traces/T023.json
+a1,candidate,2,T035,order,W5_ID,18,True,0.6609,11,0,10,10,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-2/a1/traces/T035.json
+a1,candidate,2,T037,support,W5_ID,18,True,0.625,9,0,8,8,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-2/a1/traces/T037.json
+a1,frozen,2,T003,crm,W5_COMBINED,17,True,0.6356,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-2/a1/traces/T003.json
+a1,frozen,2,T004,order,W5_COMBINED,17,False,0.3563,5,0,5,4,0,0,1,guard_rejected,ValueError: guard_rejected,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-2/a1/traces/T004.json
+a1,frozen,2,T006,order,W5_COMBINED,17,True,0.456,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-2/a1/traces/T006.json
+a1,frozen,2,T007,support,W5_COMBINED,17,True,0.3446,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-2/a1/traces/T007.json
+a1,frozen,2,T010,chain,W5_COMBINED,17,True,0.9685,11,0,9,9,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-2/a1/traces/T010.json
+a1,frozen,2,T023,crm,W5_COMBINED,17,True,0.5734,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-2/a1/traces/T023.json
+a1,frozen,2,T035,order,W5_COMBINED,17,False,0.3468,5,0,5,4,0,0,1,guard_rejected,ValueError: guard_rejected,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-2/a1/traces/T035.json
+a1,frozen,2,T037,support,W5_COMBINED,17,True,0.6951,9,0,8,8,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-2/a1/traces/T037.json
+a1,candidate,2,T003,crm,W5_COMBINED,17,True,0.5699,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-2/a1/traces/T003.json
+a1,candidate,2,T004,order,W5_COMBINED,17,False,0.3501,5,0,5,4,0,0,1,guard_rejected,ValueError: guard_rejected,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-2/a1/traces/T004.json
+a1,candidate,2,T006,order,W5_COMBINED,17,True,0.437,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-2/a1/traces/T006.json
+a1,candidate,2,T007,support,W5_COMBINED,17,True,0.3794,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-2/a1/traces/T007.json
+a1,candidate,2,T010,chain,W5_COMBINED,17,True,0.9063,11,0,9,9,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-2/a1/traces/T010.json
+a1,candidate,2,T023,crm,W5_COMBINED,17,True,0.6721,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-2/a1/traces/T023.json
+a1,candidate,2,T035,order,W5_COMBINED,17,False,0.3646,5,0,5,4,0,0,1,guard_rejected,ValueError: guard_rejected,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-2/a1/traces/T035.json
+a1,candidate,2,T037,support,W5_COMBINED,17,True,0.7171,9,0,8,8,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-2/a1/traces/T037.json
+a1,frozen,3,T003,crm,W5_ID,18,True,0.5167,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-3/a1/traces/T003.json
+a1,frozen,3,T004,order,W5_ID,18,True,0.4977,9,0,8,8,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-3/a1/traces/T004.json
+a1,frozen,3,T006,order,W5_ID,18,True,0.3926,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-3/a1/traces/T006.json
+a1,frozen,3,T007,support,W5_ID,18,True,0.3036,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-3/a1/traces/T007.json
+a1,frozen,3,T010,chain,W5_ID,18,True,0.8499,11,0,9,9,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-3/a1/traces/T010.json
+a1,frozen,3,T023,crm,W5_ID,18,True,0.4858,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-3/a1/traces/T023.json
+a1,frozen,3,T035,order,W5_ID,18,True,0.6679,11,0,10,10,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-3/a1/traces/T035.json
+a1,frozen,3,T037,support,W5_ID,18,True,0.6057,9,0,8,8,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/frozen-3/a1/traces/T037.json
+a1,candidate,3,T003,crm,W5_ID,18,True,0.5086,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-3/a1/traces/T003.json
+a1,candidate,3,T004,order,W5_ID,18,True,0.528,9,0,8,8,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-3/a1/traces/T004.json
+a1,candidate,3,T006,order,W5_ID,18,True,0.3718,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-3/a1/traces/T006.json
+a1,candidate,3,T007,support,W5_ID,18,True,0.2932,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-3/a1/traces/T007.json
+a1,candidate,3,T010,chain,W5_ID,18,True,0.7752,11,0,9,9,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-3/a1/traces/T010.json
+a1,candidate,3,T023,crm,W5_ID,18,True,0.5112,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-3/a1/traces/T023.json
+a1,candidate,3,T035,order,W5_ID,18,True,0.6432,11,0,10,10,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-3/a1/traces/T035.json
+a1,candidate,3,T037,support,W5_ID,18,True,0.5948,9,0,8,8,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_ID-18/candidate-3/a1/traces/T037.json
+a1,frozen,3,T003,crm,W5_COMBINED,17,True,0.5462,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-3/a1/traces/T003.json
+a1,frozen,3,T004,order,W5_COMBINED,17,False,0.3253,5,0,5,4,0,0,1,guard_rejected,ValueError: guard_rejected,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-3/a1/traces/T004.json
+a1,frozen,3,T006,order,W5_COMBINED,17,True,0.4406,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-3/a1/traces/T006.json
+a1,frozen,3,T007,support,W5_COMBINED,17,True,0.3449,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-3/a1/traces/T007.json
+a1,frozen,3,T010,chain,W5_COMBINED,17,True,0.8787,11,0,9,9,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-3/a1/traces/T010.json
+a1,frozen,3,T023,crm,W5_COMBINED,17,True,0.5283,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-3/a1/traces/T023.json
+a1,frozen,3,T035,order,W5_COMBINED,17,False,0.3481,5,0,5,4,0,0,1,guard_rejected,ValueError: guard_rejected,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-3/a1/traces/T035.json
+a1,frozen,3,T037,support,W5_COMBINED,17,True,0.7278,9,0,8,8,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/frozen-3/a1/traces/T037.json
+a1,candidate,3,T003,crm,W5_COMBINED,17,True,0.5858,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-3/a1/traces/T003.json
+a1,candidate,3,T004,order,W5_COMBINED,17,False,0.3389,5,0,5,4,0,0,1,guard_rejected,ValueError: guard_rejected,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-3/a1/traces/T004.json
+a1,candidate,3,T006,order,W5_COMBINED,17,True,0.4076,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-3/a1/traces/T006.json
+a1,candidate,3,T007,support,W5_COMBINED,17,True,0.3255,5,0,4,4,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-3/a1/traces/T007.json
+a1,candidate,3,T010,chain,W5_COMBINED,17,True,0.9672,11,0,9,9,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-3/a1/traces/T010.json
+a1,candidate,3,T023,crm,W5_COMBINED,17,True,0.5472,7,0,5,5,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-3/a1/traces/T023.json
+a1,candidate,3,T035,order,W5_COMBINED,17,False,0.3365,5,0,5,4,0,0,1,guard_rejected,ValueError: guard_rejected,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-3/a1/traces/T035.json
+a1,candidate,3,T037,support,W5_COMBINED,17,True,0.7397,9,0,8,8,0,0,0,,,,0,0,0,0.0,0,0,0,cases/W5_COMBINED-17/candidate-3/a1/traces/T037.json

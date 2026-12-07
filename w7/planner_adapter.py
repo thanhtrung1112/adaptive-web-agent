@@ -19,10 +19,19 @@ CONTROL_HINTS = {
     "line_sku": ("select", "label", "Sản phẩm"),
     "line_qty": ("input", "label", "Số lượng"),
     "save_order": ("button", "text", "Xác nhận tạo đơn"),
+    "order_open": ("a", "text", "{argument}"),
+    "order_status": ("select", "label", "Trạng thái đơn hàng"),
+    "update_order_status": ("button", "text", "Cập nhật"),
+    "filter_from": ("input", "label", "Từ ngày (UTC)"),
+    "filter_to": ("input", "label", "Đến ngày (UTC)"),
+    "filter_submit": ("button", "text", "Lọc"),
+    "export_csv": ("a", "text", "Xuất CSV"),
     "ticket_order": ("select", "label", "Đơn hàng"),
     "ticket_subject": ("input", "label", "Tiêu đề"),
     "save_ticket": ("button", "text", "Gửi"),
     "ticket_open": ("a", "text", "{argument}"),
+    "ticket_assignee": ("select", "label", "Người xử lý"),
+    "assign_ticket": ("button", "text", "Gán"),
     "close_note": ("textarea", "label", "Ghi chú"),
     "close_ticket": ("button", "text", "Đóng ticket"),
 }
@@ -50,7 +59,7 @@ def semantic_steps(plan, workflow, request, intent):
              "value": step["value"], "url": step["url"],
              "context": {"control": meta["control"], "row": meta.get("row", 0), "argument": meta.get("argument", ""),
                          "operation_index": meta["operation_index"]},
-             "requires_binding": [ref for ref in ("$last_customer", "$last_order")
+             "requires_binding": [ref for ref in ("$last_customer", "$last_order", "$last_ticket")
                                   if ref in step["target"] or ref in step["value"]]}
             for i, (step, meta) in enumerate(zip(plan["steps"], workflow["steps"]))]
 

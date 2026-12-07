@@ -1,0 +1,65 @@
+{
+  "benchmark_version": "2.0.0",
+  "group": "KH1-N5",
+  "members": [
+    "Vũ Văn Bình",
+    "Nguyễn Thành Trung"
+  ],
+  "git_commit": "265ad833c16ea6c8c5de10be6f18e30a157398f6",
+  "git_dirty": true,
+  "git_tag": null,
+  "sealed": false,
+  "tasks_file": "tasks/tasks_w8.json",
+  "task_count": 40,
+  "seed_file": "data/seed_v1.json",
+  "seed_sha256_lf": "638bb0fa96d8e603f7604d40b07d6703b3d0438e9c61205de45cb8c04dddf888",
+  "source_sha256_lf": {
+    "w9/locator.py": "636eb83cbd36cb2dcc450bef4d6d4907cad90478fbecfe806106e156a675e78b",
+    "w9/run.py": "a540664d6043d65c4ddfe8e03538fc11fae1b22253fb791168dfcec70748fb0c",
+    "w9/adversarial.py": "b895d8f2acfee42ba5926b40527619026654d65935ce9a93283ad64a6d79aa6f",
+    "w9/e2e_eval.py": "f608705d9afcac1bca1f97190c99049717b6b9b2ed518e751f7671b433e0764f",
+    "w8/harness.py": "31eb0dd6a0dc3a57b9e5b7d7ee32e74b64c27c3b8838c3506d7fa0cacd03ad2e",
+    "w8/fixtures.py": "65b7a8fbe96053b580578b020b764797369ca9ac7256e18ed820c0b365b86f0e",
+    "w8/agent.py": "c71d8b34780c147207586c7167b3c29cf5d3901fa28c8eb8ea3c497b2fed517c",
+    "w7/planner_adapter.py": "cd34232b9a80fd6f8ccad28ec23711f2b37673eb5dfe1b60223dc438c7e167c5",
+    "w7/target_check.py": "509af9afe41d0b24b8eb2fb25425634f3a47d3260d03ca2912505bf37f9ce0b0",
+    "llm/fallback.py": "02c29744e676e1d66c9369e0c98fcecd866213deed7d987cc82836fb57536a0e",
+    "planner/intent.py": "fad2bc093e86749272cb3542d13df58e3b905ff6cd76d064cf115159085ab9a1",
+    "planner/workflows.py": "899b0033aed37dc2aecbe59313285f94c7b022ec9025e1388792c01e65625f59",
+    "web_chat/runner.py": "91c92e87eaf13a3a2ac07b2929439392081088a486705d42b31364ecc372efc6",
+    "baseline/checker.py": "fc78cea419d768abf20e98d84608dd03a7aa7e48fb7f16afe850dd941cbf53e6",
+    "tasks/tasks_w8.json": "7a21a49c337442f6589d66865b8c36124dd41b72b3020e33c666699a293c6794",
+    "data/e2e_unseen_v2.json": "14fc0963b37518fceae3219c25c2ad6e8cb25a93aacff88db89815e57571c2e6",
+    "data/seed_v1.json": "638bb0fa96d8e603f7604d40b07d6703b3d0438e9c61205de45cb8c04dddf888"
+  },
+  "evidence": {
+    "v2_comparison": "Evidence/v2/v1-vs-v2.json",
+    "dev_live": "Evidence/v2/dev-live/summary.json",
+    "holdout_live": "Evidence/v2/holdout-live/summary.json",
+    "stability_live": "Evidence/v2/stability-live/summary.json",
+    "adversarial": "Evidence/v2/adversarial/results.json",
+    "e2e_unseen": "Evidence/v2/e2e-unseen/results.json"
+  },
+  "evidence_checks": {
+    "Evidence/v2/dev-live": {
+      "ok": false,
+      "reason": "hash_mismatch:w9/run.py"
+    },
+    "Evidence/v2/holdout-live": {
+      "ok": false,
+      "reason": "hash_mismatch:w9/run.py"
+    },
+    "Evidence/v2/stability-live": {
+      "ok": false,
+      "reason": "hash_mismatch:w9/run.py"
+    },
+    "Evidence/v2/adversarial": {
+      "ok": false,
+      "reason": "missing_metadata"
+    },
+    "Evidence/v2/e2e-unseen": {
+      "ok": false,
+      "reason": "evidence_recorded_dirty_tree"
+    }
+  }
+}

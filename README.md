@@ -1,80 +1,113 @@
 # adaptive-web-agent
 
-## Chạy MiniBiz Web App v1
+Đồ án tốt nghiệp (**Nhóm KH1-N5** — Vũ Văn Bình & Nguyễn Thành Trung):
+**Nghiên cứu và xây dựng AI Agent thích nghi tự động hóa tác vụ nghiệp vụ trên Web dựa trên mô hình ngôn ngữ lớn và phân tích DOM.**
 
-Thực hiện từ thư mục repo có `app/` và `requirements.txt`. Dùng Python 3.13
-(phiên bản đã kiểm thử); nếu `py` không khả dụng, dùng Python đã cài trên máy.
+Hệ thống gồm ứng dụng nghiệp vụ tổng hợp **MiniBiz** (CRM / Order / Support) hỗ trợ 5 trục đột biến DOM (`ID`, `TEXT`, `STRUCTURE`, `ORDER`, `COMBINED`), công cụ chụp DOM runtime, bộ xếp hạng ứng viên ngữ nghĩa & tự phục hồi locator (`A1`), lớp fallback LLM `gpt-4.1-mini` có Target Guard chống chọn nhầm (`A2`), và hệ thống replay tất định chấm điểm qua API/CSV.
+
+---
+
+## Tổng hợp kết quả chính (`v1.0 → v2.0`)
+
+| Cấu hình | Dev (200 ca) | Holdout (80 ca) | Phục hồi đúng (Dev / Holdout) | Chọn nhầm | Chi phí API (Dev + Holdout) |
+|---|---:|---:|---:|---:|---:|
+| `b0-css` | 120/200 (60.0%) | 0/80 (0.0%) | 0/80 · 0/80 | 0 | $0.00 |
+| `b0-xpath` | 80/200 (40.0%) | 0/80 (0.0%) | 0/120 · 0/80 | 0 | $0.00 |
+| `b1` (Playwright semantic) | 120/200 (60.0%) | 0/80 (0.0%) | 0/80 · 0/80 | 0 | $0.00 |
+| `a1` (Semantic healing, 0 LLM) | **197/200 (98.5%)** | **74/80 (92.5%)** | **380/383 · 366/372** | **0** | $0.00 |
+| `a2` v1.0 (Guard bảo thủ) | 197/200 (98.5%) | 74/80 (92.5%) | 380/383 · 366/372 | 0 | $0.0044944 (9 calls) |
+| `a2` v2.0 (Hard/Soft Guard + VN) | **200/200 (100.0%)** | **80/80 (100.0%)** | **394/394 · 394/394** | **0** | $0.0050172 (9 calls) |
+
+- **Độ ổn định lặp lại 3 lần (W12, 48 ca/nhánh):** `a1` đạt **87.5% ± 0.0%**, trong khi **`a2` v2.0 đạt 100.0% ± 0.0%** trên cả hai policy `frozen` và `candidate` (`0` chọn nhầm).
+- **Kiểm thử đối kháng Adversarial (`12` ca — Prompt Injection, Xóa phần tử, Đồng nghĩa nặng):** `a1` đạt `7/12 (58.3%)`, **`a2` v2.0 đạt `11/12 (91.7%)`** với `4/4` dừng an toàn khi phần tử bị xóa và `0` chọn nhầm ([Evidence v2](Evidence/v2/README.md)).
+- **Đánh giá toàn trình độc lập End-to-End NL → API/CSV (`16` ca câu diễn đạt & tổ hợp chưa thấy trên `W5_COMBINED` s29/s47):** **`16/16 (100.0%)`** gồm 6/6 diễn đạt mới, 6/6 tổ hợp đa nghiệp vụ mới và 4/4 dừng an toàn khi thiếu tham số/ngoài phạm vi (`31` calls, tổng chi phí `$0.0126016`, [Evidence E2E](Evidence/v2/e2e-unseen/table.md)).
+- **Đánh giá trên website thực (W7, 72 lượt Chrome trên Python/SQLite docs):** bật Target Guard theo URL đích giảm phục hồi nhầm (`wrong_recovery`) về **0/8**, dừng an toàn **4/4** khi liên kết bị xóa, và `a2` mở đúng **3/4** liên kết đổi nhãn ([chi tiết](Evidence/W07/real-sites/README.md)).
+
+---
+
+## Cài đặt & Chạy MiniBiz Web App
+
+Thực hiện từ thư mục gốc repo với Python 3.13:
 
 ```powershell
 py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt -r requirements-w7.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
 .\.venv\Scripts\python.exe scripts/reset_db.py --yes
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
-Mở http://127.0.0.1:8000. Các trang chính: `/customers`, `/orders`, `/tickets`.
-Nhấn Ctrl+C để dừng server. Không tự reset khi server khởi động.
-Lệnh reset xóa dữ liệu chạy thử và khôi phục 4 khách, 2 sản phẩm, 5 đơn,
-2 nhân viên, 2 ticket. Dừng server trước reset; mỗi task dùng browser context mới.
+Mở `http://127.0.0.1:8000` (các trang chính: `/customers`, `/orders`, `/tickets`; có thể thử đột biến trực tiếp bằng `?mutation=W5_COMBINED&seed=18`). Nhấn `Ctrl+C` để dừng server.
+
+### Giao diện Web Chat điều khiển Agent trực quan (`web_chat/`)
+
+Chạy bảng điều khiển **Adaptive Web Agent Studio** (giao yêu cầu tiếng Việt, chọn đột biến DOM, xem ảnh chụp khoanh vùng phần tử theo thời gian thực, bật cửa sổ Chromium thật và phát lại `0 token LLM`):
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests
-.\.venv\Scripts\python.exe scripts/validate_tasks.py
+.\.venv\Scripts\python.exe -m web_chat --open
 ```
 
-Kiểm thử dùng database tạm, không ghi vào database đang dùng. Cảnh báo deprecation
-từ TestClient/httpx có thể xuất hiện; đọc kết quả OK/FAILED để biết trạng thái kiểm thử.
-Hướng dẫn đối chiếu T001–T010: [Bàn giao app v1](docs/app-v1-handoff.md).
+Mở `http://127.0.0.1:8080`. Xem chi tiết tại [Hướng dẫn Web Chat Studio](docs/web-chat-guide.md).
 
-App có DOM gốc M0 và các mutation phát triển M1–M3 của W4.
-Kiểm thử chức năng bằng oracle tách biệt với kết quả B0/embedding; chưa có LLM/self-healing.
+---
 
-## Phần dữ liệu/app W4 — Vũ Văn Bình
+## Chạy kiểm thử và Tái lập Benchmark (W8–W12)
 
+### 1. Chạy toàn bộ bộ kiểm thử tự động
 ```powershell
-.\.venv\Scripts\python.exe scripts/validate_tasks.py tasks/tasks_w4.json
-.\.venv\Scripts\python.exe -m w4.run --seeds 7
+.\.venv\Scripts\python.exe -m pytest -q tests
+.\.venv\Scripts\python.exe scripts/validate_tasks.py tasks/tasks_w8.json
 ```
 
-30 task × M0/M1/M2/M3 trên app thật, server/database tạm; full snapshots ở `runs/`.
-Xem [hướng dẫn bàn giao W4](docs/w4-binh-handoff.md) và
-[tiến độ phần Bình](docs/weekly/W4.md). Embedding baseline của Trung cần tích hợp riêng.
-Mẫu dữ liệu công bố: `results/w4/binh_v1/`, với ground truth riêng phía evaluator.
-
-## Chạy baseline W2
-
-Cài bằng `requirements-lock.txt` để dùng phiên bản đã kiểm chứng.
-
+### 2. Demo Agent W7 + Replay tất định (W8)
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
-.\.venv\Scripts\python.exe -m playwright install chromium
-.\.venv\Scripts\python.exe scripts/validate_tasks.py tasks/tasks_w2.json
-.\.venv\Scripts\python.exe -m baseline.run_baseline --mode both
+.\.venv\Scripts\python.exe -m w8.run record --agent w7 --tasks T003 --mutation W5_ID --seed 17 --output runs/demo-w8-agent
+.\.venv\Scripts\python.exe -m w8.run replay --trace runs/demo-w8-agent/traces/T003.json --output runs/demo-w8-replay
 ```
 
-Runner tự mở server/database tạm, không cần server app đang chạy.
-Xem [giao thức baseline](docs/baseline-selectors.md), [báo cáo W2](docs/weekly/W2.md)
-và kết quả 40 lượt chạy ở `results/w2/`.
+### 3. Benchmark Ablation, Holdout, Stability, Adversarial & E2E (W9–v2.0)
+```powershell
+# Smoke nhanh (~15 giây, không tốn API)
+.\.venv\Scripts\python.exe -m w9.run --profile dev --smoke --configs b0-css b1 a1 --output runs/smoke-check
 
-Đồ án: **Nghiên cứu và xây dựng AI Agent thích nghi tự động hóa tác vụ nghiệp vụ trên Web dựa trên mô hình ngôn ngữ lớn và phân tích DOM.**
+# Tập Dev (W9/W10)
+.\.venv\Scripts\python.exe -m w9.run --profile dev --configs b0-css b0-xpath b1 a1 --output runs/w9-dev-local-repro
+.\.venv\Scripts\python.exe -m w9.run --profile dev --configs a2 --max-requests 80 --output runs/w9-dev-live-repro
+.\.venv\Scripts\python.exe -m w9.report runs/w9-dev-local-repro runs/w9-dev-live-repro --output runs/w9-report-repro --figure
+.\.venv\Scripts\python.exe -m w9.analysis w10 --local runs/w9-dev-local-repro --live runs/w9-dev-live-repro --output runs/w10-repro --figure
 
-Benchmark nội bộ (CRM / Order / Support) có nhiều phiên bản DOM/UI gây vỡ locator, dùng để so sánh selector truyền thống (CSS/XPath/Playwright) với agent dùng semantic DOM + LLM và self-healing.
+# Tập Holdout (W11) & Stability (W12)
+.\.venv\Scripts\python.exe -m w9.run --profile holdout --configs b0-css b0-xpath b1 a1 --output runs/w11-holdout-local-repro
+.\.venv\Scripts\python.exe -m w9.run --profile holdout --configs a2 --max-requests 120 --output runs/w11-holdout-live-repro
+.\.venv\Scripts\python.exe -m w9.analysis w11 --runs runs/w11-holdout-local-repro runs/w11-holdout-live-repro --output runs/w11-repro --figure
 
-## Ablation tuần 9
+.\.venv\Scripts\python.exe -m w9.run --profile stability --configs a1 --output runs/w12-stability-local-repro
+.\.venv\Scripts\python.exe -m w9.run --profile stability --configs a2 --max-requests 120 --output runs/w12-stability-live-repro
+.\.venv\Scripts\python.exe -m w9.analysis w12 --runs runs/w12-stability-local-repro runs/w12-stability-live-repro --output runs/w12-repro --figure
 
-Xem [giao thức và báo cáo W9](docs/weekly/W9.md) và [Evidence W09](Evidence/W09/README.md) để đối chiếu các cấu hình định vị trên cùng 40 tác vụ MiniBiz, xem trace mẫu và chạy lại benchmark.
+# Kiểm thử đối kháng Adversarial, End-to-End Unseen NL & xác minh manifest v2.0
+.\.venv\Scripts\python.exe -m w9.adversarial --live --output runs/v2-adversarial-repro
+.\.venv\Scripts\python.exe -m w9.e2e_eval --output runs/v2-e2e-repro
+.\.venv\Scripts\python.exe -m w9.manifest --verify data/benchmark_v2.0.0.json
+```
+*(Tùy chọn `--figure` cần cài thêm `matplotlib` trong `.venv`; cấu hình `a2` và `--agent w7` cần `OPENAI_API_KEY` trong `.env` theo `.env.example`.)*
 
-## Cấu trúc
-- `docs/`    Đặc tả benchmark, ADR, báo cáo tuần
-- `tasks/`   Schema và danh sách task
-- `scripts/` Script tiện ích
+---
 
-## Quy ước làm việc
-- Mọi công việc gắn Issue; commit message có mã issue: `#12 feat: add customer form`.
-- `main` được bảo vệ, merge qua Pull Request, review chéo giữa hai thành viên.
-- Tag milestone: `v0.4` (W4), `v0.8` (W8), `v0.11` (W11), `v1.0` (W14).
-- Dữ liệu lớn / model weights không commit vào Git; dùng Git LFS hoặc Drive/Model Hub, lưu checksum + manifest trong `data/manifest.json`.
-- Thay đổi scope phải ghi ADR.
+## Cấu trúc dự án & Tài liệu chính
 
-## Phạm vi và đạo đức
-Chỉ chạy trên website thử nghiệm do nhóm sở hữu (synthetic app). Không tự động hóa website bên thứ ba.
+- `app/`, `baseline/`, `dom_snapshot/`, `candidates/`, `ranking/`, `healing/`, `planner/`, `llm/`: Các module lõi của MiniBiz, phân tích DOM, xếp hạng ngữ nghĩa, self-healing và LLM fallback.
+- `w4/`, `w5/`, `w6/`, `w7/`, `w8/`, `w9/`: Harness thực nghiệm, đánh giá website thực, replay tất định và benchmark W9–W12 (`w9/run.py`, `w9/report.py`, `w9/analysis.py`).
+- `tasks/` & `data/`: Danh sách tác vụ (`tasks_w8.json`, [e2e_unseen_v2.json](data/e2e_unseen_v2.json)), seed chuẩn (`seed_v1.json`) và các manifest đóng băng [benchmark_v1.0.0.json](data/benchmark_v1.0.0.json), [benchmark_v2.0.0.json](data/benchmark_v2.0.0.json).
+- `docs/`:
+  - [Báo cáo thực nghiệm tổng hợp (Chương Thực nghiệm)](docs/final-experimental-report.md)
+  - [Kịch bản diễn tập Demo bảo vệ](docs/demo-rehearsal.md)
+  - [Đặc tả benchmark](docs/benchmark-spec.md) · [ADR-0001](docs/adr/0001-app-stack-and-mutation-mechanism.md) · [ADR-0002](docs/adr/0002-agent-configurations.md)
+  - Báo cáo tuần: [W1](docs/weekly/W1.md) · [W2](docs/weekly/W2.md) · [W3](docs/weekly/W3.md) · [W4](docs/weekly/W4.md) · [W5](docs/weekly/W5.md) · [W6](docs/weekly/W6.md) · [W7](docs/weekly/W7.md) · [W8](docs/weekly/W8.md) · [W9](docs/weekly/W9.md) · [W10](docs/weekly/W10.md) · [W11](docs/weekly/W11.md) · [W12](docs/weekly/W12.md) · [W13](docs/weekly/W13.md) · [W14](docs/weekly/W14.md)
+- `Evidence/`: [Danh mục bằng chứng W05–W14](Evidence/README.md)
+
+---
+
+## Quy ước làm việc & Phạm vi đạo đức
+- Mọi công việc gắn Issue/PR, `main` được bảo vệ và review chéo giữa hai thành viên; tag milestone `v0.4`, `v0.8`, `v0.11`, `v1.0`.
+- Chỉ chạy tự động hóa thao tác ghi dữ liệu trên MiniBiz do nhóm sở hữu và kiểm thử điều hướng chỉ đọc trên tài liệu công khai được cho phép; không tự động hóa website bên thứ ba hay vượt rào bảo mật.

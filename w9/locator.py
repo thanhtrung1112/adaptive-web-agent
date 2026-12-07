@@ -107,7 +107,7 @@ def recover(page, task, step, index, descriptor, policy, client, audit):
                 xpath = validate_decision(decision, bindings)
                 if xpath:
                     chosen = next(c for c in candidates if c["xpath"] == xpath)
-                    guard = check_found(descriptor, chosen, task["goal"], page_url=page.url)
+                    guard = check_found(descriptor, chosen, task["goal"], page_url=page.url, llm_fallback=True)
                     audit["llm_guard"] = guard
                     if guard["likely_wrong"]:
                         xpath = None

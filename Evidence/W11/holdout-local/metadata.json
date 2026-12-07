@@ -1,0 +1,81 @@
+{
+  "profile": "holdout",
+  "tasks": [
+    "T001",
+    "T002",
+    "T003",
+    "T004",
+    "T005",
+    "T006",
+    "T007",
+    "T008",
+    "T009",
+    "T010",
+    "T011",
+    "T012",
+    "T013",
+    "T014",
+    "T015",
+    "T016",
+    "T017",
+    "T018",
+    "T019",
+    "T020",
+    "T021",
+    "T022",
+    "T023",
+    "T024",
+    "T025",
+    "T026",
+    "T027",
+    "T028",
+    "T029",
+    "T030",
+    "T031",
+    "T032",
+    "T033",
+    "T034",
+    "T035",
+    "T036",
+    "T037",
+    "T038",
+    "T039",
+    "T040"
+  ],
+  "mutation_seeds": [
+    [
+      "W5_COMBINED",
+      29
+    ],
+    [
+      "W5_COMBINED",
+      47
+    ]
+  ],
+  "configs": [
+    "b0-css",
+    "b0-xpath",
+    "b1",
+    "a1"
+  ],
+  "policies": {
+    "frozen": {
+      "min_margin": 0.02,
+      "use_order": true,
+      "stale_retries": 0
+    }
+  },
+  "repeats": 1,
+  "rate_card": "https://developers.openai.com/api/docs/models/gpt-4.1-mini",
+  "git_commit": "265ad833c16ea6c8c5de10be6f18e30a157398f6",
+  "source_sha256_lf": {
+    "w9/locator.py": "a47f9054142b3d6d5a98c14c934ea171412ddf919e93c23518145fd44f7a46f9",
+    "w9/run.py": "e0fa8573f52b1d86d983be7a8d211e15a89fbe92a5cd84bfb09849ec089b14ff",
+    "w8/harness.py": "31eb0dd6a0dc3a57b9e5b7d7ee32e74b64c27c3b8838c3506d7fa0cacd03ad2e",
+    "w8/fixtures.py": "65b7a8fbe96053b580578b020b764797369ca9ac7256e18ed820c0b365b86f0e",
+    "tasks/tasks_w8.json": "7a21a49c337442f6589d66865b8c36124dd41b72b3020e33c666699a293c6794"
+  },
+  "started_utc": "2026-12-04T14:23:27.737458+00:00",
+  "browser_version": "153.0.8010.12",
+  "finished_utc": "2026-12-04T14:25:20.649476+00:00"
+}

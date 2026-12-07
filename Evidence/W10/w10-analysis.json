@@ -1,0 +1,596 @@
+{
+  "scope": "W10 latency, cost, and failure mode analysis (on W9 dev benchmark)",
+  "provenance": {
+    "git_commit": "4ffa9f609db7e79bfbe181676d14ac3d3729df86",
+    "source_sha256_lf": {
+      "w9/locator.py": "a47f9054142b3d6d5a98c14c934ea171412ddf919e93c23518145fd44f7a46f9",
+      "w9/run.py": "e0fa8573f52b1d86d983be7a8d211e15a89fbe92a5cd84bfb09849ec089b14ff",
+      "w8/harness.py": "31eb0dd6a0dc3a57b9e5b7d7ee32e74b64c27c3b8838c3506d7fa0cacd03ad2e",
+      "w8/fixtures.py": "65b7a8fbe96053b580578b020b764797369ca9ac7256e18ed820c0b365b86f0e",
+      "tasks/tasks_w8.json": "7a21a49c337442f6589d66865b8c36124dd41b72b3020e33c666699a293c6794"
+    },
+    "tasks": [
+      "T001",
+      "T002",
+      "T003",
+      "T004",
+      "T005",
+      "T006",
+      "T007",
+      "T008",
+      "T009",
+      "T010",
+      "T011",
+      "T012",
+      "T013",
+      "T014",
+      "T015",
+      "T016",
+      "T017",
+      "T018",
+      "T019",
+      "T020",
+      "T021",
+      "T022",
+      "T023",
+      "T024",
+      "T025",
+      "T026",
+      "T027",
+      "T028",
+      "T029",
+      "T030",
+      "T031",
+      "T032",
+      "T033",
+      "T034",
+      "T035",
+      "T036",
+      "T037",
+      "T038",
+      "T039",
+      "T040"
+    ],
+    "mutation_seeds": [
+      [
+        "M0",
+        0
+      ],
+      [
+        "W5_ID",
+        17
+      ],
+      [
+        "W5_TEXT",
+        17
+      ],
+      [
+        "W5_STRUCTURE",
+        17
+      ],
+      [
+        "W5_COMBINED",
+        18
+      ]
+    ],
+    "policies": {
+      "frozen": {
+        "min_margin": 0.02,
+        "use_order": true,
+        "stale_retries": 0
+      }
+    },
+    "repeats": 1,
+    "browser_version": "153.0.8010.12"
+  },
+  "configurations": {
+    "b0-css": {
+      "runs": 200,
+      "success": 120,
+      "recovery_opportunities": 80,
+      "recovered": 0,
+      "wrong_recovery": 0,
+      "wrong_selection": 0,
+      "guard_rejections": 0,
+      "retry": 0,
+      "api_calls": 0,
+      "api_errors": 0,
+      "calls_missing_usage": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cached_tokens": 0,
+      "success_rate": 0.6,
+      "recovery_rate": 0.0,
+      "wrong_recovery_rate": 0.0,
+      "median_seconds": 0.71105,
+      "p95_seconds": 1.9961,
+      "mean_steps": 4.52,
+      "estimated_usd_with_reported_usage": 0.0,
+      "failure_modes": {
+        "missing_locator": 80
+      },
+      "mean_seconds": 0.788662,
+      "usd_per_task": 0.0,
+      "usd_per_api_call": 0.0,
+      "failure_modes_by_mutation": {
+        "W5_ID": {
+          "missing_locator": 40
+        },
+        "W5_COMBINED": {
+          "missing_locator": 40
+        }
+      }
+    },
+    "b0-xpath": {
+      "runs": 200,
+      "success": 80,
+      "recovery_opportunities": 120,
+      "recovered": 0,
+      "wrong_recovery": 0,
+      "wrong_selection": 0,
+      "guard_rejections": 0,
+      "retry": 0,
+      "api_calls": 0,
+      "api_errors": 0,
+      "calls_missing_usage": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cached_tokens": 0,
+      "success_rate": 0.4,
+      "recovery_rate": 0.0,
+      "wrong_recovery_rate": 0.0,
+      "median_seconds": 0.43015,
+      "p95_seconds": 1.4914,
+      "mean_steps": 3.52,
+      "estimated_usd_with_reported_usage": 0.0,
+      "failure_modes": {
+        "missing_locator": 120
+      },
+      "mean_seconds": 0.603421,
+      "usd_per_task": 0.0,
+      "usd_per_api_call": 0.0,
+      "failure_modes_by_mutation": {
+        "W5_TEXT": {
+          "missing_locator": 40
+        },
+        "W5_STRUCTURE": {
+          "missing_locator": 40
+        },
+        "W5_COMBINED": {
+          "missing_locator": 40
+        }
+      }
+    },
+    "b1": {
+      "runs": 200,
+      "success": 120,
+      "recovery_opportunities": 80,
+      "recovered": 0,
+      "wrong_recovery": 0,
+      "wrong_selection": 0,
+      "guard_rejections": 0,
+      "retry": 0,
+      "api_calls": 0,
+      "api_errors": 0,
+      "calls_missing_usage": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cached_tokens": 0,
+      "success_rate": 0.6,
+      "recovery_rate": 0.0,
+      "wrong_recovery_rate": 0.0,
+      "median_seconds": 0.7144,
+      "p95_seconds": 2.8494,
+      "mean_steps": 4.52,
+      "estimated_usd_with_reported_usage": 0.0,
+      "failure_modes": {
+        "missing_locator": 80
+      },
+      "mean_seconds": 0.924493,
+      "usd_per_task": 0.0,
+      "usd_per_api_call": 0.0,
+      "failure_modes_by_mutation": {
+        "W5_TEXT": {
+          "missing_locator": 40
+        },
+        "W5_COMBINED": {
+          "missing_locator": 40
+        }
+      }
+    },
+    "a1": {
+      "runs": 200,
+      "success": 197,
+      "recovery_opportunities": 383,
+      "recovered": 380,
+      "wrong_recovery": 0,
+      "wrong_selection": 0,
+      "guard_rejections": 3,
+      "retry": 0,
+      "api_calls": 0,
+      "api_errors": 0,
+      "calls_missing_usage": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cached_tokens": 0,
+      "success_rate": 0.985,
+      "recovery_rate": 0.9921671018276762,
+      "wrong_recovery_rate": 0.0,
+      "median_seconds": 1.3159,
+      "p95_seconds": 4.0891,
+      "mean_steps": 6.58,
+      "estimated_usd_with_reported_usage": 0.0,
+      "failure_modes": {
+        "guard_rejected": 3
+      },
+      "mean_seconds": 1.632797,
+      "usd_per_task": 0.0,
+      "usd_per_api_call": 0.0,
+      "failure_modes_by_mutation": {
+        "W5_COMBINED": {
+          "guard_rejected": 3
+        }
+      }
+    },
+    "a2": {
+      "runs": 200,
+      "success": 197,
+      "recovery_opportunities": 383,
+      "recovered": 380,
+      "wrong_recovery": 0,
+      "wrong_selection": 0,
+      "guard_rejections": 3,
+      "retry": 0,
+      "api_calls": 3,
+      "api_errors": 0,
+      "calls_missing_usage": 0,
+      "input_tokens": 3174,
+      "output_tokens": 141,
+      "cached_tokens": 0,
+      "success_rate": 0.985,
+      "recovery_rate": 0.9921671018276762,
+      "wrong_recovery_rate": 0.0,
+      "median_seconds": 1.4045,
+      "p95_seconds": 3.7737,
+      "mean_steps": 6.58,
+      "estimated_usd_with_reported_usage": 0.0014952,
+      "failure_modes": {
+        "guard_rejected": 3
+      },
+      "mean_seconds": 1.722099,
+      "usd_per_task": 7.476e-06,
+      "usd_per_api_call": 0.0004984,
+      "failure_modes_by_mutation": {
+        "W5_COMBINED": {
+          "guard_rejected": 3
+        }
+      }
+    }
+  },
+  "live_api_latency": {
+    "calls": 3,
+    "min_seconds": 1.6278,
+    "median_seconds": 2.3082,
+    "max_seconds": 6.4521
+  },
+  "a2_vs_a1": {
+    "gains": [],
+    "losses": [],
+    "ties": 200,
+    "delta_percentage_points": 0.0
+  },
+  "detailed_failing_cases": [
+    {
+      "configuration": "b0-css",
+      "task_id": "T003",
+      "module": "crm",
+      "mutation": "W5_ID",
+      "seed": 17,
+      "failure": "missing_locator",
+      "seconds": 0.1362,
+      "steps": 1,
+      "diagnostic": {
+        "step": 1,
+        "failure": "missing_locator",
+        "semantic": null,
+        "semantic_guard": null,
+        "fallback": null,
+        "llm_guard": null
+      }
+    },
+    {
+      "configuration": "a1",
+      "task_id": "T004",
+      "module": "order",
+      "mutation": "W5_COMBINED",
+      "seed": 18,
+      "failure": "guard_rejected",
+      "seconds": 1.3742,
+      "steps": 5,
+      "diagnostic": {
+        "step": 5,
+        "failure": "guard_rejected",
+        "semantic": {
+          "status": "healed",
+          "eid": "e51",
+          "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='p'][1]/*[local-name()='span'][1]/*[local-name()='button'][1]",
+          "score": 0.692,
+          "margin": 0.166,
+          "reason": "",
+          "via": "score",
+          "top1_eid": "e51",
+          "topk": [
+            {
+              "eid": "e51",
+              "score": 0.692
+            },
+            {
+              "eid": "e53",
+              "score": 0.526
+            },
+            {
+              "eid": "e55",
+              "score": 0.197
+            }
+          ]
+        },
+        "semantic_guard": {
+          "found": true,
+          "score": 0.0,
+          "threshold": 0.2,
+          "likely_wrong": true,
+          "reason": "context_mismatch"
+        },
+        "fallback": null,
+        "llm_guard": null
+      }
+    },
+    {
+      "configuration": "a1",
+      "task_id": "T024",
+      "module": "order",
+      "mutation": "W5_COMBINED",
+      "seed": 18,
+      "failure": "guard_rejected",
+      "seconds": 1.8859,
+      "steps": 5,
+      "diagnostic": {
+        "step": 5,
+        "failure": "guard_rejected",
+        "semantic": {
+          "status": "healed",
+          "eid": "e51",
+          "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='p'][1]/*[local-name()='span'][1]/*[local-name()='button'][1]",
+          "score": 0.692,
+          "margin": 0.166,
+          "reason": "",
+          "via": "score",
+          "top1_eid": "e51",
+          "topk": [
+            {
+              "eid": "e51",
+              "score": 0.692
+            },
+            {
+              "eid": "e53",
+              "score": 0.526
+            },
+            {
+              "eid": "e55",
+              "score": 0.197
+            }
+          ]
+        },
+        "semantic_guard": {
+          "found": true,
+          "score": 0.0,
+          "threshold": 0.2,
+          "likely_wrong": true,
+          "reason": "context_mismatch"
+        },
+        "fallback": null,
+        "llm_guard": null
+      }
+    },
+    {
+      "configuration": "a1",
+      "task_id": "T035",
+      "module": "order",
+      "mutation": "W5_COMBINED",
+      "seed": 18,
+      "failure": "guard_rejected",
+      "seconds": 1.5577,
+      "steps": 5,
+      "diagnostic": {
+        "step": 5,
+        "failure": "guard_rejected",
+        "semantic": {
+          "status": "healed",
+          "eid": "e51",
+          "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='p'][1]/*[local-name()='span'][1]/*[local-name()='button'][1]",
+          "score": 0.692,
+          "margin": 0.166,
+          "reason": "",
+          "via": "score",
+          "top1_eid": "e51",
+          "topk": [
+            {
+              "eid": "e51",
+              "score": 0.692
+            },
+            {
+              "eid": "e53",
+              "score": 0.526
+            },
+            {
+              "eid": "e55",
+              "score": 0.197
+            }
+          ]
+        },
+        "semantic_guard": {
+          "found": true,
+          "score": 0.0,
+          "threshold": 0.2,
+          "likely_wrong": true,
+          "reason": "context_mismatch"
+        },
+        "fallback": null,
+        "llm_guard": null
+      }
+    },
+    {
+      "configuration": "a2",
+      "task_id": "T004",
+      "module": "order",
+      "mutation": "W5_COMBINED",
+      "seed": 18,
+      "failure": "guard_rejected",
+      "seconds": 7.5777,
+      "steps": 5,
+      "diagnostic": {
+        "step": 5,
+        "failure": "guard_rejected",
+        "semantic": {
+          "status": "healed",
+          "eid": "e51",
+          "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='p'][1]/*[local-name()='span'][1]/*[local-name()='button'][1]",
+          "score": 0.692,
+          "margin": 0.166,
+          "reason": "",
+          "via": "score",
+          "top1_eid": "e51",
+          "topk": [
+            {
+              "eid": "e51",
+              "score": 0.692
+            },
+            {
+              "eid": "e53",
+              "score": 0.526
+            },
+            {
+              "eid": "e55",
+              "score": 0.197
+            }
+          ]
+        },
+        "semantic_guard": {
+          "found": true,
+          "score": 0.0,
+          "threshold": 0.2,
+          "likely_wrong": true,
+          "reason": "context_mismatch"
+        },
+        "fallback": {
+          "decision": "abstain",
+          "candidate_id": null,
+          "reason": "No candidate button labeled 'Thêm dòng' or matching the exact descriptor is found; closest candidate 'Thêm sản phẩm' differs in text and path."
+        },
+        "llm_guard": null
+      }
+    },
+    {
+      "configuration": "a2",
+      "task_id": "T024",
+      "module": "order",
+      "mutation": "W5_COMBINED",
+      "seed": 18,
+      "failure": "guard_rejected",
+      "seconds": 3.5268,
+      "steps": 5,
+      "diagnostic": {
+        "step": 5,
+        "failure": "guard_rejected",
+        "semantic": {
+          "status": "healed",
+          "eid": "e51",
+          "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='p'][1]/*[local-name()='span'][1]/*[local-name()='button'][1]",
+          "score": 0.692,
+          "margin": 0.166,
+          "reason": "",
+          "via": "score",
+          "top1_eid": "e51",
+          "topk": [
+            {
+              "eid": "e51",
+              "score": 0.692
+            },
+            {
+              "eid": "e53",
+              "score": 0.526
+            },
+            {
+              "eid": "e55",
+              "score": 0.197
+            }
+          ]
+        },
+        "semantic_guard": {
+          "found": true,
+          "score": 0.0,
+          "threshold": 0.2,
+          "likely_wrong": true,
+          "reason": "context_mismatch"
+        },
+        "fallback": {
+          "decision": "abstain",
+          "candidate_id": null,
+          "reason": "No candidate matches the descriptor 'Thêm dòng' button with id 'add-order-line'; closest candidate 'c6' labeled 'Thêm sản phẩm' differs in text and id."
+        },
+        "llm_guard": null
+      }
+    },
+    {
+      "configuration": "a2",
+      "task_id": "T035",
+      "module": "order",
+      "mutation": "W5_COMBINED",
+      "seed": 18,
+      "failure": "guard_rejected",
+      "seconds": 2.8081,
+      "steps": 5,
+      "diagnostic": {
+        "step": 5,
+        "failure": "guard_rejected",
+        "semantic": {
+          "status": "healed",
+          "eid": "e51",
+          "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='p'][1]/*[local-name()='span'][1]/*[local-name()='button'][1]",
+          "score": 0.692,
+          "margin": 0.166,
+          "reason": "",
+          "via": "score",
+          "top1_eid": "e51",
+          "topk": [
+            {
+              "eid": "e51",
+              "score": 0.692
+            },
+            {
+              "eid": "e53",
+              "score": 0.526
+            },
+            {
+              "eid": "e55",
+              "score": 0.197
+            }
+          ]
+        },
+        "semantic_guard": {
+          "found": true,
+          "score": 0.0,
+          "threshold": 0.2,
+          "likely_wrong": true,
+          "reason": "context_mismatch"
+        },
+        "fallback": {
+          "decision": "abstain",
+          "candidate_id": null,
+          "reason": "No candidate button labeled 'Thêm dòng' matching descriptor; closest 'Thêm sản phẩm' differs in text and path."
+        },
+        "llm_guard": null
+      }
+    }
+  ]
+}
