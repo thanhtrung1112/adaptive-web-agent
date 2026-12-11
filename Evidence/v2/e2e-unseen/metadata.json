@@ -1,0 +1,21 @@
+{
+  "scope": "Independent End-to-End Unseen NL to API/CSV Benchmark (Planner + W8 Agent + MiniBiz)",
+  "dataset": "data/e2e_unseen_v2.json",
+  "case_count": 16,
+  "git_commit": "1bea61103a69095d54a154dcc7bcb53b68bd11e1",
+  "git_dirty": false,
+  "source_sha256_lf": {
+    "w9/e2e_eval.py": "f608705d9afcac1bca1f97190c99049717b6b9b2ed518e751f7671b433e0764f",
+    "data/e2e_unseen_v2.json": "14fc0963b37518fceae3219c25c2ad6e8cb25a93aacff88db89815e57571c2e6",
+    "planner/intent.py": "fad2bc093e86749272cb3542d13df58e3b905ff6cd76d064cf115159085ab9a1",
+    "planner/workflows.py": "899b0033aed37dc2aecbe59313285f94c7b022ec9025e1388792c01e65625f59",
+    "w7/planner_adapter.py": "cd34232b9a80fd6f8ccad28ec23711f2b37673eb5dfe1b60223dc438c7e167c5",
+    "w7/target_check.py": "509af9afe41d0b24b8eb2fb25425634f3a47d3260d03ca2912505bf37f9ce0b0",
+    "llm/fallback.py": "02c29744e676e1d66c9369e0c98fcecd866213deed7d987cc82836fb57536a0e",
+    "w8/agent.py": "c71d8b34780c147207586c7167b3c29cf5d3901fa28c8eb8ea3c497b2fed517c",
+    "baseline/checker.py": "fc78cea419d768abf20e98d84608dd03a7aa7e48fb7f16afe850dd941cbf53e6"
+  },
+  "started_utc": "2026-12-07T14:00:25.967950+00:00",
+  "browser_version": "153.0.8010.12",
+  "finished_utc": "2026-12-07T14:02:04.711055+00:00"
+}

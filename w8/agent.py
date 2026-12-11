@@ -67,6 +67,64 @@ def _resolve_target(page, base, step, client, trace_index):
         if not re.fullmatch(r"/customers/\d+", path):
             raise ValueError("Expected a customer detail page")
         descriptor["href"] = path + "/edit"
+    elif control == "order_open":
+        expected_path = f"/orders/{context['argument']}"
+        descriptor["href"] = expected_path
+        candidates = [
+            candidate for candidate in candidates
+            if urlsplit(candidate.get("href", "")).path == expected_path
+        ]
+    elif control == "ticket_open":
+        expected_path = f"/tickets/{context['argument']}"
+        descriptor["href"] = expected_path
+        candidates = [
+            candidate for candidate in candidates
+            if urlsplit(candidate.get("href", "")).path == expected_path
+        ]
+    elif control in ("save_customer", "save_order", "save_ticket", "filter_submit"):
+        expected_map = {
+            "save_customer": "/customers/new",
+            "save_order": "/orders/new",
+            "save_ticket": "/tickets/new",
+            "filter_submit": "/orders",
+        }
+        expected_form = expected_map[control]
+        if urlsplit(page.url).path != expected_form:
+            raise ValueError(f"Unexpected form page for {control}")
+        descriptor.update(type="submit", form=expected_form, ord_n=1)
+        candidates = [
+            candidate for candidate in candidates
+            if candidate["type"] == "submit"
+            and not check_link_destination(
+                page.url, expected_form, without_mutation_context(candidate["form"]),
+            )["likely_wrong"]
+        ]
+        if len(candidates) != 1:
+            raise ValueError(f"Expected one submit button for form {expected_form}")
+    elif control in ("assign_ticket", "close_ticket", "update_order_status"):
+        path = urlsplit(page.url).path
+        suffix_map = {
+            "assign_ticket": (r"/tickets/TCK-\d+", "/assign"),
+            "close_ticket": (r"/tickets/TCK-\d+", "/close"),
+            "update_order_status": (r"/orders/ORD-\d+", "/status"),
+        }
+        pattern, suffix = suffix_map[control]
+        if not re.fullmatch(pattern, path):
+            raise ValueError(f"Unexpected detail page for {control}")
+        expected_form = path + suffix
+        descriptor.update(type="submit", form=expected_form, ord_n=1)
+        candidates = [
+            candidate for candidate in candidates
+            if candidate["type"] == "submit"
+            and not check_link_destination(
+                page.url, expected_form, without_mutation_context(candidate["form"]),
+            )["likely_wrong"]
+        ]
+    elif control == "order_customer":
+        candidates = [
+            candidate for candidate in candidates
+            if not re.match(r"Sản phẩm \d+ ", candidate["context_text"] + " ")
+        ]
     elif control in ("line_qty", "line_sku"):
         legend = f"Sản phẩm {context['row']} "
         candidates = [
@@ -81,7 +139,7 @@ def _resolve_target(page, base, step, client, trace_index):
                for key in ("text", "label"))
     }
 
-    def assess(xpath):
+    def assess(xpath, *, llm_fallback=False):
         candidate = by_xpath[xpath]
 
         # Customer edit links must match the exact customer URL observed
@@ -110,7 +168,8 @@ def _resolve_target(page, base, step, client, trace_index):
             }
 
         return check_found(
-            descriptor, candidate, step["target"], DEFAULT_THRESHOLD, page_url=page.url,
+            descriptor, candidate, step["target"], DEFAULT_THRESHOLD,
+            page_url=page.url, llm_fallback=llm_fallback,
         )
 
     semantic = heal(
@@ -127,6 +186,25 @@ def _resolve_target(page, base, step, client, trace_index):
         if diagnostic["likely_wrong"]:
             xpath = None
 
+    if xpath and action == "fill" and not exact:
+        chosen = by_xpath[xpath]
+        if chosen.get("type") == "date":
+            chosen_form = without_mutation_context(chosen.get("form", ""))
+            sibling_dates = [
+                c for c in candidates
+                if c.get("type") == "date"
+                and without_mutation_context(c.get("form", "")) == chosen_form
+            ]
+            if len(sibling_dates) >= 2:
+                diagnostic = {
+                    "found": True,
+                    "score": diagnostic.get("score", 0.0) if diagnostic else 0.0,
+                    "threshold": DEFAULT_THRESHOLD,
+                    "likely_wrong": True,
+                    "reason": "ambiguous_sibling_date_inputs",
+                }
+                xpath = None
+
     if xpath is None and candidates:
         reason = diagnostic["reason"] if diagnostic else semantic["reason"]
         packet, bindings = make_fallback_request(
@@ -137,7 +215,7 @@ def _resolve_target(page, base, step, client, trace_index):
         decision = resolve_fallback(packet, CallScope(client))
         xpath = validate_decision(decision, bindings)
         if xpath:
-            diagnostic = assess(xpath)
+            diagnostic = assess(xpath, llm_fallback=True)
             if diagnostic["likely_wrong"]:
                 xpath = None
 
@@ -165,6 +243,14 @@ def _capture_order_binding(page):
     return match.group(1)
 
 
+def _capture_ticket_binding(page):
+    """Read the ticket ID from the actual post-save URL, never predict an ID."""
+    match = re.fullmatch(r"/tickets/(TCK-\d+)", urlsplit(page.url).path)
+    if not match:
+        raise ValueError("Could not observe the newly created ticket ID")
+    return match.group(1)
+
+
 def producer(session, task):
     """W8 callback: producer(session, task), compatible with w8.harness.run_case."""
     client = None
@@ -184,6 +270,7 @@ def producer(session, task):
             raise ValueError("W7 planner needs clarification or does not support this task")
 
         bindings = {}
+        pending_customer_email = None
         for index, raw_step in enumerate(planned["semantic_steps"]):
             step = bind_step(raw_step, bindings) if raw_step.get("requires_binding") else raw_step
             if step["action"] == "navigate":
@@ -203,15 +290,19 @@ def producer(session, task):
             }
             if action == "fill":
                 request["value"] = str(step["value"])
+                if step.get("context", {}).get("control") == "new_email":
+                    pending_customer_email = str(step["value"])
             elif action == "select":
                 # Resolve the planner's observed token to one visible option label.
                 # W8's harness executes the label, while the DOM may expose a
                 # longer label such as "ORD-1006 — customer@example.com".
                 option = session.page.locator("xpath=" + xpath).evaluate(
                     """(control, target) => {
+                        const t = String(target).toLowerCase();
                         const matches = [...control.options].filter(option =>
                             !option.matches(':disabled') &&
                             (option.value === target || option.label === target ||
+                             option.label.toLowerCase() === t ||
                              option.label.split(' — ').includes(target)));
                         return matches.length === 1 ? matches[0].label : null;
                     }""",
@@ -223,11 +314,23 @@ def producer(session, task):
             elif action not in ("click", "download"):
                 raise ValueError("Unsupported W7 action: " + str(action))
 
-            decision.update(control=step.get("context", {}).get("control"))
+            control = step.get("context", {}).get("control")
+            decision.update(control=control)
             session.act(request, decision=decision)
 
-            if step.get("context", {}).get("control") == "save_order":
+            if control == "save_customer":
+                if urlsplit(session.page.url).path == "/customers" and pending_customer_email:
+                    bindings["$last_customer"] = pending_customer_email
+                elif any("$last_customer" in s.get("requires_binding", []) for s in planned["semantic_steps"][index + 1:]):
+                    raise ValueError("Could not confirm saved customer on list page")
+                pending_customer_email = None
+            elif control == "save_order":
                 bindings["$last_order"] = _capture_order_binding(session.page)
+            elif control == "save_ticket":
+                if re.fullmatch(r"/tickets/(TCK-\d+)", urlsplit(session.page.url).path):
+                    bindings["$last_ticket"] = _capture_ticket_binding(session.page)
+                elif any("$last_ticket" in s.get("requires_binding", []) for s in planned["semantic_steps"][index + 1:]):
+                    _capture_ticket_binding(session.page)
     finally:
         if client is not None:
             client.close()

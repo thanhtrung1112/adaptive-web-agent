@@ -11,6 +11,7 @@ models/
 data/raw/
 *.py[cod]
 .pytest_cache/
+debug.log
 # Database chạy thử; dữ liệu seed JSON vẫn được quản lý bằng Git
 data/*.db
 data/*.sqlite

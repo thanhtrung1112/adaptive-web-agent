@@ -1,0 +1,198 @@
+[
+  {
+    "step": 1,
+    "locator_count": 0,
+    "recovery_needed": true,
+    "selected_correctly": true,
+    "completed": true,
+    "retry": 0,
+    "semantic": {
+      "status": "healed",
+      "eid": "e59",
+      "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='p'][2]/*[local-name()='span'][1]/*[local-name()='span'][1]/*[local-name()='a'][1]",
+      "score": 0.668,
+      "margin": 0.146,
+      "reason": "",
+      "via": "score",
+      "top1_eid": "e59",
+      "topk": [
+        {
+          "eid": "e59",
+          "score": 0.668
+        },
+        {
+          "eid": "e21",
+          "score": 0.522
+        },
+        {
+          "eid": "e55",
+          "score": 0.501
+        }
+      ]
+    },
+    "semantic_guard": {
+      "found": true,
+      "score": 1.0,
+      "threshold": 0.2,
+      "likely_wrong": false,
+      "reason": "same_recorded_destination"
+    }
+  },
+  {
+    "step": 2,
+    "locator_count": 0,
+    "recovery_needed": true,
+    "selected_correctly": true,
+    "completed": true,
+    "retry": 0,
+    "semantic": {
+      "status": "healed",
+      "eid": "e33",
+      "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='span'][2]/*[local-name()='span'][1]/*[local-name()='select'][1]",
+      "score": 0.795,
+      "margin": 0.376,
+      "reason": "",
+      "via": "score",
+      "top1_eid": "e33",
+      "topk": [
+        {
+          "eid": "e33",
+          "score": 0.795
+        },
+        {
+          "eid": "e47",
+          "score": 0.419
+        },
+        {
+          "eid": "e56",
+          "score": 0.202
+        }
+      ]
+    },
+    "semantic_guard": {
+      "found": true,
+      "score": 1.0,
+      "threshold": 0.2,
+      "likely_wrong": false,
+      "reason": "context_supported"
+    }
+  },
+  {
+    "step": 3,
+    "locator_count": 0,
+    "recovery_needed": true,
+    "selected_correctly": true,
+    "completed": true,
+    "retry": 0,
+    "semantic": {
+      "status": "healed",
+      "eid": "e47",
+      "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='div'][1]/*[local-name()='fieldset'][1]/*[local-name()='span'][2]/*[local-name()='span'][1]/*[local-name()='select'][1]",
+      "score": 0.777,
+      "margin": 0.36,
+      "reason": "",
+      "via": "score",
+      "top1_eid": "e47",
+      "topk": [
+        {
+          "eid": "e47",
+          "score": 0.777
+        },
+        {
+          "eid": "e33",
+          "score": 0.417
+        },
+        {
+          "eid": "e56",
+          "score": 0.204
+        }
+      ]
+    },
+    "semantic_guard": {
+      "found": true,
+      "score": 1.0,
+      "threshold": 0.2,
+      "likely_wrong": false,
+      "reason": "context_supported"
+    }
+  },
+  {
+    "step": 4,
+    "locator_count": 0,
+    "recovery_needed": true,
+    "selected_correctly": true,
+    "completed": true,
+    "retry": 0,
+    "semantic": {
+      "status": "healed",
+      "eid": "e56",
+      "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='div'][1]/*[local-name()='fieldset'][1]/*[local-name()='span'][4]/*[local-name()='span'][1]/*[local-name()='input'][1]",
+      "score": 0.747,
+      "margin": 0.519,
+      "reason": "",
+      "via": "score",
+      "top1_eid": "e56",
+      "topk": [
+        {
+          "eid": "e56",
+          "score": 0.747
+        },
+        {
+          "eid": "e33",
+          "score": 0.228
+        },
+        {
+          "eid": "e47",
+          "score": 0.2
+        }
+      ]
+    },
+    "semantic_guard": {
+      "found": true,
+      "score": 1.0,
+      "threshold": 0.2,
+      "likely_wrong": false,
+      "reason": "context_supported"
+    }
+  },
+  {
+    "step": 5,
+    "locator_count": 0,
+    "recovery_needed": true,
+    "selected_correctly": null,
+    "completed": false,
+    "retry": 0,
+    "semantic": {
+      "status": "healed",
+      "eid": "e63",
+      "xpath": "/*[local-name()='html'][1]/*[local-name()='body'][1]/*[local-name()='main'][1]/*[local-name()='form'][1]/*[local-name()='p'][1]/*[local-name()='span'][1]/*[local-name()='span'][1]/*[local-name()='button'][1]",
+      "score": 0.6,
+      "margin": 0.084,
+      "reason": "",
+      "via": "score",
+      "top1_eid": "e63",
+      "topk": [
+        {
+          "eid": "e63",
+          "score": 0.6
+        },
+        {
+          "eid": "e66",
+          "score": 0.516
+        },
+        {
+          "eid": "e69",
+          "score": 0.188
+        }
+      ]
+    },
+    "semantic_guard": {
+      "found": true,
+      "score": 0.0,
+      "threshold": 0.2,
+      "likely_wrong": true,
+      "reason": "context_mismatch"
+    },
+    "failure": "guard_rejected"
+  }
+]

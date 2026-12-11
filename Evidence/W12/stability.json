@@ -1,0 +1,845 @@
+{
+  "scope": "W12 stability & policy comparison (3 repeats, frozen vs candidate)",
+  "provenance": {
+    "git_commit": "265ad833c16ea6c8c5de10be6f18e30a157398f6",
+    "source_sha256_lf": {
+      "w9/locator.py": "a47f9054142b3d6d5a98c14c934ea171412ddf919e93c23518145fd44f7a46f9",
+      "w9/run.py": "e0fa8573f52b1d86d983be7a8d211e15a89fbe92a5cd84bfb09849ec089b14ff",
+      "w8/harness.py": "31eb0dd6a0dc3a57b9e5b7d7ee32e74b64c27c3b8838c3506d7fa0cacd03ad2e",
+      "w8/fixtures.py": "65b7a8fbe96053b580578b020b764797369ca9ac7256e18ed820c0b365b86f0e",
+      "tasks/tasks_w8.json": "7a21a49c337442f6589d66865b8c36124dd41b72b3020e33c666699a293c6794"
+    },
+    "tasks": [
+      "T003",
+      "T004",
+      "T006",
+      "T007",
+      "T010",
+      "T023",
+      "T035",
+      "T037"
+    ],
+    "mutation_seeds": [
+      [
+        "W5_ID",
+        18
+      ],
+      [
+        "W5_COMBINED",
+        17
+      ]
+    ],
+    "policies": {
+      "frozen": {
+        "min_margin": 0.02,
+        "use_order": true,
+        "stale_retries": 0
+      },
+      "candidate": {
+        "min_margin": 0.06,
+        "use_order": true,
+        "stale_retries": 1
+      }
+    },
+    "repeats": 3,
+    "browser_version": "153.0.8010.12"
+  },
+  "configurations": {
+    "a1/candidate": {
+      "runs": 48,
+      "success": 42,
+      "recovery_opportunities": 294,
+      "recovered": 288,
+      "wrong_recovery": 0,
+      "wrong_selection": 0,
+      "guard_rejections": 6,
+      "retry": 0,
+      "api_calls": 0,
+      "api_errors": 0,
+      "calls_missing_usage": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cached_tokens": 0,
+      "success_rate": 0.875,
+      "recovery_rate": 0.9795918367346939,
+      "wrong_recovery_rate": 0.0,
+      "median_seconds": 0.5401,
+      "p95_seconds": 0.9063,
+      "mean_steps": 7.375,
+      "estimated_usd_with_reported_usage": 0.0,
+      "failure_modes": {
+        "guard_rejected": 6
+      },
+      "by_mutation": {
+        "W5_ID": {
+          "runs": 24,
+          "success": 24,
+          "recovery_opportunities": 159,
+          "recovered": 159,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 0,
+          "retry": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "success_rate": 1.0,
+          "recovery_rate": 1.0,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.5387,
+          "p95_seconds": 0.7846,
+          "mean_steps": 8,
+          "estimated_usd_with_reported_usage": 0.0,
+          "failure_modes": {}
+        },
+        "W5_COMBINED": {
+          "runs": 24,
+          "success": 18,
+          "recovery_opportunities": 135,
+          "recovered": 129,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 6,
+          "retry": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "success_rate": 0.75,
+          "recovery_rate": 0.9555555555555556,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.5401,
+          "p95_seconds": 0.9565,
+          "mean_steps": 6.75,
+          "estimated_usd_with_reported_usage": 0.0,
+          "failure_modes": {
+            "guard_rejected": 6
+          }
+        }
+      },
+      "by_repeat": {
+        "1": {
+          "runs": 16,
+          "success": 14,
+          "recovery_opportunities": 98,
+          "recovered": 96,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 2,
+          "retry": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "success_rate": 0.875,
+          "recovery_rate": 0.9795918367346939,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.5412,
+          "p95_seconds": 0.9565,
+          "mean_steps": 7.375,
+          "estimated_usd_with_reported_usage": 0.0,
+          "failure_modes": {
+            "guard_rejected": 2
+          }
+        },
+        "2": {
+          "runs": 16,
+          "success": 14,
+          "recovery_opportunities": 98,
+          "recovered": 96,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 2,
+          "retry": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "success_rate": 0.875,
+          "recovery_rate": 0.9795918367346939,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.59745,
+          "p95_seconds": 0.9063,
+          "mean_steps": 7.375,
+          "estimated_usd_with_reported_usage": 0.0,
+          "failure_modes": {
+            "guard_rejected": 2
+          }
+        },
+        "3": {
+          "runs": 16,
+          "success": 14,
+          "recovery_opportunities": 98,
+          "recovered": 96,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 2,
+          "retry": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "success_rate": 0.875,
+          "recovery_rate": 0.9795918367346939,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.5196000000000001,
+          "p95_seconds": 0.9672,
+          "mean_steps": 7.375,
+          "estimated_usd_with_reported_usage": 0.0,
+          "failure_modes": {
+            "guard_rejected": 2
+          }
+        }
+      },
+      "repeat_stats_sample": {
+        "success_rate": {
+          "mean": 0.875,
+          "stdev": 0.0
+        },
+        "recovery_rate": {
+          "mean": 0.979592,
+          "stdev": 0.0
+        },
+        "wrong_recovery_rate": {
+          "mean": 0.0,
+          "stdev": 0.0
+        },
+        "median_seconds": {
+          "mean": 0.55275,
+          "stdev": 0.04019
+        },
+        "p95_seconds": {
+          "mean": 0.943333,
+          "stdev": 0.032515
+        },
+        "retry": {
+          "mean": 0,
+          "stdev": 0.0
+        },
+        "api_calls": {
+          "mean": 0,
+          "stdev": 0.0
+        },
+        "estimated_usd_with_reported_usage": {
+          "mean": 0.0,
+          "stdev": 0.0
+        }
+      }
+    },
+    "a1/frozen": {
+      "runs": 48,
+      "success": 42,
+      "recovery_opportunities": 294,
+      "recovered": 288,
+      "wrong_recovery": 0,
+      "wrong_selection": 0,
+      "guard_rejections": 6,
+      "retry": 0,
+      "api_calls": 0,
+      "api_errors": 0,
+      "calls_missing_usage": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cached_tokens": 0,
+      "success_rate": 0.875,
+      "recovery_rate": 0.9795918367346939,
+      "wrong_recovery_rate": 0.0,
+      "median_seconds": 0.53725,
+      "p95_seconds": 0.8787,
+      "mean_steps": 7.375,
+      "estimated_usd_with_reported_usage": 0.0,
+      "failure_modes": {
+        "guard_rejected": 6
+      },
+      "by_mutation": {
+        "W5_ID": {
+          "runs": 24,
+          "success": 24,
+          "recovery_opportunities": 159,
+          "recovered": 159,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 0,
+          "retry": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "success_rate": 1.0,
+          "recovery_rate": 1.0,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.5498,
+          "p95_seconds": 0.8488,
+          "mean_steps": 8,
+          "estimated_usd_with_reported_usage": 0.0,
+          "failure_modes": {}
+        },
+        "W5_COMBINED": {
+          "runs": 24,
+          "success": 18,
+          "recovery_opportunities": 135,
+          "recovered": 129,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 6,
+          "retry": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "success_rate": 0.75,
+          "recovery_rate": 0.9555555555555556,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.49775,
+          "p95_seconds": 0.9685,
+          "mean_steps": 6.75,
+          "estimated_usd_with_reported_usage": 0.0,
+          "failure_modes": {
+            "guard_rejected": 6
+          }
+        }
+      },
+      "by_repeat": {
+        "1": {
+          "runs": 16,
+          "success": 14,
+          "recovery_opportunities": 98,
+          "recovered": 96,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 2,
+          "retry": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "success_rate": 0.875,
+          "recovery_rate": 0.9795918367346939,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.5520499999999999,
+          "p95_seconds": 0.9899,
+          "mean_steps": 7.375,
+          "estimated_usd_with_reported_usage": 0.0,
+          "failure_modes": {
+            "guard_rejected": 2
+          }
+        },
+        "2": {
+          "runs": 16,
+          "success": 14,
+          "recovery_opportunities": 98,
+          "recovered": 96,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 2,
+          "retry": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "success_rate": 0.875,
+          "recovery_rate": 0.9795918367346939,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.5328999999999999,
+          "p95_seconds": 0.9685,
+          "mean_steps": 7.375,
+          "estimated_usd_with_reported_usage": 0.0,
+          "failure_modes": {
+            "guard_rejected": 2
+          }
+        },
+        "3": {
+          "runs": 16,
+          "success": 14,
+          "recovery_opportunities": 98,
+          "recovered": 96,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 2,
+          "retry": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "success_rate": 0.875,
+          "recovery_rate": 0.9795918367346939,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.5072,
+          "p95_seconds": 0.8787,
+          "mean_steps": 7.375,
+          "estimated_usd_with_reported_usage": 0.0,
+          "failure_modes": {
+            "guard_rejected": 2
+          }
+        }
+      },
+      "repeat_stats_sample": {
+        "success_rate": {
+          "mean": 0.875,
+          "stdev": 0.0
+        },
+        "recovery_rate": {
+          "mean": 0.979592,
+          "stdev": 0.0
+        },
+        "wrong_recovery_rate": {
+          "mean": 0.0,
+          "stdev": 0.0
+        },
+        "median_seconds": {
+          "mean": 0.530717,
+          "stdev": 0.022505
+        },
+        "p95_seconds": {
+          "mean": 0.9457,
+          "stdev": 0.059002
+        },
+        "retry": {
+          "mean": 0,
+          "stdev": 0.0
+        },
+        "api_calls": {
+          "mean": 0,
+          "stdev": 0.0
+        },
+        "estimated_usd_with_reported_usage": {
+          "mean": 0.0,
+          "stdev": 0.0
+        }
+      }
+    },
+    "a2/candidate": {
+      "runs": 48,
+      "success": 42,
+      "recovery_opportunities": 294,
+      "recovered": 288,
+      "wrong_recovery": 0,
+      "wrong_selection": 0,
+      "guard_rejections": 6,
+      "retry": 0,
+      "api_calls": 6,
+      "api_errors": 0,
+      "calls_missing_usage": 0,
+      "input_tokens": 6429,
+      "output_tokens": 253,
+      "cached_tokens": 0,
+      "success_rate": 0.875,
+      "recovery_rate": 0.9795918367346939,
+      "wrong_recovery_rate": 0.0,
+      "median_seconds": 0.6443,
+      "p95_seconds": 2.6254,
+      "mean_steps": 7.375,
+      "estimated_usd_with_reported_usage": 0.0029764,
+      "failure_modes": {
+        "guard_rejected": 6
+      },
+      "by_mutation": {
+        "W5_ID": {
+          "runs": 24,
+          "success": 24,
+          "recovery_opportunities": 159,
+          "recovered": 159,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 0,
+          "retry": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "success_rate": 1.0,
+          "recovery_rate": 1.0,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.5437,
+          "p95_seconds": 0.8494,
+          "mean_steps": 8,
+          "estimated_usd_with_reported_usage": 0.0,
+          "failure_modes": {}
+        },
+        "W5_COMBINED": {
+          "runs": 24,
+          "success": 18,
+          "recovery_opportunities": 135,
+          "recovered": 129,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 6,
+          "retry": 0,
+          "api_calls": 6,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 6429,
+          "output_tokens": 253,
+          "cached_tokens": 0,
+          "success_rate": 0.75,
+          "recovery_rate": 0.9555555555555556,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 1.3461500000000002,
+          "p95_seconds": 2.6263,
+          "mean_steps": 6.75,
+          "estimated_usd_with_reported_usage": 0.0029764,
+          "failure_modes": {
+            "guard_rejected": 6
+          }
+        }
+      },
+      "by_repeat": {
+        "1": {
+          "runs": 16,
+          "success": 14,
+          "recovery_opportunities": 98,
+          "recovered": 96,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 2,
+          "retry": 0,
+          "api_calls": 2,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 2143,
+          "output_tokens": 75,
+          "cached_tokens": 0,
+          "success_rate": 0.875,
+          "recovery_rate": 0.9795918367346939,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.5665,
+          "p95_seconds": 2.4017,
+          "mean_steps": 7.375,
+          "estimated_usd_with_reported_usage": 0.0009772,
+          "failure_modes": {
+            "guard_rejected": 2
+          }
+        },
+        "2": {
+          "runs": 16,
+          "success": 14,
+          "recovery_opportunities": 98,
+          "recovered": 96,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 2,
+          "retry": 0,
+          "api_calls": 2,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 2143,
+          "output_tokens": 95,
+          "cached_tokens": 0,
+          "success_rate": 0.875,
+          "recovery_rate": 0.9795918367346939,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.6405,
+          "p95_seconds": 1.7938,
+          "mean_steps": 7.375,
+          "estimated_usd_with_reported_usage": 0.0010092,
+          "failure_modes": {
+            "guard_rejected": 2
+          }
+        },
+        "3": {
+          "runs": 16,
+          "success": 14,
+          "recovery_opportunities": 98,
+          "recovered": 96,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 2,
+          "retry": 0,
+          "api_calls": 2,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 2143,
+          "output_tokens": 83,
+          "cached_tokens": 0,
+          "success_rate": 0.875,
+          "recovery_rate": 0.9795918367346939,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 1.16425,
+          "p95_seconds": 3.4528,
+          "mean_steps": 7.375,
+          "estimated_usd_with_reported_usage": 0.00099,
+          "failure_modes": {
+            "guard_rejected": 2
+          }
+        }
+      },
+      "repeat_stats_sample": {
+        "success_rate": {
+          "mean": 0.875,
+          "stdev": 0.0
+        },
+        "recovery_rate": {
+          "mean": 0.979592,
+          "stdev": 0.0
+        },
+        "wrong_recovery_rate": {
+          "mean": 0.0,
+          "stdev": 0.0
+        },
+        "median_seconds": {
+          "mean": 0.790417,
+          "stdev": 0.325857
+        },
+        "p95_seconds": {
+          "mean": 2.549433,
+          "stdev": 0.839309
+        },
+        "retry": {
+          "mean": 0,
+          "stdev": 0.0
+        },
+        "api_calls": {
+          "mean": 2,
+          "stdev": 0.0
+        },
+        "estimated_usd_with_reported_usage": {
+          "mean": 0.000992,
+          "stdev": 1.6e-05
+        }
+      }
+    },
+    "a2/frozen": {
+      "runs": 48,
+      "success": 42,
+      "recovery_opportunities": 294,
+      "recovered": 288,
+      "wrong_recovery": 0,
+      "wrong_selection": 0,
+      "guard_rejections": 6,
+      "retry": 0,
+      "api_calls": 6,
+      "api_errors": 0,
+      "calls_missing_usage": 0,
+      "input_tokens": 6429,
+      "output_tokens": 217,
+      "cached_tokens": 0,
+      "success_rate": 0.875,
+      "recovery_rate": 0.9795918367346939,
+      "wrong_recovery_rate": 0.0,
+      "median_seconds": 0.5895,
+      "p95_seconds": 1.9819,
+      "mean_steps": 7.375,
+      "estimated_usd_with_reported_usage": 0.0029188,
+      "failure_modes": {
+        "guard_rejected": 6
+      },
+      "by_mutation": {
+        "W5_ID": {
+          "runs": 24,
+          "success": 24,
+          "recovery_opportunities": 159,
+          "recovered": 159,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 0,
+          "retry": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "success_rate": 1.0,
+          "recovery_rate": 1.0,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.5498000000000001,
+          "p95_seconds": 0.8416,
+          "mean_steps": 8,
+          "estimated_usd_with_reported_usage": 0.0,
+          "failure_modes": {}
+        },
+        "W5_COMBINED": {
+          "runs": 24,
+          "success": 18,
+          "recovery_opportunities": 135,
+          "recovered": 129,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 6,
+          "retry": 0,
+          "api_calls": 6,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 6429,
+          "output_tokens": 217,
+          "cached_tokens": 0,
+          "success_rate": 0.75,
+          "recovery_rate": 0.9555555555555556,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.67225,
+          "p95_seconds": 2.4755,
+          "mean_steps": 6.75,
+          "estimated_usd_with_reported_usage": 0.0029188,
+          "failure_modes": {
+            "guard_rejected": 6
+          }
+        }
+      },
+      "by_repeat": {
+        "1": {
+          "runs": 16,
+          "success": 14,
+          "recovery_opportunities": 98,
+          "recovered": 96,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 2,
+          "retry": 0,
+          "api_calls": 2,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 2143,
+          "output_tokens": 73,
+          "cached_tokens": 0,
+          "success_rate": 0.875,
+          "recovery_rate": 0.9795918367346939,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.59465,
+          "p95_seconds": 3.8027,
+          "mean_steps": 7.375,
+          "estimated_usd_with_reported_usage": 0.000974,
+          "failure_modes": {
+            "guard_rejected": 2
+          }
+        },
+        "2": {
+          "runs": 16,
+          "success": 14,
+          "recovery_opportunities": 98,
+          "recovered": 96,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 2,
+          "retry": 0,
+          "api_calls": 2,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 2143,
+          "output_tokens": 73,
+          "cached_tokens": 0,
+          "success_rate": 0.875,
+          "recovery_rate": 0.9795918367346939,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.60785,
+          "p95_seconds": 1.8651,
+          "mean_steps": 7.375,
+          "estimated_usd_with_reported_usage": 0.000974,
+          "failure_modes": {
+            "guard_rejected": 2
+          }
+        },
+        "3": {
+          "runs": 16,
+          "success": 14,
+          "recovery_opportunities": 98,
+          "recovered": 96,
+          "wrong_recovery": 0,
+          "wrong_selection": 0,
+          "guard_rejections": 2,
+          "retry": 0,
+          "api_calls": 2,
+          "api_errors": 0,
+          "calls_missing_usage": 0,
+          "input_tokens": 2143,
+          "output_tokens": 71,
+          "cached_tokens": 0,
+          "success_rate": 0.875,
+          "recovery_rate": 0.9795918367346939,
+          "wrong_recovery_rate": 0.0,
+          "median_seconds": 0.5805,
+          "p95_seconds": 2.4755,
+          "mean_steps": 7.375,
+          "estimated_usd_with_reported_usage": 0.0009708,
+          "failure_modes": {
+            "guard_rejected": 2
+          }
+        }
+      },
+      "repeat_stats_sample": {
+        "success_rate": {
+          "mean": 0.875,
+          "stdev": 0.0
+        },
+        "recovery_rate": {
+          "mean": 0.979592,
+          "stdev": 0.0
+        },
+        "wrong_recovery_rate": {
+          "mean": 0.0,
+          "stdev": 0.0
+        },
+        "median_seconds": {
+          "mean": 0.594333,
+          "stdev": 0.013678
+        },
+        "p95_seconds": {
+          "mean": 2.714433,
+          "stdev": 0.990651
+        },
+        "retry": {
+          "mean": 0,
+          "stdev": 0.0
+        },
+        "api_calls": {
+          "mean": 2,
+          "stdev": 0.0
+        },
+        "estimated_usd_with_reported_usage": {
+          "mean": 0.000973,
+          "stdev": 2e-06
+        }
+      }
+    }
+  },
+  "candidate_vs_frozen": {
+    "a1": {
+      "gains": [],
+      "losses": [],
+      "ties": 48,
+      "delta_percentage_points": 0.0
+    },
+    "a2": {
+      "gains": [],
+      "losses": [],
+      "ties": 48,
+      "delta_percentage_points": 0.0
+    }
+  },
+  "sample_traces": {
+    "stability-local": [
+      "cases/W5_COMBINED-17/frozen-1/a1/traces/T004.json",
+      "cases/W5_COMBINED-17/frozen-1/a1/traces/T035.json",
+      "cases/W5_COMBINED-17/candidate-1/a1/traces/T004.json",
+      "cases/W5_COMBINED-17/candidate-1/a1/traces/T035.json"
+    ],
+    "stability-live": [
+      "cases/W5_COMBINED-17/frozen-1/a2/traces/T004.json",
+      "cases/W5_COMBINED-17/frozen-1/a2/traces/T035.json",
+      "cases/W5_COMBINED-17/candidate-1/a2/traces/T004.json",
+      "cases/W5_COMBINED-17/candidate-1/a2/traces/T035.json"
+    ]
+  }
+}

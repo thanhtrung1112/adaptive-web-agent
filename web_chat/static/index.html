@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adaptive Web Agent Studio · KH1-N5</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Studio Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L3 7l9 5 9-5-9-5z" />
+            <path d="M3 17l9 5 9-5" />
+            <path d="M3 12l9 5 9-5" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1>Adaptive Web Agent Studio</h1>
+            <span class="tag-pill tag-accent">KH1-N5 · v2.0</span>
+          </div>
+          <p class="brand-sub">Tự động hóa tác vụ nghiệp vụ Web thích nghi · Semantic DOM + Self-Healing + GPT-4.1 mini + Deterministic Replay</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="telemetry-strip" id="liveMetrics">
+          <div class="metric-chip">
+            <span class="metric-label">Bước</span>
+            <strong id="metricSteps">0</strong>
+          </div>
+          <div class="metric-chip">
+            <span class="metric-label">LLM Calls</span>
+            <strong id="metricCalls">0</strong>
+          </div>
+          <div class="metric-chip">
+            <span class="metric-label">Tokens</span>
+            <strong id="metricTokens">0</strong>
+          </div>
+          <div class="metric-chip">
+            <span class="metric-label">Chi phí</span>
+            <strong id="metricCost">$0.00000</strong>
+          </div>
+          <div class="metric-chip">
+            <span class="metric-label">Thời gian</span>
+            <strong id="metricTime">0.0s</strong>
+          </div>
+        </div>
+
+        <div class="status-pill" id="apiStatusPill" title="Trạng thái kết nối mô hình LLM">
+          <span class="status-dot"></span>
+          <span id="apiStatusText">Đang kiểm tra...</span>
+        </div>
+
+        <button type="button" class="btn btn-secondary" id="openBenchmarksBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 20V10M12 20V4M6 20v-6" />
+          </svg>
+          Benchmark v1 → v2
+        </button>
+
+        <button type="button" class="btn btn-ghost" id="clearChatBtn" title="Xóa hội thoại, bộ nhớ phiên và reset DB về seed_v1">
+          Reset phiên
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Workspace -->
+    <main class="workspace">
+      <!-- Left Column: Chat + Controls -->
+      <section class="chat-panel" aria-label="Khung chat điều khiển Agent">
+        <!-- Environment & Mutation Controls -->
+        <div class="control-bar">
+          <div class="control-group">
+            <label for="mutationSelect">Chế độ DOM MiniBiz</label>
+            <select id="mutationSelect">
+              <option value="M0">M0 — DOM gốc (Đối chứng)</option>
+              <option value="W5_ID" selected>W5_ID — Đổi ngẫu nhiên ID</option>
+              <option value="W5_TEXT">W5_TEXT — Đổi nhãn & văn bản</option>
+              <option value="W5_STRUCTURE">W5_STRUCTURE — Bọc thẻ & đổi cấu trúc</option>
+              <option value="W5_COMBINED">W5_COMBINED — Tổ hợp 5 trục đột biến</option>
+            </select>
+          </div>
+
+          <div class="control-group control-seed">
+            <label for="seedInput">Seed</label>
+            <input type="number" id="seedInput" value="17" min="0" max="999999" />
+          </div>
+
+          <div class="control-group control-toggle">
+            <label class="switch-label" for="persistentToggle" title="Giữ ngữ cảnh hội thoại và dữ liệu MiniBiz giữa các lượt chat; tắt để reset DB seed_v1 mỗi lượt">
+              <input type="checkbox" id="persistentToggle" checked />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+              <span>Nhớ phiên &amp; DB</span>
+            </label>
+          </div>
+
+          <div class="control-group control-toggle">
+            <label class="switch-label" for="headedToggle" title="Mở cửa sổ trình duyệt Chromium thật trên màn hình để quan sát trực tiếp">
+              <input type="checkbox" id="headedToggle" />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+              <span>Mở Chromium thật</span>
+            </label>
+          </div>
+
+          <div class="control-group control-slowmo" id="slowMoGroup">
+            <label for="slowMoSelect">Tốc độ</label>
+            <select id="slowMoSelect" disabled>
+              <option value="0">Nhanh (0ms)</option>
+              <option value="300" selected>Vừa (300ms)</option>
+              <option value="650">Chậm để thuyết trình (650ms)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Sample Scenario Bar -->
+        <div class="examples-bar">
+          <div class="examples-header">
+            <span>Kịch bản mẫu (bấm để điền nhanh):</span>
+          </div>
+          <div class="examples-scroller" id="examplesList"></div>
+        </div>
+
+        <!-- Chat Messages -->
+        <div class="chat-feed" id="chatFeed">
+          <div class="welcome-card" id="welcomeCard">
+            <div class="welcome-badge">Sẵn sàng trình diễn trực tiếp</div>
+            <h2>Giao yêu cầu nghiệp vụ bằng tiếng Việt cho AI Agent</h2>
+            <p>
+              Mặc định phiên chat <strong>ghi nhớ ngữ cảnh &amp; giữ dữ liệu MiniBiz xuyên suốt nhiều lượt</strong> (bấm <strong>Reset phiên</strong> để đưa DB về <code>seed_v1</code>, hoặc tắt công tắc để cô lập từng lệnh).
+              Mỗi lượt tự áp dụng đột biến DOM đã chọn, lập kế hoạch bằng <strong>GPT-4.1 mini</strong>, tự phục hồi locator bằng
+              <strong>Semantic Healing + Target Guard</strong> và kiểm chứng kết quả qua <strong>REST API Oracle</strong>.
+            </p>
+            <div class="capability-grid">
+              <div class="cap-item"><strong>CRM (3/3):</strong> Tìm kiếm, thêm mới, cập nhật SĐT khách hàng</div>
+              <div class="cap-item"><strong>Order (3/3):</strong> Tạo đơn nhiều dòng, đổi trạng thái, lọc & xuất CSV</div>
+              <div class="cap-item"><strong>Support (3/3):</strong> Tạo ticket, gán nhân viên, đóng ticket kèm ghi chú</div>
+              <div class="cap-item"><strong>Liên mô-đun & Replay:</strong> Tự bắt <code>$last_customer</code>, <code>$last_order</code>, <code>$last_ticket</code> & Replay 0 LLM</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prompt Composer -->
+        <form class="composer" id="chatForm">
+          <textarea
+            id="goalInput"
+            rows="2"
+            placeholder="Nhập yêu cầu nghiệp vụ tiếng Việt... (VD: Đổi số điện thoại của nguyen.dung@example.com thành 0987654321)"
+            required
+          ></textarea>
+          <div class="composer-actions">
+            <span class="composer-hint">Nhấn <kbd>Enter</kbd> để thực thi · <kbd>Shift + Enter</kbd> xuống dòng</span>
+            <button type="submit" class="btn btn-primary" id="sendBtn">
+              <span id="sendBtnLabel">Thực thi Agent</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Column: Live Execution Inspector -->
+      <section class="inspector-panel" aria-label="Bảng quan sát thực thi trực tiếp">
+        <!-- 4-Stage Pipeline Indicator -->
+        <div class="pipeline-stepper" id="pipelineStepper">
+          <div class="phase-step" data-phase="boot">
+            <div class="phase-dot">1</div>
+            <div class="phase-body">
+              <div class="phase-title">Khởi tạo MiniBiz</div>
+              <div class="phase-sub" id="phaseSub-boot">Cô lập DB seed_v1</div>
+            </div>
+          </div>
+          <div class="phase-step" data-phase="plan">
+            <div class="phase-dot">2</div>
+            <div class="phase-body">
+              <div class="phase-title">LLM Planner</div>
+              <div class="phase-sub" id="phaseSub-plan">Trích xuất intent & bước</div>
+            </div>
+          </div>
+          <div class="phase-step" data-phase="execute">
+            <div class="phase-dot">3</div>
+            <div class="phase-body">
+              <div class="phase-title">DOM Healing & Guard</div>
+              <div class="phase-sub" id="phaseSub-execute">A1 Semantic / A2 Fallback</div>
+            </div>
+          </div>
+          <div class="phase-step" data-phase="verify">
+            <div class="phase-dot">4</div>
+            <div class="phase-body">
+              <div class="phase-title">API Oracle</div>
+              <div class="phase-sub" id="phaseSub-verify">Đối chiếu trạng thái thật</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Browser Viewport Card -->
+        <div class="browser-card">
+          <div class="browser-chrome">
+            <div class="traffic-lights" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="browser-urlbar">
+              <span class="lock-icon">🔒</span>
+              <code id="browserUrlText">minibiz://chờ-lượt-chạy</code>
+            </div>
+            <span class="mutation-badge" id="viewportMutationBadge">W5_ID · s17</span>
+            <button type="button" class="btn-icon" id="zoomBtn" title="Phóng to ảnh chụp màn hình" disabled>⤢</button>
+          </div>
+
+          <div class="browser-viewport" id="browserViewport">
+            <div class="viewport-placeholder" id="viewportPlaceholder">
+              <div class="placeholder-pulse"></div>
+              <p>Màn hình trình duyệt trực tiếp sẽ hiển thị tại đây ở từng bước thao tác</p>
+              <span>Phần tử được Agent chọn sẽ được khoanh viền tím trước khi click / nhập liệu</span>
+            </div>
+            <img id="viewportImg" alt="Ảnh chụp trực tiếp trình duyệt MiniBiz" hidden />
+            <div class="viewport-caption" id="viewportCaption" hidden></div>
+          </div>
+
+          <div class="filmstrip" id="filmstrip" aria-label="Danh sách ảnh chụp từng bước"></div>
+        </div>
+
+        <!-- Inspector Tabs -->
+        <div class="telemetry-card">
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="timeline" role="tab">
+              Nhật ký thao tác <span class="tab-count" id="timelineCount">0</span>
+            </button>
+            <button type="button" class="tab-btn" data-tab="plan" role="tab">
+              Kế hoạch ngữ nghĩa <span class="tab-count" id="planCount">0</span>
+            </button>
+            <button type="button" class="tab-btn" data-tab="oracle" role="tab">
+              Đối chứng API Oracle
+            </button>
+          </div>
+
+          <div class="tab-pane active" id="tab-timeline">
+            <div class="empty-pane" id="timelineEmpty">Chưa có thao tác nào được thực thi.</div>
+            <div class="timeline-list" id="timelineList"></div>
+          </div>
+
+          <div class="tab-pane" id="tab-plan">
+            <div class="empty-pane" id="planEmpty">Kế hoạch ngữ nghĩa do Planner sinh ra sẽ xuất hiện tại đây.</div>
+            <div id="planContent"></div>
+          </div>
+
+          <div class="tab-pane" id="tab-oracle">
+            <div class="empty-pane" id="oracleEmpty">Dữ liệu REST API trước và sau khi Agent chạy sẽ được đối chiếu tại đây.</div>
+            <div id="oracleContent"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Benchmark v1.0 Modal -->
+  <div class="modal-backdrop" id="benchmarkModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="benchmarkModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="benchmarkModalTitle">Tổng hợp Kết quả Thực nghiệm Đóng băng (Benchmark v1.0.0)</h2>
+          <p>Số liệu kiểm chứng trên 40 tác vụ MiniBiz · 0 phần tử chọn nhầm trên toàn bộ Dev, Holdout & Stability</p>
+        </div>
+        <button type="button" class="btn-icon" id="closeBenchmarksBtn" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body" id="benchmarkModalBody">
+        <p>Đang tải dữ liệu benchmark...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screenshot Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" hidden>
+    <div class="lightbox-dialog">
+      <button type="button" class="btn-icon lightbox-close" id="closeLightboxBtn" aria-label="Đóng">✕</button>
+      <img id="lightboxImg" alt="Ảnh phóng to trình duyệt MiniBiz" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

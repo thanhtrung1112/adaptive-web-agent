@@ -133,10 +133,21 @@ def main():
     expected = len(args.configs) * len(modes) * len(ids) * len(policies) * repeats
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    paths = [ROOT / "w9/locator.py", ROOT / "w9/run.py", ROOT / "w8/harness.py", ROOT / "w8/fixtures.py", TASK_FILE]
+    paths = [
+        ROOT / "w9/locator.py",
+        ROOT / "w9/run.py",
+        ROOT / "w8/harness.py",
+        ROOT / "w8/fixtures.py",
+        ROOT / "w8/agent.py",
+        ROOT / "w7/target_check.py",
+        ROOT / "llm/fallback.py",
+        TASK_FILE,
+    ]
+    git_dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip())
     metadata = {"profile": args.profile, "tasks": ids, "mutation_seeds": modes, "configs": args.configs,
                 "policies": {name: POLICIES[name] for name in policies}, "repeats": repeats, "rate_card": RATE_CARD,
                 "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+                "git_dirty": git_dirty,
                 "source_sha256_lf": {p.relative_to(ROOT).as_posix(): digest(p) for p in paths},
                 "started_utc": datetime.now(timezone.utc).isoformat()}
     rows, reference, client = [], {}, None
