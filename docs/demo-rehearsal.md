@@ -47,8 +47,8 @@ Get-Content runs/demo-smoke-1/summary.json
    ```powershell
    .\.venv\Scripts\python.exe -m web_chat --open
    ```
-   - Chọn **`W5_COMBINED` · `Seed = 18`**, bấm chip **`T004`** (*Tạo đơn 2 sản phẩm Phạm Thu Hà*): chỉ rõ bước *"Thêm dòng"* bị đổi thành *"Thêm sản phẩm"* được nhãn vàng **`A2 LLM Fallback`** cứu đúng mục tiêu, sau đó bấm **⚡ Replay tất định (0 Token LLM)** để chứng minh tái lập từ snapshot với `$0.00` LLM.
-   - Bật công tắc **`Nhớ phiên & DB`** (hoặc bấm `Reset phiên`), minh họa hội thoại 2 lượt nối tiếp hoặc ca thiếu thông tin (`⚠ Cần bổ sung thông tin`) / ca trùng email HTTP 400 dừng an toàn fail-fast (`✕ Nghiệp vụ thất bại`).
+   - Mở **Chi tiết kỹ thuật**, chọn **`W5_COMBINED` · `Seed = 18`**. Chọn mẫu **Tạo đơn nhiều sản phẩm** (`T004`) rồi bấm **Gửi yêu cầu**. Chỉ rõ bước *"Thêm dòng"* bị đổi thành *"Thêm sản phẩm"* được nhãn vàng **`A2 LLM Fallback`** cứu đúng mục tiêu. Trong tin nhắn kết quả, mở **Chi tiết lượt chạy** và chọn **Phát lại (0 token LLM)** để minh họa tái lập từ snapshot.
+   - Giữ công tắc **Nhớ phiên & DB** để minh họa hội thoại hai lượt nối tiếp hoặc ca cần bổ sung thông tin. Với ca trùng email HTTP 400, chỉ rõ trong chat nghiệp vụ thất bại và các nghiệp vụ sau chưa chạy. Bấm **Phiên mới** và xác nhận khi cần trở về dữ liệu mẫu ban đầu.
    Xem thêm [Hướng dẫn Web Chat Studio](web-chat-guide.md).
 2. **Demo CLI W8 Record + Replay tất định:**
    ```powershell
