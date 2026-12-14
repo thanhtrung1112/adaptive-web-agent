@@ -3,7 +3,7 @@
 Đồ án tốt nghiệp (**Nhóm KH1-N5** — Vũ Văn Bình & Nguyễn Thành Trung):
 **Nghiên cứu và xây dựng AI Agent thích nghi tự động hóa tác vụ nghiệp vụ trên Web dựa trên mô hình ngôn ngữ lớn và phân tích DOM.**
 
-Hệ thống gồm ứng dụng nghiệp vụ tổng hợp **MiniBiz** (CRM / Order / Support) hỗ trợ 5 trục đột biến DOM (`ID`, `TEXT`, `STRUCTURE`, `ORDER`, `COMBINED`), công cụ chụp DOM runtime, bộ xếp hạng ứng viên ngữ nghĩa & tự phục hồi locator (`A1`), lớp fallback LLM `gpt-4.1-mini` có Hard/Soft Target Guard chống chọn nhầm (`A2`), hệ thống replay tất định chấm điểm qua API/CSV, và giao diện tương tác tiếng Việt **Adaptive Web Agent Studio (`web_chat/`)** có bộ nhớ phiên, kiểm chứng từng nghiệp vụ và dừng an toàn fail-fast (phiên bản phát hành **`v2.0.0`**).
+Hệ thống gồm ứng dụng nghiệp vụ tổng hợp **MiniBiz** (CRM / Order / Support) hỗ trợ 5 trục đột biến DOM (`ID`, `TEXT`, `STRUCTURE`, `ORDER`, `COMBINED`), công cụ chụp DOM runtime, bộ xếp hạng ứng viên ngữ nghĩa & tự phục hồi locator (`A1`), lớp fallback LLM `gpt-4.1-mini` có Hard/Soft Target Guard chống chọn nhầm (`A2`), hệ thống replay tất định chấm điểm qua API/CSV, và giao diện hợp nhất một trang **Adaptive Web Agent Studio (`web_chat/`)** kết hợp MiniBiz với khung chat nổi kiểu Messenger, chuẩn hóa đầu vào `0 token LLM`, hỏi chọn nhanh khi trùng tên khách hàng, bộ nhớ phiên, kiểm chứng từng nghiệp vụ và dừng an toàn fail-fast (phiên bản phát hành **`v2.0.0`**).
 
 ---
 
@@ -37,11 +37,13 @@ py -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
+*(Đã bao gồm `numpy` trong `requirements-lock.txt`; chỉ cần cài thêm `-r requirements-ranking.txt` nếu chạy đánh giá `--encoder sbert` với `sentence-transformers`.)*
+
 Mở `http://127.0.0.1:8000` (các trang chính: `/customers`, `/orders`, `/tickets`; có thể thử đột biến trực tiếp bằng `?mutation=W5_COMBINED&seed=18`). Nhấn `Ctrl+C` để dừng server.
 
 ### Giao diện Web Chat điều khiển Agent trực quan (`web_chat/`)
 
-Chạy bảng điều khiển **Adaptive Web Agent Studio** (giao yêu cầu tiếng Việt cho đủ 9/9 nghiệp vụ MiniBiz, tự nhớ ngữ cảnh & giữ DB theo phiên, kiểm chứng trung gian từng nghiệp vụ kèm fail-fast, giải thích rõ lý do dừng khi thiếu dữ liệu, xem ảnh chụp khoanh vùng phần tử, bật Chromium thật và phát lại `0 token LLM`):
+Chạy **Adaptive Web Agent Studio** trên giao diện hợp nhất một trang (**ứng dụng MiniBiz chạy trực tiếp + khung chat nổi kiểu Messenger** + ngăn kéo **Chi tiết kỹ thuật**): giao yêu cầu tiếng Việt cho đủ 9/9 nghiệp vụ MiniBiz, tiền xử lý chuẩn hóa đầu vào `0 token LLM` (`web_chat/normalizer.py`: tự viết hoa mã `ORD`/`TCK`/`SKU`, chuẩn hóa ngày `DD/MM/YYYY`, khôi phục lỗi thiếu nét/không dấu cho 5 trạng thái đơn hàng, tra cứu email theo tên và hỏi chọn nhanh 1-click khi có nhiều khách hàng trùng tên), giải thích lỗi tiếng Việt kèm chi tiết kỹ thuật, tự nhớ ngữ cảnh & giữ DB theo phiên, kiểm chứng trung gian từng nghiệp vụ fail-fast, bật Chromium thật và phát lại `0 token LLM`:
 
 ```powershell
 .\.venv\Scripts\python.exe -m web_chat --open
@@ -97,7 +99,7 @@ Mở `http://127.0.0.1:8080`. Xem chi tiết tại [Hướng dẫn Web Chat Stud
 ## Cấu trúc dự án & Tài liệu chính
 
 - `app/`, `baseline/`, `dom_snapshot/`, `candidates/`, `ranking/`, `healing/`, `planner/`, `llm/`: Các module lõi của MiniBiz, phân tích DOM, xếp hạng ngữ nghĩa, self-healing và LLM fallback.
-- `web_chat/`: Giao diện **Adaptive Web Agent Studio** chạy độc lập (`web_chat/app.py`, `web_chat/runner.py`, `web_chat/session.py`), giữ nguyên hoàn toàn mã băm `app/` và `baseline/checker.py`.
+- `web_chat/`: Giao diện **Adaptive Web Agent Studio** chạy độc lập (`web_chat/app.py`, `web_chat/preview.py`, `web_chat/normalizer.py`, `web_chat/runner.py`, `web_chat/session.py`), giữ nguyên hoàn toàn mã băm `app/` và `baseline/checker.py`.
 - `w4/`, `w5/`, `w6/`, `w7/`, `w8/`, `w9/`: Harness thực nghiệm, đánh giá website thực, replay tất định, benchmark W9–W12 và bộ đánh giá `v2.0` (`w9/run.py`, `w9/report.py`, `w9/analysis.py`, `w9/adversarial.py`, `w9/e2e_eval.py`, `w9/manifest.py`).
 - `tasks/` & `data/`: Danh sách tác vụ (`tasks_w8.json`, [e2e_unseen_v2.json](data/e2e_unseen_v2.json)), seed chuẩn (`seed_v1.json`) và các manifest đóng băng [benchmark_v1.0.0.json](data/benchmark_v1.0.0.json), [benchmark_v2.0.0.json](data/benchmark_v2.0.0.json).
 - `docs/`:

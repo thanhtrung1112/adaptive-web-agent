@@ -39,19 +39,24 @@ Mở **Chi tiết kỹ thuật** (ở thanh trên cùng hoặc biểu tượng b
    - Nếu một nghiệp vụ trong chuỗi thất bại (ví dụ HTTP 400 do trùng email hoặc chuyển trạng thái sai), Agent **dừng ngay (fail-fast)** không cho ghi dữ liệu tiếp ở các nghiệp vụ phía sau; tab **API Oracle** đánh dấu rõ nghiệp vụ đạt (`✓`), lỗi (`✕`) và bị bỏ qua (`⏭`).
 5. **Giải thích rõ lý do dừng an toàn (Explainable Abstention):**
    - Hội thoại phân biệt **Cần bổ sung thông tin**, **Ngoài phạm vi hỗ trợ** và **Yêu cầu chưa hoàn tất**. Các lý do chặn của Target Guard có giải thích tiếng Việt.
-6. **Xem trực tiếp trên Web hoặc mở cửa sổ Chromium thật (`Mở Chromium thật`) & `⚡ Replay tất định`:**
+6. **Chuẩn hóa đầu vào & hỏi chọn khi trùng tên khách hàng (`0 token LLM`):**
+   - Tự động viết hoa mã `ORD`/`TCK`/`SKU`, chuẩn hóa ngày `DD/MM/YYYY` → `YYYY-MM-DD`, khôi phục lỗi thiếu nét/không dấu cho 5 trạng thái đơn hàng (ví dụ `đã iao` → `Đã giao`).
+   - Tự tra cứu email khi người dùng chỉ gõ họ tên khách hàng; nếu CSDL phiên có nhiều khách hàng cùng tên, khung chat tự hỏi lại tức thì (`0 token LLM`) kèm các nút chọn 1-click hiển thị tên, email và SĐT.
+   - Khi phát sinh lỗi dữ liệu hoặc tham số, thẻ **Yêu cầu chưa hoàn tất** hiển thị rõ giải thích tiếng Việt, gợi ý khắc phục và dòng `Chi tiết lỗi`.
+7. **Xem trực tiếp trên Web hoặc mở cửa sổ Chromium thật (`Mở Chromium thật`) & `⚡ Replay tất định`:**
    - Khung bên phải truyền trực tiếp ảnh chụp từng bước kèm viền tím khoanh đúng phần tử mục tiêu; bật **Mở Chromium thật** (`300ms` hoặc `650ms`) để trình chiếu trực tiếp trên máy chiếu.
    - Sau khi lượt chạy đạt kiểm chứng, mở **Chi tiết lượt chạy** trong tin nhắn kết quả và chọn **Phát lại (0 token LLM)**. Studio phát lại từ snapshot `db_before.sqlite3` trước lượt chạy.
-7. **Bảng tổng hợp `Benchmark v1 → v2` tích hợp sẵn:**
+8. **Bảng tổng hợp `Benchmark v1 → v2` tích hợp sẵn:**
    - Mở **Chi tiết kỹ thuật** rồi bấm **Benchmark v1 → v2** để xem trực tiếp số liệu Dev (200 ca), Holdout (80 ca), Stability (3 lần lặp), `A2 v2.0` và Adversarial (12 ca) từ thư mục `Evidence/`.
 
 ---
 
-## 3. Gợi ý chế độ DOM & 4 kịch bản kiểm thử nhanh
+## 3. Gợi ý chế độ DOM & 5 kịch bản kiểm thử nhanh
 
 | Mục đích kiểm tra | Chế độ DOM | `Seed` | Câu mẫu gợi ý |
 |---|---|---:|---|
 | **Minh họa `A2 LLM Fallback` và phát lại** | `W5_COMBINED` | `18` | Chọn **Tạo đơn nhiều sản phẩm**, gửi yêu cầu rồi xem bước thêm dòng có nhãn `A2 LLM Fallback`. Mở **Chi tiết lượt chạy** để phát lại. |
 | **Test hội thoại nhớ phiên 2 lượt liên tiếp** | `W5_COMBINED` | `18` | Lượt 1: `Tạo thêm khách hàng tên Vũ Văn Bình, email binhvuvan2004@gmail.com, số điện thoại 0912345678.` → Lượt 2: `Đổi số của Vũ Văn Bình thành 0365913608.` |
+| **Test chuẩn hóa đầu vào & trùng tên (`0 token LLM`)** | `M0` | `0` | Nhập `đổi trạng thái đơn ord-1003 sang đã iao` (tự sửa `ORD-1003` và `Đã giao`), hoặc tạo thêm 1 khách tên `Trần Hoa` rồi gõ `Đổi số điện thoại của Trần Hoa thành 0987654321` để kiểm tra nút chọn 1-click. |
 | **Test chuỗi liên hoàn & lọc/xuất CSV** | `W5_ID` | `17` | Chọn **Khách mới → Đơn → Ticket** trong **Thêm ví dụ** hoặc chọn **Lọc & xuất CSV đơn hàng**. Mở tab **Đối chứng API Oracle** để xem kiểm chứng, gồm mã SHA-256 với yêu cầu xuất CSV. |
 | **Test lỗi HTTP 400 & Fail-Fast** | `M0` | `0` | `Tạo khách hàng mới tên Nguyễn Văn Dũng, email nguyen.dung@example.com, số điện thoại 0987654321.` → Studio báo **Yêu cầu chưa hoàn tất** và hiển thị lý do trùng email. |
