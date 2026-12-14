@@ -3,24 +3,35 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Adaptive Web Agent Studio · KH1-N5</title>
+  <title>Adaptive Web Agent Studio · MiniBiz</title>
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <div class="brand">
-        <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2L3 7l9 5 9-5-9-5z" />
-            <path d="M3 17l9 5 9-5" />
-            <path d="M3 12l9 5 9-5" />
-          </svg>
+      <div class="topbar-left">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L3 7l9 5 9-5-9-5z" />
+              <path d="M3 17l9 5 9-5" />
+              <path d="M3 12l9 5 9-5" />
+            </svg>
+          </div>
+          <h1>Adaptive Web Agent Studio</h1>
         </div>
-        <h1>Adaptive Web Agent Studio</h1>
+
+        <nav class="minibiz-nav" aria-label="Điều hướng MiniBiz">
+          <button type="button" class="nav-pill active" data-route="/">Trang chủ</button>
+          <button type="button" class="nav-pill" data-route="/customers">Khách hàng</button>
+          <button type="button" class="nav-pill" data-route="/orders">Đơn hàng</button>
+          <button type="button" class="nav-pill" data-route="/tickets">Hỗ trợ</button>
+          <button type="button" class="nav-reload" id="reloadFrameBtn" title="Tải lại trang MiniBiz" aria-label="Tải lại trang MiniBiz">↻</button>
+        </nav>
       </div>
 
       <div class="topbar-right">
+        <span class="dom-pill" id="topbarMutationBadge" title="Chế độ đột biến DOM hiện tại">M0 · s0</span>
         <div class="status-pill" id="apiStatusPill" role="status">
           <span class="status-dot" aria-hidden="true"></span>
           <span id="apiStatusText">Đang kiểm tra...</span>
@@ -33,44 +44,101 @@
     </header>
 
     <main class="workspace">
-      <section class="chat-panel" aria-label="Giao việc trên MiniBiz">
-        <div class="chat-feed" id="chatFeed">
-          <div class="welcome-card" id="welcomeCard">
-            <h2>Bạn muốn làm gì trên MiniBiz?</h2>
-            <p>Giao việc bằng tiếng Việt để tìm khách hàng, xử lý đơn hàng hoặc quản lý yêu cầu hỗ trợ.</p>
-          </div>
+      <div class="frame-stage">
+        <iframe id="minibizFrame" class="minibiz-frame" title="MiniBiz Web App" hidden></iframe>
+
+        <div class="frame-status" id="frameStatus">
+          <div class="frame-spinner" aria-hidden="true"></div>
+          <p id="frameStatusText">Đang khởi động MiniBiz...</p>
+          <button type="button" class="btn btn-primary" id="retryFrameBtn" hidden>Thử lại</button>
         </div>
 
-        <form class="composer" id="chatForm">
-          <div class="examples-bar" id="examplesBar" hidden>
-            <div class="examples-header" id="examplesLabel">Yêu cầu mẫu</div>
-            <div class="examples-list" id="examplesList" role="group" aria-labelledby="examplesLabel"></div>
-            <details class="more-examples" id="moreExamples" hidden>
-              <summary>Thêm ví dụ</summary>
-              <div class="examples-list" id="moreExamplesList"></div>
+        <div class="agent-activity-banner" id="agentActivityBanner" role="status" aria-live="polite" hidden>
+          <span class="activity-dot" aria-hidden="true"></span>
+          <span id="agentActivityText">AI Agent đang thao tác trên MiniBiz...</span>
+        </div>
+      </div>
+
+      <!-- Messenger-Style Floating Chat Widget -->
+      <section class="messenger-widget" id="messengerWidget" aria-label="Trợ lý AI MiniBiz">
+        <div class="chat-popup" id="chatPopup" role="dialog" aria-label="Trợ lý AI MiniBiz">
+          <header class="messenger-header">
+            <div class="messenger-identity">
+              <div class="messenger-avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 3a7 7 0 0 1 7 7v2a7 7 0 0 1-7 7H7l-4 3v-7a7 7 0 0 1 7-7h2z" />
+                </svg>
+              </div>
+              <div class="messenger-title-group">
+                <h2>Trợ lý AI MiniBiz</h2>
+                <span class="messenger-sub" id="chatStatusText">Sẵn sàng · Đồng bộ MiniBiz</span>
+              </div>
+            </div>
+
+            <div class="messenger-actions">
+              <button type="button" class="messenger-icon-btn" id="chatTechBtn" title="Chi tiết kỹ thuật" aria-label="Mở chi tiết kỹ thuật">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
+              </button>
+              <button type="button" class="messenger-icon-btn" id="minimizeChatBtn" title="Thu gọn khung chat" aria-label="Thu gọn khung chat">−</button>
+            </div>
+          </header>
+
+          <div class="chat-feed" id="chatFeed">
+            <div class="welcome-card" id="welcomeCard">
+              <h3>Bạn muốn AI làm giúp việc gì?</h3>
+              <p>Nhập yêu cầu bằng tiếng Việt để tìm khách hàng, tạo đơn hàng hoặc xử lý ticket ngay trên MiniBiz.</p>
+            </div>
+          </div>
+
+          <form class="composer" id="chatForm">
+            <details class="examples-bar" id="examplesBar" hidden>
+              <summary class="examples-header" id="examplesLabel">Yêu cầu mẫu</summary>
+              <div class="examples-wrap">
+                <div class="examples-list" id="examplesList" role="group" aria-labelledby="examplesLabel"></div>
+                <details class="more-examples" id="moreExamples" hidden>
+                  <summary>Thêm ví dụ</summary>
+                  <div class="examples-list" id="moreExamplesList"></div>
+                </details>
+              </div>
             </details>
-          </div>
-          <label class="goal-label" for="goalInput">Yêu cầu của bạn</label>
-          <textarea
-            id="goalInput"
-            rows="2"
-            minlength="3"
-            maxlength="1000"
-            placeholder="Tạo đơn hàng cho Phạm Thu Hà…"
-            required
-          ></textarea>
-          <div class="composer-actions">
-            <span class="composer-hint" id="sessionHint">Dữ liệu mẫu được giữ trong phiên này.</span>
-            <button type="submit" class="btn btn-primary" id="sendBtn">
-              <span id="sendBtnLabel">Gửi yêu cầu</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <path d="M5 12h14M13 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
-        </form>
+
+            <label class="goal-label sr-only" for="goalInput">Yêu cầu của bạn</label>
+            <div class="composer-input-row">
+              <textarea
+                id="goalInput"
+                rows="2"
+                minlength="3"
+                maxlength="1000"
+                placeholder="Nhắn yêu cầu cho AI (vd: Tạo đơn hàng cho Phạm Thu Hà…)"
+                required
+              ></textarea>
+              <button type="submit" class="btn-send-circle" id="sendBtn" title="Gửi yêu cầu" aria-label="Gửi yêu cầu">
+                <span class="sr-only" id="sendBtnLabel">Gửi yêu cầu</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M22 2L11 13" />
+                  <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+                </svg>
+              </button>
+            </div>
+            <div class="composer-actions">
+              <span class="composer-hint" id="sessionHint">Dữ liệu mẫu được giữ trong phiên này.</span>
+            </div>
+          </form>
+        </div>
+
+        <button type="button" class="chat-launcher" id="chatLauncher" aria-expanded="true" aria-controls="chatPopup" aria-label="Mở khung chat trợ lý AI">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
+          <span class="launcher-busy-dot" id="launcherBusyDot" hidden></span>
+          <span class="launcher-unread-badge" id="launcherUnreadBadge" hidden>1</span>
+        </button>
       </section>
 
+      <!-- Technical Details Slide-Over Drawer -->
       <aside class="inspector-panel" id="technicalPanel" aria-labelledby="technicalTitle" hidden>
         <div class="inspector-header">
           <h2 id="technicalTitle" tabindex="-1">Chi tiết kỹ thuật</h2>
@@ -85,8 +153,8 @@
             <select id="mutationSelect">
               <option value="M0" selected>M0 — DOM gốc (Đối chứng)</option>
               <option value="W5_ID">W5_ID — Đổi ngẫu nhiên ID</option>
-              <option value="W5_TEXT">W5_TEXT — Đổi nhãn & văn bản</option>
-              <option value="W5_STRUCTURE">W5_STRUCTURE — Bọc thẻ & đổi cấu trúc</option>
+              <option value="W5_TEXT">W5_TEXT — Đổi nhãn &amp; văn bản</option>
+              <option value="W5_STRUCTURE">W5_STRUCTURE — Bọc thẻ &amp; đổi cấu trúc</option>
               <option value="W5_COMBINED">W5_COMBINED — Tổ hợp 5 trục đột biến</option>
             </select>
           </div>
@@ -158,13 +226,13 @@
             <div class="phase-dot">2</div>
             <div class="phase-body">
               <div class="phase-title">LLM Planner</div>
-              <div class="phase-sub" id="phaseSub-plan">Trích xuất intent & bước</div>
+              <div class="phase-sub" id="phaseSub-plan">Trích xuất intent &amp; bước</div>
             </div>
           </div>
           <div class="phase-step" data-phase="execute">
             <div class="phase-dot">3</div>
             <div class="phase-body">
-              <div class="phase-title">DOM Healing & Guard</div>
+              <div class="phase-title">DOM Healing &amp; Guard</div>
               <div class="phase-sub" id="phaseSub-execute">A1 Semantic / A2 Fallback</div>
             </div>
           </div>
@@ -243,7 +311,7 @@
       <div class="modal-header">
         <div>
           <h2 id="benchmarkModalTitle">Tổng hợp Kết quả Thực nghiệm Đóng băng (Benchmark v1.0.0)</h2>
-          <p>Số liệu kiểm chứng trên 40 tác vụ MiniBiz · 0 phần tử chọn nhầm trên toàn bộ Dev, Holdout & Stability</p>
+          <p>Số liệu kiểm chứng trên 40 tác vụ MiniBiz · 0 phần tử chọn nhầm trên toàn bộ Dev, Holdout &amp; Stability</p>
         </div>
         <button type="button" class="btn-icon" id="closeBenchmarksBtn" aria-label="Đóng">✕</button>
       </div>

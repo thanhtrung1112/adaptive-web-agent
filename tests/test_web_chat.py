@@ -1,8 +1,10 @@
 import json
+import urllib.request
 from fastapi.testclient import TestClient
 
 from web_chat import app as web_app
 from web_chat import runner
+from web_chat.normalizer import explain_error, normalize_goal
 from web_chat.session import ChatSession
 
 
@@ -55,6 +57,8 @@ def test_web_chat_http_endpoints_and_sse_stream(tmp_path, monkeypatch):
     home = client.get("/")
     assert home.status_code == 200
     assert "Adaptive Web Agent Studio" in home.text
+    assert 'id="minibizFrame"' in home.text
+    assert 'id="chatLauncher"' in home.text
 
     status = client.get("/api/status").json()
     assert status["ok"] is True
@@ -489,3 +493,246 @@ def test_fail_fast_stops_subsequent_writes_after_duplicate_email_error(tmp_path,
     assert done["steps"] == 5
     assert verify_ev["after"]["/api/orders/ORD-1003"]["status"] == "shipped"
     assert any(c.get("skipped") for c in done["verification"]["checks"])
+
+
+def test_live_minibiz_preview_endpoint_and_reset(tmp_path, monkeypatch):
+    web_app.ACTIVE_RUNS.clear()
+    web_app.SESSIONS.clear()
+    monkeypatch.setattr(runner, "RUNS_DIR", tmp_path)
+    monkeypatch.setattr(web_app, "RUNS_DIR", tmp_path)
+
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    client = TestClient(web_app.app)
+    sid = "sess-preview-1"
+
+    try:
+        res1 = client.get(f"/api/sessions/{sid}/preview")
+        assert res1.status_code == 200
+        data1 = res1.json()
+        assert data1["ok"] is True
+        assert data1["session_id"] == sid
+        assert data1["db_initialized"] is True
+
+        preview_url = data1["url"]
+        with opener.open(preview_url + "/health", timeout=5) as health_resp:
+            assert health_resp.status == 200
+            assert json.loads(health_resp.read().decode("utf-8")) == {"status": "ok"}
+
+        with opener.open(preview_url + "/", timeout=5) as page_resp:
+            assert page_resp.status == 200
+            assert "MiniBiz" in page_resp.read().decode("utf-8")
+
+        res2 = client.get(f"/api/sessions/{sid}/preview")
+        assert res2.status_code == 200
+        assert res2.json()["port"] == data1["port"]
+
+        session = web_app._get_session(sid)
+        assert session.db_path.exists()
+
+        reset_res = client.post(f"/api/sessions/{sid}/reset")
+        assert reset_res.status_code == 200
+        assert not session.db_path.exists()
+    finally:
+        web_app.PREVIEW_MANAGER.stop()
+        web_app.SESSIONS.clear()
+
+
+def test_normalize_goal_fixes_casing_typos_dates_and_preserves_ambiguous_inputs():
+    # Example prompts from runner.EXAMPLES must stay untouched.
+    for ex in runner.EXAMPLES:
+        res = normalize_goal(ex["goal"])
+        assert res["goal"] == ex["goal"]
+        assert res["changes"] == []
+
+    # Casing + typo in order status
+    r1 = normalize_goal("đổi trạng thái đơn ord-1007 sang đã iao")
+    assert r1["goal"] == "đổi trạng thái đơn ORD-1007 sang Đã giao"
+    assert [(c["original"], c["normalized"]) for c in r1["changes"]] == [
+        ("ord-1007", "ORD-1007"),
+        ("đã iao", "Đã giao"),
+    ]
+    assert r1["notes"] and "ORD-1007" in r1["notes"][0]
+
+    # Missing accents / alternative tone placement ("đã huỷ" -> "Đã hủy")
+    r2 = normalize_goal("chuyen don ord 1003 thanh da huy")
+    assert r2["goal"] == "chuyen don ORD-1003 thanh Đã hủy"
+    r2b = normalize_goal("đổi trạng thái đơn ORD-1003 sang đã huỷ")
+    assert r2b["goal"] == "đổi trạng thái đơn ORD-1003 sang Đã hủy"
+
+    # SKUs + email must stay untouched
+    r3 = normalize_goal("tạo đơn cho ord100@example.com gồm 2 sku-100 và 1 sku 205")
+    assert r3["goal"] == "tạo đơn cho ord100@example.com gồm 2 SKU-100 và 1 SKU-205"
+    assert "ord100@example.com" in r3["goal"]
+
+    # Dates DD/MM/YYYY -> YYYY-MM-DD (invalid date 32/13/2026 left untouched)
+    r4 = normalize_goal("lọc đơn từ 01/09/2026 đến 15/09/2026 rồi xuất csv")
+    assert r4["goal"] == "lọc đơn từ 2026-09-01 đến 2026-09-15 rồi xuất csv"
+    r4_bad = normalize_goal("lọc đơn từ 32/13/2026 đến 15/09/2026")
+    assert "32/13/2026" in r4_bad["goal"] and "2026-09-15" in r4_bad["goal"]
+
+    # Staff name + ticket ID
+    r5 = normalize_goal("gán ticket tck 2001 cho hoang quang huy")
+    assert r5["goal"] == "gán ticket TCK-2001 cho Hoàng Quang Huy"
+
+    # Ambiguous or nonsense statuses must NOT be guessed
+    r_ambig = normalize_goal("đổi trạng thái đơn ORD-1007 sang đag giao")
+    assert r_ambig["goal"] == "đổi trạng thái đơn ORD-1007 sang đag giao"
+    r_nonsense = normalize_goal("đổi trạng thái đơn ORD-1007 sang đã xyz")
+    assert r_nonsense["goal"] == "đổi trạng thái đơn ORD-1007 sang đã xyz"
+
+
+def test_explain_error_and_api_run_normalization_and_error_enrichment(tmp_path, monkeypatch):
+    diag_id = explain_error("Invalid business ID")
+    assert "Mã nghiệp vụ" in diag_id["message"]
+    assert diag_id["raw_error"] == "Invalid business ID"
+    assert "ORD-1001" in diag_id["hint"]
+
+    diag_st = explain_error("Unsupported order status: đã xyz")
+    assert "đã xyz" in diag_st["message"]
+    assert diag_st["raw_error"] == "Unsupported order status: đã xyz"
+    assert "Đã giao" in diag_st["hint"]
+
+    web_app.ACTIVE_RUNS.clear()
+    monkeypatch.setattr(runner, "RUNS_DIR", tmp_path)
+    monkeypatch.setattr(web_app, "RUNS_DIR", tmp_path)
+
+    def fake_fail_start(self):
+        self.emit("phase", name="plan", status="failed", detail="Unsupported order status: đã xyz")
+        self.emit(
+            "done",
+            success=False,
+            error="Unsupported order status: đã xyz",
+            error_type="ValueError",
+            steps=0,
+            seconds=0.12,
+            llm=runner.llm_usage([]),
+        )
+        self.finished = True
+
+    monkeypatch.setattr(runner.AgentRun, "start", fake_fail_start)
+
+    client = TestClient(web_app.app)
+    res = client.post("/api/runs", json={"goal": "đổi trạng thái đơn ord-1007 sang đã xyz", "mutation": "M0", "seed": 0})
+    assert res.status_code == 200
+    body = res.json()
+    assert body["effective_goal"] == "đổi trạng thái đơn ORD-1007 sang đã xyz"
+    assert any("ORD-1007" in n for n in body["memory_notes"])
+
+    stream = client.get(f"/api/runs/{body['run_id']}/events")
+    assert stream.status_code == 200
+    events = [json.loads(line[6:]) for line in stream.text.splitlines() if line.startswith("data: ")]
+    done = events[-1]
+    assert done["type"] == "done"
+    assert done["success"] is False
+    assert "Trạng thái đơn hàng 'đã xyz'" in done["error"]
+    assert done["error_raw"] == "Unsupported order status: đã xyz"
+    assert "Chờ xác nhận" in done["error_hint"]
+
+    polled = client.get(f"/api/runs/{body['run_id']}").json()
+    assert polled["events"][-1]["error_raw"] == "Unsupported order status: đã xyz"
+
+
+def test_normalize_goal_resolves_unique_customer_email_and_explains_slot_errors(tmp_path):
+    # Screenshot case: update phone by existing MiniBiz customer name without email
+    r_hoa = normalize_goal("Đổi số điện thoại của khách hàng Trần Hoa thành 0987654321.")
+    assert r_hoa["goal"] == "Đổi số điện thoại của khách hàng Trần Hoa (tran.hoa@example.com) thành 0987654321."
+    assert any("tran.hoa@example.com" in note for note in r_hoa["notes"])
+
+    # Diacritic-free customer name + lowercase SKU
+    r_ha = normalize_goal("tạo đơn cho pham thu ha gồm 1 sku-100")
+    assert r_ha["goal"] == "tạo đơn cho Phạm Thu Hà (pham.ha@example.com) gồm 1 SKU-100"
+
+    # Creating a new customer must NOT inject existing email
+    r_new = normalize_goal("Tạo khách hàng Trần Hoa, số điện thoại 0987654321")
+    assert "tran.hoa@example.com" not in r_new["goal"]
+
+    # Custom session SQLite DB: unique customer resolves, duplicate name does not
+    import sqlite3
+    db_file = tmp_path / "custom.sqlite3"
+    conn = sqlite3.connect(db_file)
+    conn.execute("CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, email TEXT, phone TEXT)")
+    conn.execute("INSERT INTO customers VALUES (1, 'Lê Minh Anh', 'le.anh@example.com', '0901111111')")
+    conn.execute("INSERT INTO customers VALUES (2, 'Nguyễn An', 'an1@example.com', '0902222222')")
+    conn.execute("INSERT INTO customers VALUES (3, 'Nguyễn An', 'an2@example.com', '0903333333')")
+    conn.commit()
+    conn.close()
+
+    r_unique = normalize_goal("đổi số của lê minh anh thành 0912345678", db_path=db_file)
+    assert r_unique["goal"] == "đổi số của Lê Minh Anh (le.anh@example.com) thành 0912345678"
+
+    r_dup = normalize_goal("đổi số của Nguyễn An thành 0912345678", db_path=db_file)
+    assert r_dup["goal"] == "đổi số của Nguyễn An thành 0912345678"
+    assert r_dup["changes"] == []
+    assert len(r_dup["ambiguous"]) == 1
+    assert {m["email"] for m in r_dup["ambiguous"][0]["matches"]} == {"an1@example.com", "an2@example.com"}
+    assert {m["phone"] for m in r_dup["ambiguous"][0]["matches"]} == {"0902222222", "0903333333"}
+    assert "Nguyễn An" in r_dup["ambiguous"][0]["question"]
+
+    # Specific Vietnamese explanation when slot 'name' is rejected for update_phone
+    diag_slot = explain_error("Slot name is not allowed for update_phone; allowed: ['customer_email', 'phone']")
+    assert "Thiếu email khách hàng" in diag_slot["message"]
+    assert "tran.hoa@example.com" in diag_slot["hint"]
+
+
+def test_duplicate_customer_name_returns_instant_clarification_choices_and_continues(tmp_path, monkeypatch):
+    import sqlite3
+
+    web_app.ACTIVE_RUNS.clear()
+    web_app.SESSIONS.clear()
+    monkeypatch.setattr(runner, "RUNS_DIR", tmp_path)
+    monkeypatch.setattr(web_app, "RUNS_DIR", tmp_path)
+
+    sid = "sess-dup-name"
+    session = web_app._get_session(sid)
+    runner.ensure_session_db(session.db_path)
+
+    conn = sqlite3.connect(session.db_path)
+    conn.execute(
+        "INSERT INTO customers (name, email, phone) VALUES (?, ?, ?)",
+        ("Nguyễn An", "an1@example.com", "0902222222"),
+    )
+    conn.execute(
+        "INSERT INTO customers (name, email, phone) VALUES (?, ?, ?)",
+        ("Nguyễn An", "an2@example.com", "0903333333"),
+    )
+    conn.commit()
+    conn.close()
+
+    # Even if session memory previously remembered one "Nguyễn An", DB duplicates prevent blind auto-pick
+    session._remember_customer("Nguyễn An", "an1@example.com")
+
+    client = TestClient(web_app.app)
+    res = client.post(
+        "/api/runs",
+        json={
+            "goal": "Đổi số của Nguyễn An thành 0912345678",
+            "mutation": "M0",
+            "seed": 0,
+            "session_id": sid,
+            "persistent": True,
+        },
+    )
+    assert res.status_code == 200
+    run_id = res.json()["run_id"]
+
+    stream = client.get(f"/api/runs/{run_id}/events")
+    assert stream.status_code == 200
+    events = [json.loads(line[6:]) for line in stream.text.splitlines() if line.startswith("data: ")]
+    done = events[-1]
+    assert done["type"] == "done"
+    assert done["success"] is False
+    assert done["error_type"] == "NeedsClarificationError"
+    assert done["llm"]["calls"] == 0
+    assert len(done["choices"]) == 2
+    assert {c["email"] for c in done["choices"]} == {"an1@example.com", "an2@example.com"}
+    assert session.pending_clarification is not None
+
+    # Turn 2: replying with chosen email merges cleanly into original goal without ambiguity
+    composed = session.compose_goal("an2@example.com")
+    assert composed["continued_clarification"] is True
+    norm2 = normalize_goal(composed["effective_goal"], db_path=session.db_path)
+    assert "0912345678" in norm2["goal"]
+    assert "an2@example.com" in norm2["goal"]
+    assert norm2["ambiguous"] == []
+
+    web_app.SESSIONS.clear()

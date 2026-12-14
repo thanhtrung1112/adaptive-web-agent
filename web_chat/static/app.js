@@ -17,6 +17,11 @@
     startedAt: 0,
     selectedStartUrl: null,
     stepStats: { sem: 0, llm: 0, replay: 0 },
+    previewUrl: null,
+    currentFramePath: "/",
+    chatOpen: true,
+    unreadCount: 0,
+    seedDebounce: null,
   };
 
   const dom = {
@@ -40,8 +45,23 @@
     technicalToggle: el("technicalToggle"),
     technicalTitle: el("technicalTitle"),
     closeTechnicalBtn: el("closeTechnicalBtn"),
+    topbarMutationBadge: el("topbarMutationBadge"),
     apiStatusPill: el("apiStatusPill"),
     apiStatusText: el("apiStatusText"),
+    minibizFrame: el("minibizFrame"),
+    frameStatus: el("frameStatus"),
+    frameStatusText: el("frameStatusText"),
+    retryFrameBtn: el("retryFrameBtn"),
+    reloadFrameBtn: el("reloadFrameBtn"),
+    agentActivityBanner: el("agentActivityBanner"),
+    agentActivityText: el("agentActivityText"),
+    chatPopup: el("chatPopup"),
+    chatLauncher: el("chatLauncher"),
+    chatTechBtn: el("chatTechBtn"),
+    minimizeChatBtn: el("minimizeChatBtn"),
+    chatStatusText: el("chatStatusText"),
+    launcherBusyDot: el("launcherBusyDot"),
+    launcherUnreadBadge: el("launcherUnreadBadge"),
     metricSteps: el("metricSteps"),
     metricCalls: el("metricCalls"),
     metricTokens: el("metricTokens"),
@@ -80,6 +100,11 @@
       .replace(/"/g, "&quot;");
   }
 
+  function cleanSeedValue() {
+    const num = Number.parseInt(dom.seedInput.value || "0", 10);
+    return Number.isFinite(num) && num >= 0 ? String(num) : "0";
+  }
+
   function updateMutationControls() {
     const mode = dom.mutationSelect.value;
     if (mode === "M0") {
@@ -89,24 +114,147 @@
       if (dom.seedInput.value === "0") dom.seedInput.value = "17";
       dom.seedInput.disabled = false;
     }
-    dom.viewportMutationBadge.textContent = `${mode} · s${dom.seedInput.value}`;
+    const badge = `${mode} · s${cleanSeedValue()}`;
+    dom.viewportMutationBadge.textContent = badge;
+    if (dom.topbarMutationBadge) dom.topbarMutationBadge.textContent = badge;
   }
 
-  dom.mutationSelect.addEventListener("change", updateMutationControls);
-  dom.seedInput.addEventListener("input", updateMutationControls);
+  function buildPreviewSrc(pathOrUrl, forceRefresh = false) {
+    const parsed = new URL(pathOrUrl || "/", state.previewUrl);
+    const params = new URLSearchParams(parsed.search);
+    params.delete("mutation");
+    params.delete("seed");
+    params.delete("_r");
+    params.set("mutation", dom.mutationSelect.value);
+    params.set("seed", cleanSeedValue());
+    if (forceRefresh) {
+      params.set("_r", String(Date.now()));
+    }
+    const query = params.toString();
+    return `${state.previewUrl}${parsed.pathname}${query ? `?${query}` : ""}${parsed.hash || ""}`;
+  }
+
+  function extractLogicalPath(pathOrUrl) {
+    if (!pathOrUrl) return "/";
+    const base = state.previewUrl || window.location.origin;
+    const parsed = new URL(pathOrUrl, base);
+    const params = new URLSearchParams(parsed.search);
+    params.delete("mutation");
+    params.delete("seed");
+    params.delete("_r");
+    const query = params.toString();
+    return `${parsed.pathname}${query ? `?${query}` : ""}${parsed.hash || ""}`;
+  }
+
+  function updateNavActive(logicalPath) {
+    const pathname = (logicalPath || "/").split("?")[0];
+    document.querySelectorAll(".minibiz-nav .nav-pill").forEach((btn) => {
+      const route = btn.dataset.route || "/";
+      const active = route === "/" ? pathname === "/" : pathname === route || pathname.startsWith(`${route}/`);
+      btn.classList.toggle("active", active);
+    });
+  }
+
+  function navigatePreview(pathOrUrl, forceRefresh = false) {
+    const logicalPath = extractLogicalPath(pathOrUrl || "/");
+    state.currentFramePath = logicalPath;
+    updateNavActive(logicalPath);
+    if (!state.previewUrl || !dom.minibizFrame) return;
+    dom.minibizFrame.src = buildPreviewSrc(logicalPath, forceRefresh);
+  }
+
+  async function ensurePreview(targetPath = "/") {
+    if (!dom.frameStatus || !dom.minibizFrame) return;
+    dom.minibizFrame.hidden = true;
+    dom.frameStatus.hidden = false;
+    dom.frameStatusText.textContent = "Đang khởi động MiniBiz...";
+    dom.retryFrameBtn.hidden = true;
+
+    try {
+      const res = await fetch(`/api/sessions/${encodeURIComponent(state.sessionId)}/preview`);
+      const data = await res.json();
+      if (!res.ok || !data.url) {
+        throw new Error(data.detail || `HTTP ${res.status}`);
+      }
+      state.previewUrl = data.url;
+      dom.frameStatus.hidden = true;
+      dom.minibizFrame.hidden = false;
+      navigatePreview(targetPath, true);
+    } catch (err) {
+      dom.frameStatusText.textContent = `Chưa kết nối được MiniBiz: ${err.message || err}`;
+      dom.retryFrameBtn.hidden = false;
+    }
+  }
+
+  dom.mutationSelect.addEventListener("change", () => {
+    updateMutationControls();
+    if (state.previewUrl) navigatePreview(state.currentFramePath, true);
+  });
+
+  dom.seedInput.addEventListener("input", () => {
+    updateMutationControls();
+    clearTimeout(state.seedDebounce);
+    state.seedDebounce = setTimeout(() => {
+      if (state.previewUrl) navigatePreview(state.currentFramePath, true);
+    }, 300);
+  });
+
   dom.persistentToggle.addEventListener("change", () => {
     dom.sessionHint.textContent = dom.persistentToggle.checked
       ? "Dữ liệu mẫu được giữ trong phiên này."
       : "Mỗi yêu cầu bắt đầu với dữ liệu mẫu mới.";
   });
+
   dom.headedToggle.addEventListener("change", () => {
     dom.slowMoSelect.disabled = !dom.headedToggle.checked;
   });
 
+  document.querySelectorAll(".minibiz-nav .nav-pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const route = btn.dataset.route || "/";
+      if (state.previewUrl) {
+        navigatePreview(route, false);
+      } else {
+        ensurePreview(route);
+      }
+    });
+  });
+
+  dom.reloadFrameBtn?.addEventListener("click", () => {
+    if (state.previewUrl) {
+      navigatePreview(state.currentFramePath, true);
+    } else {
+      ensurePreview(state.currentFramePath || "/");
+    }
+  });
+
+  dom.retryFrameBtn?.addEventListener("click", () => {
+    ensurePreview(state.currentFramePath || "/");
+  });
+
+  function setChatOpen(open) {
+    state.chatOpen = open;
+    dom.chatPopup.hidden = !open;
+    dom.chatLauncher.setAttribute("aria-expanded", String(open));
+    if (open) {
+      state.unreadCount = 0;
+      dom.launcherUnreadBadge.hidden = true;
+      dom.goalInput.focus();
+    }
+  }
+
+  dom.chatLauncher.addEventListener("click", () => setChatOpen(!state.chatOpen));
+  dom.minimizeChatBtn.addEventListener("click", () => setChatOpen(false));
+  dom.chatTechBtn.addEventListener("click", () => setTechnicalOpen(dom.technicalPanel.hidden));
+
   function setTechnicalOpen(open) {
     dom.technicalPanel.hidden = !open;
     dom.technicalToggle.setAttribute("aria-expanded", String(open));
+    document.body.classList.toggle("technical-open", open);
     if (open) {
+      if (window.innerWidth < 1120) {
+        setChatOpen(false);
+      }
       dom.technicalTitle.focus();
     } else {
       dom.technicalToggle.focus();
@@ -132,7 +280,15 @@
     dom.goalInput.disabled = flag;
     dom.clearChatBtn.disabled = flag;
     dom.sendBtnLabel.textContent = flag ? "Đang xử lý…" : "Gửi yêu cầu";
-    document.querySelectorAll(".btn-replay, .example-chip").forEach((button) => {
+    dom.agentActivityBanner.hidden = !flag;
+    dom.launcherBusyDot.hidden = !flag;
+    if (flag) {
+      dom.agentActivityText.textContent = "AI Agent đang thao tác trên MiniBiz...";
+      dom.chatStatusText.textContent = "Đang thực hiện…";
+    } else {
+      dom.chatStatusText.textContent = "Sẵn sàng · Đồng bộ MiniBiz";
+    }
+    document.querySelectorAll(".btn-replay, .example-chip, .agent-choice-btn:not([data-used='1'])").forEach((button) => {
       button.disabled = flag;
     });
     if (flag) {
@@ -440,11 +596,6 @@
       note.textContent = ev.replay
         ? "Lượt phát lại đã được kiểm chứng."
         : "Kết quả đã được kiểm chứng trên MiniBiz.";
-      if (ev.can_replay) {
-        actions.hidden = false;
-        actions.innerHTML = '<button type="button" class="btn-replay">Phát lại (0 token LLM)</button>';
-        actions.querySelector(".btn-replay").addEventListener("click", () => triggerReplay(ev.run_id));
-      }
     } else {
       const questions = ev.questions || [];
       const extracted = ev.extracted || [];
@@ -476,7 +627,69 @@
         box.innerHTML = `${qHtml}${extHtml}`;
         card.insertBefore(box, details);
       }
+
+      if (Array.isArray(ev.choices) && ev.choices.length) {
+        const choiceList = document.createElement("div");
+        choiceList.className = "agent-choice-list";
+        for (const choice of ev.choices) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "agent-choice-btn";
+          const phoneHtml = choice.phone ? `<span class="choice-phone">${escapeHtml(choice.phone)}</span>` : "";
+          btn.innerHTML = `
+            <span class="choice-name">${escapeHtml(choice.name || choice.label)}</span>
+            <span class="choice-meta"><code>${escapeHtml(choice.email || choice.value)}</code>${phoneHtml}</span>
+          `;
+          btn.addEventListener("click", () => {
+            if (state.busy) return;
+            choiceList.querySelectorAll(".agent-choice-btn").forEach((b) => {
+              b.dataset.used = "1";
+              b.disabled = true;
+            });
+            const nextGoal = dom.persistentToggle.checked
+              ? String(choice.value || "")
+              : `${ev.original_goal || ""} (${choice.value || ""})`.trim();
+            submitGoal(nextGoal, null);
+          });
+          choiceList.appendChild(btn);
+        }
+        card.insertBefore(choiceList, details);
+      }
+
+      const rawError = ev.error_raw || ev.error || "";
+      const hasRawDiff = Boolean(ev.error_raw && ev.error && ev.error_raw !== ev.error);
+      if (ev.error_hint || hasRawDiff || (!isClarify && rawError)) {
+        const errBox = document.createElement("div");
+        errBox.className = `agent-error-box ${isClarify ? "warn" : "err"}`;
+        const hintHtml = ev.error_hint
+          ? `<div class="agent-error-hint"><strong>Gợi ý:</strong> ${escapeHtml(ev.error_hint)}</div>`
+          : "";
+        const detailHtml = !isClarify && rawError
+          ? `<div class="agent-error-raw"><strong>Chi tiết lỗi:</strong> <code>${escapeHtml(rawError)}</code></div>`
+          : "";
+        errBox.innerHTML = `${hintHtml}${detailHtml}`;
+        if (errBox.innerHTML) {
+          card.insertBefore(errBox, details);
+        }
+      }
     }
+
+    const actionButtons = [];
+    if (ev.success && ev.can_replay) {
+      actionButtons.push('<button type="button" class="btn-replay">Phát lại (0 token LLM)</button>');
+    }
+    if (ev.final_url && dom.persistentToggle.checked) {
+      actionButtons.push('<button type="button" class="btn-view-minibiz">Xem trên MiniBiz</button>');
+    }
+    if (actionButtons.length) {
+      actions.hidden = false;
+      actions.innerHTML = actionButtons.join("");
+      const replayBtn = actions.querySelector(".btn-replay");
+      if (replayBtn) replayBtn.addEventListener("click", () => triggerReplay(ev.run_id));
+      const viewBtn = actions.querySelector(".btn-view-minibiz");
+      if (viewBtn) viewBtn.addEventListener("click", () => navigatePreview(ev.final_url, true));
+    }
+
     if (ev.success || ev.steps || ev.llm?.calls) {
       details.hidden = false;
       stats.innerHTML = `
@@ -515,6 +728,7 @@
         }
         if (ev.status === "active" && Object.hasOwn(phaseMessages, ev.name)) {
           note.textContent = phaseMessages[ev.name];
+          dom.agentActivityText.textContent = phaseMessages[ev.name];
         }
       } else if (ev.type === "plan") {
         renderPlan(ev);
@@ -531,6 +745,8 @@
         }
       } else if (ev.type === "step_done") {
         appendStepRow(ev);
+        const actionName = ev.request?.action || "thao tác";
+        dom.agentActivityText.textContent = `Bước #${(ev.index ?? 0) + 1}: Đang thực hiện ${actionName}...`;
       } else if (ev.type === "binding") {
         const row = document.createElement("div");
         row.className = "step-row";
@@ -546,6 +762,15 @@
       } else if (ev.type === "done") {
         finalizeAgentBubble(card, ev);
         setBusy(false);
+        if (dom.persistentToggle.checked && state.previewUrl) {
+          const destPath = ev.final_url || state.currentFramePath || "/";
+          navigatePreview(destPath, true);
+        }
+        if (!state.chatOpen) {
+          state.unreadCount += 1;
+          dom.launcherUnreadBadge.textContent = String(state.unreadCount);
+          dom.launcherUnreadBadge.hidden = false;
+        }
         source.close();
       }
     };
@@ -562,7 +787,7 @@
   async function submitGoal(goal, startUrl = null) {
     if (state.busy || !goal.trim()) return;
     const mutation = dom.mutationSelect.value;
-    const seed = Number(dom.seedInput.value || 0);
+    const seed = Number(cleanSeedValue());
     const persistent = Boolean(dom.persistentToggle?.checked);
     const headed = dom.headedToggle.checked;
     const slow_mo = Number(dom.slowMoSelect.value || 0);
@@ -629,7 +854,7 @@
       appendUserBubble(`Phát lại lượt ${runId}`);
       const card = createAgentBubble();
       streamRun(data.run_id, card);
-    } catch (err) {
+    } catch {
       setBusy(false);
     }
   }
@@ -643,6 +868,7 @@
     const startUrl = state.selectedStartUrl;
     state.selectedStartUrl = null;
     dom.goalInput.value = "";
+    if (dom.examplesBar) dom.examplesBar.open = false;
     submitGoal(text, startUrl);
   });
 
@@ -668,12 +894,15 @@
       el("welcomeCard").hidden = false;
       dom.goalInput.value = "";
       state.selectedStartUrl = null;
-      resetInspector(dom.mutationSelect.value, Number(dom.seedInput.value || 0), false);
+      state.unreadCount = 0;
+      dom.launcherUnreadBadge.hidden = true;
+      resetInspector(dom.mutationSelect.value, Number(cleanSeedValue()), false);
+      await ensurePreview("/");
     } catch {
       window.alert("Chưa thể bắt đầu phiên mới. Vui lòng thử lại.");
     } finally {
       setBusy(false);
-      dom.goalInput.focus();
+      if (state.chatOpen) dom.goalInput.focus();
     }
   });
 
@@ -775,6 +1004,17 @@
     if (e.target === dom.benchmarkModal) dom.benchmarkModal.hidden = true;
   });
 
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (!dom.lightboxModal.hidden) {
+      dom.lightboxModal.hidden = true;
+    } else if (!dom.benchmarkModal.hidden) {
+      dom.benchmarkModal.hidden = true;
+    } else if (!dom.technicalPanel.hidden) {
+      setTechnicalOpen(false);
+    }
+  });
+
   async function loadStatus() {
     try {
       const res = await fetch("/api/status");
@@ -827,4 +1067,5 @@
   updateMutationControls();
   loadStatus();
   loadExamples();
+  ensurePreview("/");
 })();

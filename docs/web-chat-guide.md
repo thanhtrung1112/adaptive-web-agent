@@ -1,8 +1,8 @@
 # Hướng dẫn sử dụng Giao diện Web Chat — Adaptive Web Agent Studio
 
-Ứng dụng **`web_chat/`** cung cấp giao diện điều khiển trực quan trên trình duyệt để giao việc bằng tiếng Việt tự nhiên cho AI Agent (đủ 9/9 nghiệp vụ MiniBiz), theo dõi từng bước thực thi trên DOM bị đột biến và kiểm chứng kết quả cuối qua REST API/CSV Oracle.
+Ứng dụng **`web_chat/`** cung cấp giao diện hợp nhất trên một trang duy nhất: **ứng dụng MiniBiz chạy trực tiếp toàn màn hình** kết hợp với **khung chat nổi kiểu Messenger ở góc phải dưới** để giao việc bằng tiếng Việt tự nhiên cho AI Agent (đủ 9/9 nghiệp vụ MiniBiz), kèm ngăn kéo **Chi tiết kỹ thuật** để theo dõi từng bước thực thi trên DOM bị đột biến và kiểm chứng kết quả cuối qua REST API/CSV Oracle.
 
-> **Thiết kế cô lập an toàn:** `web_chat/` chạy hoàn toàn tách biệt khỏi thư mục `app/` của MiniBiz và `baseline/checker.py`, giữ nguyên 100% mã băm `app_and_checker_sha256` của bộ benchmark.
+> **Thiết kế cô lập an toàn:** `web_chat/` chạy hoàn toàn tách biệt khỏi thư mục `app/` của MiniBiz và `baseline/checker.py`, giữ nguyên 100% mã băm `app_and_checker_sha256` của bộ benchmark. Khung chat nổi nằm ở lớp vỏ ngoài `<iframe>` nên không bao giờ làm nhiễu DOM của MiniBiz hay bị `MutationMiddleware` ảnh hưởng.
 
 ---
 
@@ -18,11 +18,13 @@ Mặc định ứng dụng mở tại **`http://127.0.0.1:8080`** (có thể đ�
 
 ---
 
-## 2. Giao việc và xem kết quả
+## 2. Trải nghiệm hợp nhất MiniBiz + Khung Chat Messenger
 
-Nhập yêu cầu tiếng Việt hoặc bấm một **Yêu cầu mẫu** để điền nội dung, sau đó bấm **Gửi yêu cầu**. Kết quả hiển thị ngay trong hội thoại, gồm các nghiệp vụ đã kiểm chứng, thất bại hoặc chưa chạy. Nếu Studio yêu cầu bổ sung thông tin, hãy trả lời ở ô nhập khi đang bật chế độ giữ dữ liệu phiên.
+Khi truy cập Studio, bạn thao tác trực tiếp với MiniBiz ngay trên màn hình chính (chuyển nhanh giữa `Trang chủ`, `Khách hàng`, `Đơn hàng`, `Hỗ trợ` trên thanh điều hướng) và dùng **khung chat nổi ở góc phải dưới** để nhờ AI làm hộ bất kỳ lúc nào (có thể bấm `−` để thu gọn thành bong bóng tròn hoặc bấm vào bong bóng để mở lại).
 
-Mở **Chi tiết kỹ thuật** để chọn biến thể DOM, xem ảnh trình duyệt, kế hoạch, nhật ký thao tác, kiểm chứng qua API và benchmark. Mặc định Studio dùng DOM gốc (`M0`, seed `0`).
+Nhập yêu cầu tiếng Việt hoặc bấm mục **Yêu cầu mẫu** để điền nội dung, sau đó bấm nút gửi. Khi hoàn tất (ở chế độ giữ dữ liệu phiên), trang MiniBiz trên màn hình chính sẽ tự động cập nhật tới đúng kết quả vừa tạo/sửa; bạn cũng có thể bấm **Xem trên MiniBiz** trong thẻ kết quả. Nếu Studio yêu cầu bổ sung thông tin, hãy trả lời trực tiếp ở ô nhập.
+
+Mở **Chi tiết kỹ thuật** (ở thanh trên cùng hoặc biểu tượng bánh răng trên tiêu đề khung chat) để chọn biến thể DOM, xem ảnh trình duyệt từng bước, kế hoạch ngữ nghĩa, nhật ký thao tác, kiểm chứng qua API Oracle và bảng benchmark. Mặc định Studio dùng DOM gốc (`M0`, seed `0`).
 
 1. **Khung Chat Tiếng Việt & Kịch bản mẫu 1-Click (Đủ 9/9 nghiệp vụ MiniBiz):**
    - Nhập tự do câu yêu cầu tiếng Việt cho toàn bộ 9 nghiệp vụ (tìm/tạo/sửa SĐT khách hàng, tạo đơn nhiều dòng, đổi trạng thái đơn, lọc & xuất CSV, tạo/gán nhân viên/đóng ticket, chuỗi liên hoàn dùng `$last_customer`, `$last_order`, `$last_ticket`). Mục **Thêm ví dụ** có thêm các yêu cầu mẫu về trạng thái đơn, hỗ trợ và chuỗi liên nghiệp vụ.

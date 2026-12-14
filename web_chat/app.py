@@ -1,9 +1,15 @@
 """FastAPI server for the Adaptive Web Agent Studio (separate from MiniBiz)."""
 
 import asyncio
+import atexit
+from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import threading
+import time
+import uuid
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, StreamingResponse
@@ -12,15 +18,27 @@ from pydantic import BaseModel, Field
 
 from llm.client import load_configuration
 from w6.freeze import ROOT
-from web_chat.runner import EXAMPLES, MUTATIONS, RUNS_DIR, AgentRun, ReplayRun
+from web_chat.normalizer import explain_error, normalize_goal
+from web_chat.preview import LiveMiniBizPreview
+from web_chat.runner import EXAMPLES, MUTATIONS, RUNS_DIR, AgentRun, ReplayRun, llm_usage, start_url_for
 from web_chat.session import ChatSession
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
+PREVIEW_MANAGER = LiveMiniBizPreview()
+atexit.register(PREVIEW_MANAGER.stop)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    yield
+    PREVIEW_MANAGER.stop()
+
 
 app = FastAPI(
     title="Adaptive Web Agent Studio — KH1-N5",
     description="Interactive natural-language console driving the W7/W8 semantic web agent.",
     version="2.0.0",
+    lifespan=lifespan,
 )
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
@@ -79,6 +97,69 @@ def _read_json_if_exists(path: Path):
     if not path.exists():
         return None
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _enrich_event(item: dict) -> dict:
+    if item.get("type") == "done" and not item.get("success") and item.get("error"):
+        diag = explain_error(item["error"], item.get("error_type"))
+        enriched = dict(item)
+        enriched["error"] = diag["message"]
+        enriched["error_raw"] = diag["raw_error"]
+        if diag["hint"]:
+            enriched["error_hint"] = diag["hint"]
+        return enriched
+    return item
+
+
+class _InstantClarificationRun:
+    """Zero-token synthetic run when input matches multiple customers with the same name."""
+
+    def __init__(self, *, goal: str, mutation: str, seed: int, start_url: str | None, ambiguity: dict):
+        self.id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S") + "-" + uuid.uuid4().hex[:6]
+        self.goal = goal
+        self.mutation = mutation
+        self.seed = int(seed) if mutation != "M0" else 0
+        self.start_url = start_url or start_url_for(goal)
+        self.finished = True
+        self.condition = threading.Condition()
+        choices = [
+            {
+                "label": f"{m['name']} — {m['email']}",
+                "value": m["email"],
+                "name": m["name"],
+                "email": m["email"],
+                "phone": m.get("phone") or "",
+            }
+            for m in ambiguity.get("matches", [])
+        ]
+        now = round(time.time(), 3)
+        question = ambiguity.get("question") or "Vui lòng chọn đúng khách hàng."
+        self.events = [
+            {
+                "seq": 0,
+                "type": "phase",
+                "t": now,
+                "name": "plan",
+                "status": "failed",
+                "detail": question,
+            },
+            {
+                "seq": 1,
+                "type": "done",
+                "t": now,
+                "success": False,
+                "error": question,
+                "error_type": "NeedsClarificationError",
+                "stop_reason": "needs_clarification",
+                "questions": [question],
+                "choices": choices,
+                "original_goal": goal,
+                "steps": 0,
+                "seconds": 0.0,
+                "can_replay": False,
+                "llm": llm_usage([]),
+            },
+        ]
 
 
 @app.get("/", include_in_schema=False)
@@ -151,8 +232,42 @@ def start_run(payload: RunRequest):
         session = _get_session(payload.session_id)
         composed = session.compose_goal(goal, force_new=payload.force_new)
         effective_goal = composed["effective_goal"]
-        memory_notes = composed["notes"]
+        memory_notes = list(composed["notes"])
         db_path = session.db_path
+    norm = normalize_goal(effective_goal, db_path=db_path)
+    effective_goal = norm["goal"]
+    memory_notes = list(dict.fromkeys([*memory_notes, *norm["notes"]]))
+    if norm["ambiguous"]:
+        amb = norm["ambiguous"][0]
+        if session is not None:
+            session.record_outcome(
+                raw_goal=goal,
+                effective_goal=effective_goal,
+                result={
+                    "success": False,
+                    "error_type": "NeedsClarificationError",
+                    "questions": [amb["question"]],
+                },
+            )
+        run = _InstantClarificationRun(
+            goal=effective_goal,
+            mutation=payload.mutation,
+            seed=payload.seed,
+            start_url=payload.start_url,
+            ambiguity=amb,
+        )
+        _register_run(run)
+        return {
+            "run_id": run.id,
+            "mutation": run.mutation,
+            "seed": run.seed,
+            "start_url": run.start_url,
+            "effective_goal": effective_goal,
+            "memory_notes": memory_notes,
+            "normalizations": norm["changes"],
+            "session_id": session.session_id if session else None,
+            "persistent": bool(db_path),
+        }
     run = AgentRun(
         goal=effective_goal,
         mutation=payload.mutation,
@@ -174,6 +289,7 @@ def start_run(payload: RunRequest):
         "start_url": run.start_url,
         "effective_goal": effective_goal,
         "memory_notes": memory_notes,
+        "normalizations": norm["changes"],
         "session_id": session.session_id if session else None,
         "persistent": bool(db_path),
     }
@@ -184,11 +300,28 @@ def get_session(session_id: str):
     return _get_session(session_id).summary()
 
 
+@app.get("/api/sessions/{session_id}/preview")
+def get_session_preview(session_id: str):
+    session = _get_session(session_id)
+    try:
+        info = PREVIEW_MANAGER.ensure_running(session.db_path)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    return {
+        "ok": True,
+        "session_id": session.session_id,
+        "url": info["url"],
+        "port": info["port"],
+        "db_initialized": session.db_path.exists(),
+    }
+
+
 @app.post("/api/sessions/{session_id}/reset")
 def reset_session(session_id: str):
     if any(not r.finished for r in ACTIVE_RUNS.values()):
         raise HTTPException(status_code=409, detail="Đang có một lượt chạy Agent khác, không thể reset lúc này.")
     session = _get_session(session_id)
+    PREVIEW_MANAGER.stop(session.db_path)
     session.reset()
     return session.summary()
 
@@ -222,7 +355,7 @@ def get_run(run_id: str):
         "mutation": run.mutation,
         "seed": run.seed,
         "finished": run.finished,
-        "events": run.events,
+        "events": [_enrich_event(item) for item in run.events],
     }
 
 
@@ -240,7 +373,7 @@ async def stream_events(run_id: str):
                 done = run.finished and cursor + len(batch) >= len(run.events)
             for item in batch:
                 cursor += 1
-                yield f"data: {json.dumps(item, ensure_ascii=False)}\n\n"
+                yield f"data: {json.dumps(_enrich_event(item), ensure_ascii=False)}\n\n"
             if done:
                 break
             await asyncio.sleep(0.12)

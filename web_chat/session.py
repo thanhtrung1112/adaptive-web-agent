@@ -91,10 +91,14 @@ class ChatSession:
             notes.append(f"Nhớ từ phiên: ticket trước → {self.last_ticket}")
 
         if not EMAIL_RE.search(goal) and self.customers_by_name:
+            from web_chat.normalizer import has_duplicate_customer_name
+
             norm_goal = _norm_name(goal)
             for norm_name in sorted(self.customers_by_name, key=len, reverse=True):
                 if re.search(r"(?:^|\W)" + re.escape(norm_name) + r"(?:$|\W)", norm_goal):
                     entry = self.customers_by_name[norm_name]
+                    if self.db_path.is_file() and has_duplicate_customer_name(entry["name"], self.db_path):
+                        continue
                     goal = f"{goal} ({entry['email']})"
                     notes.append(f"Nhớ từ phiên: {entry['name']} → {entry['email']}")
                     break
